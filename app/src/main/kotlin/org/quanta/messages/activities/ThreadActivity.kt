@@ -1015,6 +1015,13 @@ class ThreadActivity : SimpleActivity() {
         }
         composeToolVoice.beVisibleIf(config.voiceInputEnabled)
         composeToolVoice.setOnClickListener { launchVoiceCompose() }
+        composeToolAi.beVisibleIf(org.quanta.messages.ai.QuantaAiEngine.isAvailable(this@ThreadActivity) && !isRecycleBin)
+        composeToolAiIcon.applyColorFilter(getProperPrimaryColor())
+        composeToolAi.setOnClickListener { showAiActionsDialog() }
+        composeToolAi.setOnLongClickListener {
+            startActivity(Intent(this@ThreadActivity, QuantaAiSettingsActivity::class.java))
+            true
+        }
         composeToolTemplate.setOnClickListener {
             val templates = org.quanta.messages.helpers.QuickTemplateStore.getTemplates(this@ThreadActivity)
             if (templates.isNotEmpty()) {
@@ -1066,6 +1073,30 @@ class ThreadActivity : SimpleActivity() {
         TtsManager.getInstance(this).speakSequence(bodies)
     }
 
+    private fun showAiActionsDialog() {
+        if (!org.quanta.messages.ai.QuantaAiEngine.isAvailable(this)) {
+            startActivity(Intent(this, QuantaAiSettingsActivity::class.java))
+            return
+        }
+        val hasDraft = binding.messageHolder.threadTypeMessage.text?.toString()?.isNotBlank() == true
+        val hasThread = messages.isNotEmpty()
+        val items = ArrayList<org.fossify.commons.models.RadioItem>()
+        items.add(org.fossify.commons.models.RadioItem(AI_ACTION_SMART_REPLY, getString(R.string.ai_smart_reply)))
+        if (hasDraft) {
+            items.add(org.fossify.commons.models.RadioItem(AI_ACTION_REWRITE, getString(R.string.ai_rewrite)))
+        }
+        if (hasThread) {
+            items.add(org.fossify.commons.models.RadioItem(AI_ACTION_SUMMARIZE, getString(R.string.ai_summarize_thread)))
+        }
+        org.fossify.commons.dialogs.RadioGroupDialog(this, items, titleId = R.string.quanta_ai_settings) { selected ->
+            when (selected as Int) {
+                AI_ACTION_SMART_REPLY -> launchAiSmartReply()
+                AI_ACTION_REWRITE -> launchAiRewrite()
+                AI_ACTION_SUMMARIZE -> launchAiSummarize()
+            }
+        }
+    }
+
     private fun launchAiSmartReply() {
         toast(R.string.ai_working)
         val contextText = messages.takeLast(8).joinToString("\n") { msg ->
@@ -1091,8 +1122,26 @@ class ThreadActivity : SimpleActivity() {
             toast(R.string.type_a_message)
             return
         }
+        val tones = listOf(
+            getString(R.string.ai_tone_friendly) to "friendly and concise",
+            getString(R.string.ai_tone_formal) to "formal and professional",
+            getString(R.string.ai_tone_shorter) to "shorter and more direct, keeping the same meaning",
+            getString(R.string.ai_tone_warmer) to "warmer and more empathetic",
+            getString(R.string.ai_tone_grammar) to "corrected for spelling and grammar only, keeping the wording and tone",
+        )
+        val items = ArrayList(
+            tones.mapIndexed { index, tone ->
+                org.fossify.commons.models.RadioItem(index, tone.first)
+            },
+        )
+        org.fossify.commons.dialogs.RadioGroupDialog(this, items, titleId = R.string.ai_rewrite) { selected ->
+            performAiRewrite(draft, tones[selected as Int].second)
+        }
+    }
+
+    private fun performAiRewrite(draft: String, tone: String) {
         toast(R.string.ai_working)
-        org.quanta.messages.ai.QuantaAiEngine.rewriteMessage(this, draft, "friendly and concise") { result ->
+        org.quanta.messages.ai.QuantaAiEngine.rewriteMessage(this, draft, tone) { result ->
             runOnUiThread {
                 result.fold(
                     onSuccess = { text ->
@@ -1115,7 +1164,8 @@ class ThreadActivity : SimpleActivity() {
             runOnUiThread {
                 result.fold(
                     onSuccess = { summary ->
-                        toast(summary, length = Toast.LENGTH_LONG)
+                        val text = summary.trim().ifBlank { getString(R.string.ai_error, "empty response") }
+                        org.quanta.messages.dialogs.SelectTextDialog(this, text)
                     },
                     onFailure = { toast(getString(R.string.ai_error, it.message ?: "error")) },
                 )
@@ -2323,5 +2373,8 @@ class ThreadActivity : SimpleActivity() {
         private const val MIN_DATE_TIME_DIFF_SECS = 300
         private const val SCROLL_TO_BOTTOM_FAB_LIMIT = 20
         private const val PREFETCH_THRESHOLD = 45
+        private const val AI_ACTION_SMART_REPLY = 0
+        private const val AI_ACTION_REWRITE = 1
+        private const val AI_ACTION_SUMMARIZE = 2
     }
 }

@@ -35,6 +35,17 @@
                 android:text="@string/quanta_ai_intro"
                 android:textSize="@dimen/normal_text_size" />
 
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/ai_usage_hint"
+                style="@style/QuantaCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/medium_margin"
+                android:alpha="0.9"
+                android:padding="@dimen/activity_margin"
+                android:text="@string/ai_compose_hint"
+                android:textSize="@dimen/smaller_text_size" />
+
             <LinearLayout
                 style="@style/QuantaCard"
                 android:layout_width="match_parent"

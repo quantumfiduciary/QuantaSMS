@@ -254,7 +254,7 @@
     <string name="ai_test_failed">Connection failed: %1$s</string>
     <string name="ai_not_configured">Enable AI mode and configure endpoint first</string>
     <string name="ai_local_download_title">Optional GGUF download</string>
-    <string name="ai_local_download_body">Download a GGUF model for use with a local llama.cpp or Ollama server on your network. VibeThinker 3B is strong for reasoning; Qwen 0.5B is lighter. Native on-phone inference is planned.</string>
+    <string name="ai_local_download_body">Optional: download a GGUF model file to this device so you can copy it to a computer running llama.cpp or Ollama on your network. This does NOT run the model on your phone yet — native on-phone inference is planned. Cloud (OpenAI-compatible) mode needs no download.</string>
     <string name="ai_download_model">Download GGUF</string>
     <string name="ai_delete_model">Delete downloaded model</string>
     <string name="ai_download_complete">Download complete</string>
@@ -262,15 +262,25 @@
     <string name="ai_model_downloaded">Downloaded (%1$s on device)</string>
     <string name="ai_model_not_downloaded">Not downloaded %1$s</string>
     <string name="ai_no_download_for_model">This model preset has no bundled download</string>
+    <string name="ai_model_gpt4o_mini_desc">GPT-4o mini — fast, low-cost cloud model. Works with an OpenAI API key. Recommended default for cloud mode.</string>
+    <string name="ai_model_gpt4o_desc">GPT-4o — higher-quality cloud model. Works with an OpenAI API key.</string>
     <string name="ai_model_vibethinker_desc">VibeThinker 3B — reasoning, math, and code. Best via llama serve -hf prithivMLmods/VibeThinker-3B-GGUF:Q4_K_M</string>
     <string name="ai_model_qwen_small_desc">Qwen 2.5 0.5B — fast, lightweight drafts and autocomplete</string>
     <string name="ai_model_gemma_desc">Gemma 2 2B — balanced quality for summaries and rewrites</string>
     <string name="ai_model_custom_desc">Enter the exact model name your OpenAI-compatible server expects</string>
-    <string name="ai_smart_reply">AI smart reply</string>
-    <string name="ai_rewrite_friendly">Rewrite (friendly)</string>
+    <string name="ai_smart_reply">Suggest a reply</string>
+    <string name="ai_rewrite_friendly">Rewrite my draft</string>
+    <string name="ai_rewrite">Rewrite my draft</string>
     <string name="ai_summarize_thread">Summarize thread</string>
     <string name="ai_working">Thinking…</string>
     <string name="ai_error">AI error: %1$s</string>
+    <string name="ai_compose_action">AI</string>
+    <string name="ai_tone_friendly">Friendly &amp; concise</string>
+    <string name="ai_tone_formal">Formal &amp; professional</string>
+    <string name="ai_tone_shorter">Shorter &amp; direct</string>
+    <string name="ai_tone_warmer">Warmer &amp; empathetic</string>
+    <string name="ai_tone_grammar">Fix spelling &amp; grammar</string>
+    <string name="ai_compose_hint">Tip: tap the AI button on the compose bar to suggest a reply, rewrite your draft, or summarize a conversation. Long-press it to open these settings.</string>
     <!-- Group messaging -->
     <string name="group_mms">Group MMS</string>
     <string name="broadcast_sms">Broadcast SMS</string>
