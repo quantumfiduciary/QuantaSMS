@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="compressed_files" path="compressed/"/>
+    <cache-path name="attachment_files" path="attachments/"/>
+    <files-path name="nearby_files" path="nearby_files/"/>
+    <files-path name="voice_notes" path="voice-notes/"/>
+</paths>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <org.fossify.commons.views.MyAppBarLayout
+        android:id="@+id/nearby_appbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/nearby_toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:title="@string/nearby_title" />
+    </org.fossify.commons.views.MyAppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nearby_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/nearby_status"
+                style="@style/QuantaCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/activity_margin"
+                android:text="@string/nearby_disabled" />
+
+            <org.fossify.commons.views.MyTextView
+                style="@style/QuantaSectionTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/nearby_devices" />
+
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/nearby_devices_empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:alpha="0.7"
+                android:paddingHorizontal="@dimen/activity_margin"
+                android:paddingBottom="@dimen/small_margin"
+                android:text="@string/nearby_devices_empty"
+                android:visibility="gone" />
+
+            <org.fossify.commons.views.MyRecyclerView
+                android:id="@+id/nearby_devices_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+            <org.fossify.commons.views.MyTextView
+                style="@style/QuantaSectionTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/nearby_conversations" />
+
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/nearby_conversations_empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:alpha="0.7"
+                android:paddingHorizontal="@dimen/activity_margin"
+                android:paddingBottom="@dimen/small_margin"
+                android:text="@string/nearby_conversations_empty"
+                android:visibility="gone" />
+
+            <org.fossify.commons.views.MyRecyclerView
+                android:id="@+id/nearby_conversations_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

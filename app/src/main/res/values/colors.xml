@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="quanta_primary">#4F46E5</color>
+    <color name="quanta_primary_dark">#312E81</color>
+    <color name="quantasms_launcher_background">#000000</color>
+    <color name="quanta_accent">#818CF8</color>
+    <color name="quanta_surface">#0F172A</color>
+    <color name="quanta_surface_card">#1E293B</color>
+    <color name="quanta_stroke">#334155</color>
+    <color name="quanta_on_surface">#F8FAFC</color>
+</resources>

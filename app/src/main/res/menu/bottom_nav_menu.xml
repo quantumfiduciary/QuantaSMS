@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_inbox"
+        android:icon="@drawable/ic_sms_vector"
+        android:title="@string/nav_inbox" />
+    <item
+        android:id="@+id/nav_search"
+        android:icon="@drawable/ic_search_vector"
+        android:title="@string/nav_search" />
+    <item
+        android:id="@+id/nav_nearby"
+        android:icon="@drawable/ic_nearby_vector"
+        android:title="@string/nav_nearby" />
+    <item
+        android:id="@+id/nav_settings"
+        android:icon="@drawable/ic_settings_cog_vector"
+        android:title="@string/nav_settings" />
+    <item
+        android:id="@+id/nav_more"
+        android:icon="@drawable/ic_three_dots_vector"
+        android:title="@string/nav_more" />
+</menu>

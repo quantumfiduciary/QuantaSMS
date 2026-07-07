@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/nearby_thread_incognito"
+        android:title="@string/nearby_incognito_thread"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/nearby_thread_trust"
+        android:title="@string/nearby_trust_device"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/nearby_thread_block"
+        android:title="@string/nearby_block_device"
+        app:showAsAction="never" />
+</menu>
