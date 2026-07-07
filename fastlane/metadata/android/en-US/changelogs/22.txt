@@ -1,0 +1,1 @@
+Quanta Nearby crash fix: hardened local database recovery, synchronized LAN startup, and safer screen loading. Install QuantaSMS-2.0.1.apk from Releases.

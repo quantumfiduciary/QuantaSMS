@@ -16,6 +16,8 @@ import org.quanta.messages.services.NearbyService
 
 object NearbyManager {
 
+    private val stateLock = Any()
+
     private var certBundle: NearbyCertificate.CertBundle? = null
     private var server: NearbyServer? = null
     private var discovery: NearbyDiscovery? = null
@@ -28,6 +30,7 @@ object NearbyManager {
             return
         }
         ensureBackgroundThread {
+            synchronized(stateLock) {
             try {
                 stop(appContext)
                 certBundle = NearbyCertificate.loadOrCreate(appContext)
@@ -68,14 +71,16 @@ object NearbyManager {
 
                 ClipboardRelayService.start(appContext)
                 NearbyService.start(appContext)
-            } catch (e: Exception) {
-                android.util.Log.e("NearbyManager", "Failed to start Nearby", e)
+            } catch (t: Throwable) {
+                android.util.Log.e("NearbyManager", "Failed to start Nearby", t)
                 stop(appContext)
+            }
             }
         }
     }
 
     fun stop(context: Context) {
+        synchronized(stateLock) {
         discovery?.stop()
         discovery = null
         mdnsDiscovery?.stop()
@@ -84,6 +89,7 @@ object NearbyManager {
         server = null
         ClipboardRelayService.stop(context)
         NearbyService.stop(context)
+        }
     }
 
     fun selfInfo(context: Context): DeviceInfoDto {
