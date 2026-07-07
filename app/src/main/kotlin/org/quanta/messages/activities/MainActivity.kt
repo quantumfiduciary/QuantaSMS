@@ -94,7 +94,7 @@ class MainActivity : SimpleActivity() {
     private var messengerInitialized = false
     private lateinit var speechInputHelper: SpeechInputHelper
     private var shakeDetector: org.quanta.messages.helpers.ShakeDetector? = null
-    private var swipeUpDetector: org.quanta.messages.helpers.SwipeUpDetector? = null
+    private var inboxGestureDetector: org.quanta.messages.helpers.InboxGestureDetector? = null
 
     private val binding by viewBinding(ActivityMainBinding::inflate)
 
@@ -154,11 +154,22 @@ class MainActivity : SimpleActivity() {
             shakeDetector?.stop()
             shakeDetector = org.quanta.messages.helpers.ShakeDetector(this) {
                 UiSoundHelper.playClick(this)
-                launchNewConversation()
+                runShakeAction()
             }.also { it.start() }
         } else {
             shakeDetector?.stop()
             shakeDetector = null
+        }
+        setupGestureShortcuts()
+    }
+
+    private fun runShakeAction() {
+        when (config.gestureShakeAction) {
+            org.quanta.messages.helpers.GESTURE_SHAKE_ACTION_SEARCH ->
+                startActivity(Intent(this, SearchActivity::class.java))
+            org.quanta.messages.helpers.GESTURE_SHAKE_ACTION_SCROLL_TOP ->
+                binding.conversationsList.smoothScrollToPosition(0)
+            else -> launchNewConversation()
         }
     }
 
@@ -707,15 +718,43 @@ class MainActivity : SimpleActivity() {
     }
 
     private fun setupGestureShortcuts() {
-        if (config.gestureSwipeUpSearch) {
-            swipeUpDetector = org.quanta.messages.helpers.SwipeUpDetector(this) {
-                UiSoundHelper.playClick(this)
-                startActivity(Intent(this, SearchActivity::class.java))
-            }
-            binding.conversationsList.setOnTouchListener { view, event ->
-                swipeUpDetector?.onTouchEvent(event)
-                view.onTouchEvent(event)
-            }
+        val swipeUp = config.gestureSwipeUpSearch
+        val swipeDown = config.gestureSwipeDownCompose
+        val doubleTap = config.gestureDoubleTapScrollTop
+        if (!swipeUp && !swipeDown && !doubleTap) {
+            binding.conversationsList.setOnTouchListener(null)
+            inboxGestureDetector = null
+            return
+        }
+        inboxGestureDetector = org.quanta.messages.helpers.InboxGestureDetector(
+            context = this,
+            onSwipeUp = if (swipeUp) {
+                {
+                    UiSoundHelper.playClick(this)
+                    startActivity(Intent(this, SearchActivity::class.java))
+                }
+            } else {
+                null
+            },
+            onSwipeDown = if (swipeDown) {
+                {
+                    UiSoundHelper.playClick(this)
+                    launchNewConversation()
+                }
+            } else {
+                null
+            },
+            onDoubleTap = if (doubleTap) {
+                {
+                    binding.conversationsList.smoothScrollToPosition(0)
+                }
+            } else {
+                null
+            },
+        )
+        binding.conversationsList.setOnTouchListener { view, event ->
+            inboxGestureDetector?.onTouchEvent(event)
+            view.onTouchEvent(event)
         }
     }
 

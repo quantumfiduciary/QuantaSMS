@@ -206,9 +206,16 @@
     <string name="settings_support_summary">Sponsor on GitHub or Buy Me a Coffee (optional)</string>
     <string name="sim_picker_summary">Choose which SIM card sends this message on dual-SIM phones.</string>
     <string name="gesture_settings">Gestures &amp; motion</string>
-    <string name="gesture_settings_summary">Slide, shake, and flip actions for quick shortcuts</string>
+    <string name="gesture_settings_summary">Shake, swipe, and tap shortcuts for the inbox</string>
     <string name="gesture_shake_compose">Shake to compose</string>
+    <string name="gesture_shake_enabled">Shake phone shortcut</string>
+    <string name="gesture_shake_action_label">Shake action: %1$s</string>
+    <string name="gesture_action_compose">New conversation</string>
+    <string name="gesture_action_search">Open search</string>
+    <string name="gesture_action_scroll_top">Scroll inbox to top</string>
     <string name="gesture_swipe_up_search">Swipe up on inbox to search</string>
+    <string name="gesture_swipe_down_compose">Swipe down on inbox to compose</string>
+    <string name="gesture_double_tap_scroll_top">Double-tap inbox to scroll to top</string>
     <string name="quanta_ai_settings">Quanta AI (optional)</string>
     <string name="quanta_ai_summary">Open-source AI via local server or OpenAI-compatible API. All features are free.</string>
     <string name="quanta_ai_free_notice">All Quanta AI features are free and open source. Optional support on Buy Me a Coffee helps fund development.</string>
@@ -322,7 +329,7 @@
     <string name="screenshot_block">Block screenshots</string>
     <string name="hide_recents_preview">Hide preview in app switcher</string>
     <string name="incognito_thread">Incognito conversation</string>
-    <string name="incognito_thread_summary">Hidden from inbox, no notifications</string>
+    <string name="incognito_thread_summary">Silences notifications and skips companion sync for this chat</string>
     <string name="clipboard_auto_clear">Auto-clear clipboard</string>
     <string name="clipboard_never">Never</string>
     <string name="confirm_before_send">Confirm before sending</string>

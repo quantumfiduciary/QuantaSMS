@@ -522,6 +522,18 @@ class Config(context: Context) : BaseConfig(context) {
         get() = prefs.getBoolean(GESTURE_SWIPE_UP_SEARCH, false)
         set(value) = prefs.edit().putBoolean(GESTURE_SWIPE_UP_SEARCH, value).apply()
 
+    var gestureSwipeDownCompose: Boolean
+        get() = prefs.getBoolean(GESTURE_SWIPE_DOWN_COMPOSE, false)
+        set(value) = prefs.edit().putBoolean(GESTURE_SWIPE_DOWN_COMPOSE, value).apply()
+
+    var gestureDoubleTapScrollTop: Boolean
+        get() = prefs.getBoolean(GESTURE_DOUBLE_TAP_SCROLL_TOP, false)
+        set(value) = prefs.edit().putBoolean(GESTURE_DOUBLE_TAP_SCROLL_TOP, value).apply()
+
+    var gestureShakeAction: String
+        get() = prefs.getString(GESTURE_SHAKE_ACTION, GESTURE_SHAKE_ACTION_COMPOSE)!!
+        set(value) = prefs.edit().putString(GESTURE_SHAKE_ACTION, value).apply()
+
     var quantaFeaturesUnlocked: Boolean
         get() = prefs.getBoolean(QUANTA_FEATURES_UNLOCKED, false)
         set(value) = prefs.edit().putBoolean(QUANTA_FEATURES_UNLOCKED, value).apply()

@@ -142,6 +142,25 @@ android {
     }
 }
 
+// Rename output APKs to "QuantaSMS-<version>.apk" (no "core"/"debug" in the filename).
+// The modern AGP DSL no longer exposes applicationVariants for renaming, so rename the produced
+// APK after assembling. Debug and release land in separate folders, so the shared name never collides.
+tasks.matching { it.name.startsWith("assemble") }.configureEach {
+    doLast {
+        val apkVersionName = project.property("VERSION_NAME").toString()
+        val apkRoot = layout.buildDirectory.dir("outputs/apk").orNull?.asFile ?: return@doLast
+        apkRoot.walkTopDown()
+            .filter { it.isFile && it.extension == "apk" }
+            .forEach { apk ->
+                val renamed = File(apk.parentFile, "QuantaSMS-$apkVersionName.apk")
+                if (apk.name != renamed.name) {
+                    apk.copyTo(renamed, overwrite = true)
+                    apk.delete()
+                }
+            }
+    }
+}
+
 detekt {
     baseline = file("detekt-baseline.xml")
     config.setFrom("$rootDir/detekt.yml")
