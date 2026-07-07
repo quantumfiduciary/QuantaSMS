@@ -7,7 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ## [2.0.0] - 2026-07-07
-First QuantaSMS release, an independent fork of Fossify Messages 1.8.0.
+First QuantaSMS release, an independent fork of Fossify Messages 1.8.0. Created as a privacy-first
+alternative after Samsung Messages was discontinued on 2026-07-06 and users were pushed toward
+cloud-based Google Messages.
 
 ### Added
 - Quanta AI (optional): connect an OpenAI-compatible API or a local llama.cpp / Ollama server to

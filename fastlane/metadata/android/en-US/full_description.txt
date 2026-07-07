@@ -1,5 +1,7 @@
 QuantaSMS is a private, open-source SMS/MMS app that keeps your messages on your device — never in the cloud.
 
+With Samsung Messages discontinued and most people pushed toward cloud-based Google Messages, QuantaSMS is the privacy-first alternative: a modern messaging app with no Google account, no ads, and no trackers. Every networked feature is opt-in and points at infrastructure you control.
+
 📱 STAY CONNECTED WITH EASE:
 Send SMS and MMS messages, including group conversations, and express yourself with photos, emojis, and quick replies.
 
