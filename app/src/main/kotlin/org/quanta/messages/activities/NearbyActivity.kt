@@ -14,7 +14,6 @@ import org.quanta.messages.adapters.NearbyDevicesAdapter
 import org.quanta.messages.databinding.ActivityNearbyBinding
 import org.quanta.messages.extensions.config
 import org.quanta.messages.models.Events
-import org.quanta.messages.nearby.NearbyManager
 import org.quanta.messages.nearby.NearbyPeerRegistry
 import org.quanta.messages.nearby.NearbyRepository
 import org.greenrobot.eventbus.EventBus
@@ -31,8 +30,16 @@ class NearbyActivity : SimpleActivity() {
         setContentView(binding.root)
         setupEdgeToEdge(padBottomSystem = listOf(binding.nearbyScroll))
         setupMaterialScrollListener(binding.nearbyScroll, binding.nearbyAppbar)
-        bus = EventBus.getDefault().also { it.register(this) }
-        binding.nearbyToolbar.inflateMenu(R.menu.menu_nearby)
+        bus = EventBus.getDefault().also { eventBus ->
+            if (!eventBus.isRegistered(this)) {
+                eventBus.register(this)
+            }
+        }
+        runCatching {
+            binding.nearbyToolbar.inflateMenu(R.menu.menu_nearby)
+        }.onFailure {
+            android.util.Log.e("NearbyActivity", "Failed to inflate toolbar menu", it)
+        }
         binding.nearbyToolbar.setOnMenuItemClickListener { item ->
             when (item.itemId) {
                 R.id.nearby_companion -> {
@@ -76,13 +83,11 @@ class NearbyActivity : SimpleActivity() {
         binding.root.setBackgroundColor(getProperBackgroundColor())
         updateTextColors(binding.root)
         refreshUi()
-        if (config.nearbyEnabled) {
-            NearbyManager.applyState(this)
-        }
     }
 
     override fun onDestroy() {
-        bus?.unregister(this)
+        bus?.takeIf { it.isRegistered(this) }?.unregister(this)
+        bus = null
         super.onDestroy()
     }
 
@@ -122,11 +127,12 @@ class NearbyActivity : SimpleActivity() {
         ensureBackgroundThread {
             val peers = try {
                 NearbyRepository.getPeers(this)
-            } catch (e: Exception) {
-                android.util.Log.e("NearbyActivity", "Failed to load conversations", e)
+            } catch (t: Throwable) {
+                android.util.Log.e("NearbyActivity", "Failed to load conversations", t)
                 emptyList()
             }
             runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
                 (binding.nearbyConversationsList.adapter as? NearbyConversationsAdapter)?.updateItems(peers)
                 binding.nearbyConversationsEmpty.beVisibleIf(peers.isEmpty())
             }
