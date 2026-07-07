@@ -8,40 +8,57 @@ os.makedirs(os.path.join(res, "drawable-nodpi"), exist_ok=True)
 img = Image.open(src).convert("RGBA")
 w, h = img.size
 
-full_path = os.path.join(res, "drawable-nodpi", "ic_quantasms_logo.png")
-img.save(full_path, optimize=True)
+# Keep the full logo (mark + wordmark) for the About screen / store listing.
+img.save(os.path.join(res, "drawable-nodpi", "ic_quantasms_logo.png"), optimize=True)
 
-left, top, right, bottom = int(w * 0.05), int(h * 0.02), int(w * 0.95), int(h * 0.56)
-icon = img.crop((left, top, right, bottom))
+# The launcher mark is the quantum "Q" + particle swirl in the top ~66% of the artwork,
+# above the "QUANTASMS" wordmark. Crop that band first.
+mark = img.crop((0, 0, w, int(h * 0.66)))
 
-side = max(icon.width, icon.height)
+# Knock out the near-black background to transparency so the glow floats on the icon background.
+THRESH = 22
+px = mark.load()
+for y in range(mark.height):
+    for x in range(mark.width):
+        r, g, b, a = px[x, y]
+        if r < THRESH and g < THRESH and b < THRESH:
+            px[x, y] = (0, 0, 0, 0)
+
+# Tighten to the actual glowing content so the mark isn't off-center or tiny.
+bbox = mark.getbbox()
+content = mark.crop(bbox) if bbox else mark
+
+# Center the content on a transparent square.
+side = max(content.width, content.height)
 square = Image.new("RGBA", (side, side), (0, 0, 0, 0))
-ox = (side - icon.width) // 2
-oy = (side - icon.height) // 2
-square.paste(icon, (ox, oy))
+square.paste(content, ((side - content.width) // 2, (side - content.height) // 2), content)
 
-pixels = square.load()
-for y in range(square.height):
-    for x in range(square.width):
-        r, g, b, a = pixels[x, y]
-        if r < 35 and g < 35 and b < 35:
-            pixels[x, y] = (0, 0, 0, 0)
 
-fg = square.resize((432, 432), Image.Resampling.LANCZOS)
-fg_path = os.path.join(res, "drawable-nodpi", "ic_quantasms_launcher_fg.png")
-fg.save(fg_path, optimize=True)
+def compose_foreground(canvas_size, content_fraction):
+    canvas = Image.new("RGBA", (canvas_size, canvas_size), (0, 0, 0, 0))
+    target = int(canvas_size * content_fraction)
+    scaled = square.resize((target, target), Image.Resampling.LANCZOS)
+    offset = (canvas_size - target) // 2
+    canvas.paste(scaled, (offset, offset), scaled)
+    return canvas
 
+
+# Adaptive foreground: 432px canvas, content kept within the ~72% safe zone so the mask never clips it.
+fg = compose_foreground(432, 0.72)
+fg.save(os.path.join(res, "drawable-nodpi", "ic_quantasms_launcher_fg.png"), optimize=True)
+
+# Monochrome (themed icons): white silhouette from the foreground alpha.
 mono = Image.new("RGBA", (432, 432), (0, 0, 0, 0))
 mono_px = mono.load()
 fg_px = fg.load()
 for y in range(432):
     for x in range(432):
-        r, g, b, a = fg_px[x, y]
+        a = fg_px[x, y][3]
         if a > 40:
             mono_px[x, y] = (255, 255, 255, a)
-mono_path = os.path.join(res, "drawable-nodpi", "ic_quantasms_launcher_mono.png")
-mono.save(mono_path, optimize=True)
+mono.save(os.path.join(res, "drawable-nodpi", "ic_quantasms_launcher_mono.png"), optimize=True)
 
+# Legacy square/round mipmaps for pre-API 26 launchers: mark on a solid black tile.
 sizes = {
     "mipmap-mdpi": 48,
     "mipmap-hdpi": 72,
@@ -53,18 +70,25 @@ for folder, size in sizes.items():
     out_dir = os.path.join(res, folder)
     os.makedirs(out_dir, exist_ok=True)
     legacy = Image.new("RGBA", (size, size), (0, 0, 0, 255))
-    fg_small = square.resize((int(size * 0.82), int(size * 0.82)), Image.Resampling.LANCZOS)
-    legacy.paste(fg_small, ((size - fg_small.width) // 2, (size - fg_small.height) // 2), fg_small)
+    content_side = int(size * 0.80)
+    scaled = square.resize((content_side, content_side), Image.Resampling.LANCZOS)
+    legacy.paste(scaled, ((size - content_side) // 2, (size - content_side) // 2), scaled)
     legacy.save(os.path.join(out_dir, "ic_launcher.png"))
     legacy.save(os.path.join(out_dir, "ic_launcher_round.png"))
 
+# Store assets.
 fl_dir = r"D:\APPS\smsapp\Messages-main\Messages-main\fastlane\metadata\android\en-US\images"
 os.makedirs(fl_dir, exist_ok=True)
-store = img.resize((512, 512), Image.Resampling.LANCZOS)
-store.save(os.path.join(fl_dir, "icon.png"), optimize=True)
+Image.new("RGBA", (512, 512), (0, 0, 0, 255)).alpha_composite(
+    compose_foreground(512, 0.80)
+) or None
+store = Image.new("RGBA", (512, 512), (0, 0, 0, 255))
+store.alpha_composite(compose_foreground(512, 0.80))
+store.convert("RGB").save(os.path.join(fl_dir, "icon.png"), optimize=True)
+
 feature_bg = Image.new("RGB", (1024, 500), (0, 0, 0))
 logo_wide = img.resize((500, 500), Image.Resampling.LANCZOS)
-feature_bg.paste(logo_wide, (262, 0))
+feature_bg.paste(logo_wide, (262, 0), logo_wide)
 feature_bg.save(os.path.join(fl_dir, "featureGraphic.png"), optimize=True)
 
 print("Generated logo assets OK")

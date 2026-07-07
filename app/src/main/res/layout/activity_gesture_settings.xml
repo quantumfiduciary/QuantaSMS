@@ -40,7 +40,15 @@
                 style="@style/SettingsHolderSwitchStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/gesture_shake_compose" />
+                android:text="@string/gesture_shake_enabled" />
+
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/gesture_shake_action"
+                style="@style/SettingsHolderTextViewStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?selectableItemBackground"
+                android:padding="@dimen/activity_margin" />
 
             <org.fossify.commons.views.MyMaterialSwitch
                 android:id="@+id/gesture_swipe_up_search"
@@ -48,6 +56,20 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/gesture_swipe_up_search" />
+
+            <org.fossify.commons.views.MyMaterialSwitch
+                android:id="@+id/gesture_swipe_down_compose"
+                style="@style/SettingsHolderSwitchStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/gesture_swipe_down_compose" />
+
+            <org.fossify.commons.views.MyMaterialSwitch
+                android:id="@+id/gesture_double_tap_scroll_top"
+                style="@style/SettingsHolderSwitchStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/gesture_double_tap_scroll_top" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </LinearLayout>

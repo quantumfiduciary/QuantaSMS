@@ -62,11 +62,98 @@ every networked feature is opt-in and points at infrastructure **you** control.
 - **Powerful search** — filter by unread, groups, attachments, and scheduled messages.
 - **Compose tools** — schedule messages, templates, attachments, dual-SIM picker.
 - **My Notes** — local text and voice notes with waveform playback.
+- **Gesture shortcuts** — shake (compose / search / scroll to top), swipe up to search, swipe down to
+  compose, and double-tap to jump to the top of the inbox.
 - **Privacy & security** — screenshot blocking, incognito threads, an audit log, and a local-only mode.
 - **Quanta Nearby** — LocalSend-compatible LAN messaging and file sharing (off by default).
 - **Quanta AI (optional)** — connect a local server or any OpenAI-compatible API you control. All AI
   features are free and open source.
-- **Developer API gateway (optional)** — a local HTTP server (off by default) for programmatic SMS.
+- **Developer SMS gateway (optional)** — a local HTTP server (off by default) for programmatic SMS.
+
+---
+
+## Feature deep-dive
+
+QuantaSMS ships several capabilities you won't find in a typical SMS app. Each is **local-first** and,
+where networking is involved, **opt-in** and pointed at infrastructure you control.
+
+### ✨ Quanta AI — bring-your-own AI, no cloud lock-in
+
+Most "AI messaging" sends your texts to a vendor's servers. Quanta AI never does that automatically —
+**you choose the provider and you choose when to invoke it.**
+
+- **Two modes:** connect an **OpenAI-compatible API** (with your own key) or a **local server** you run
+  yourself (llama.cpp / Ollama on your LAN). Presets included: GPT-4o mini / GPT-4o for cloud,
+  VibeThinker 3B / Qwen 0.5B / Gemma 2 2B for local — or enter a custom model name.
+- **Where to use it:** in any conversation, tap the **AI button on the compose bar** (or the overflow
+  menu) for:
+  - **Suggest a reply** — drafts a context-aware response into your input box.
+  - **Rewrite my draft** — with a tone picker (friendly, formal, shorter, warmer, or fix grammar).
+  - **Summarize thread** — condenses a long conversation into a few bullet points in a dialog.
+- **Privacy:** SMS stays on-device. Text is only sent to your configured endpoint when you explicitly
+  trigger an AI action. Configure it under **Settings → Quanta AI**. It's free and open source.
+
+### 📡 Quanta Nearby — LocalSend-style LAN sharing
+
+Send messages and files to your other devices over **Wi‑Fi, with no internet and no account** —
+inspired by LocalSend.
+
+- **Peer-to-peer over your LAN** with mDNS discovery, so devices find each other automatically.
+- **End-to-end encrypted** transfers with **PIN pairing** and pinned trusted devices.
+- **Stealth mode** keeps you undiscoverable until you want to pair.
+- **Per-device incognito** hides a peer from the inbox strip and suppresses its notifications.
+- Find it in the **bottom bar → Nearby**, or configure it under **Settings → Nearby**. Off by default.
+
+### 🖥️ Web Companion — your phone's SMS on your computer
+
+A **KDE Connect–inspired** companion that runs a local web UI so you can work from your desktop —
+over your own network, not a cloud relay.
+
+- **SMS sync** — read and send texts from the browser.
+- **Notification relay** — see phone notifications on your computer.
+- **Telephony relay**, **clipboard sync**, and **find-my-phone** (ring your device).
+- Paired and served locally; open it from **Nearby → Companion**. Everything is opt-in per feature.
+
+### 🗒️ My Notes — private text & voice notes
+
+A local scratchpad that lives inside your messaging app, so quick thoughts don't require another app.
+
+- **Text notes** and **voice notes** with **waveform playback**.
+- Stored **on-device**; nothing is uploaded.
+- Optionally pinned to the top of your inbox for fast access. Find it under **Settings → My Notes**.
+
+### 🔌 Developer SMS gateway — automate texting
+
+A small **local HTTP server** (Ktor) for programmatic SMS from your scripts, home automation, or LAN
+tools — entirely self-hosted.
+
+- **Off by default**, disabled entirely in local-only mode.
+- **HTTP Basic auth** (your username/password) on a configurable **port (default 8080)**.
+- Send via `POST /message`:
+
+```bash
+curl -u USER:PASS http://PHONE_IP:8080/message \
+  -H "Content-Type: application/json" \
+  -d '{"textMessage":{"text":"Hello from QuantaSMS"},"phoneNumbers":["+15551234567"]}'
+```
+
+- Every gateway send is written to the on-device **audit log**. Configure under **Settings → Developer**.
+
+### 🕵️ Incognito conversations — how it works
+
+Incognito is a **per-conversation privacy toggle**, useful when you don't want a specific chat drawing
+attention or leaving your phone.
+
+- **How to enable:** open the conversation → **⋮ overflow menu → Incognito conversation**. Toggle it off
+  the same way (a toast confirms the change).
+- **What it does today:**
+  - **Silences notifications** for that thread — no banner, sound, or preview when new messages arrive.
+  - **Excludes the thread from Web Companion sync / notification relay**, so it won't appear on your
+    paired computer.
+- **What it does *not* do:** it doesn't hide the thread from the inbox or lock it behind a password.
+  For that, use **App lock** and **screenshot blocking** under **Settings → Privacy & security**.
+- **Tip:** combine incognito (no alerts) with **app lock** (no access without unlock) for a sensitive
+  conversation you want kept quiet and protected.
 
 ---
 
@@ -80,7 +167,7 @@ every networked feature is opt-in and points at infrastructure **you** control.
 
 ### Option A — download a prebuilt APK
 
-1. Grab the latest `quantasms-*-core-debug.apk` from the
+1. Grab the latest `QuantaSMS-*.apk` from the
    [**Releases**](https://github.com/quantumfiduciary/QuantaSMS/releases) page.
 2. On your phone, enable **Settings → Apps → Special access → Install unknown apps** for your browser/file manager.
 3. Open the APK and tap **Install**.
@@ -105,7 +192,7 @@ $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
 The APK is written to:
 
 ```
-app/build/outputs/apk/core/debug/quantasms-2.0.0-core-debug.apk
+app/build/outputs/apk/core/debug/QuantaSMS-2.0.0.apk
 ```
 
 Install it over USB with `adb install -r <path-to-apk>`.
