@@ -12,7 +12,22 @@ data class QuantaAiModelPreset(
 
 object QuantaAiModelCatalog {
 
+    const val DEFAULT_CLOUD_ID = "gpt-4o-mini"
+    const val DEFAULT_LOCAL_ID = "vibethinker-3b-q4"
+
     val presets = listOf(
+        QuantaAiModelPreset(
+            id = "gpt-4o-mini",
+            displayName = "GPT-4o mini (cloud)",
+            apiModelName = "gpt-4o-mini",
+            descriptionRes = org.quanta.messages.R.string.ai_model_gpt4o_mini_desc,
+        ),
+        QuantaAiModelPreset(
+            id = "gpt-4o",
+            displayName = "GPT-4o (cloud)",
+            apiModelName = "gpt-4o",
+            descriptionRes = org.quanta.messages.R.string.ai_model_gpt4o_desc,
+        ),
         QuantaAiModelPreset(
             id = "vibethinker-3b-q4",
             displayName = "VibeThinker 3B (Q4_K_M)",
@@ -50,6 +65,9 @@ object QuantaAiModelCatalog {
 
     fun fromId(id: String): QuantaAiModelPreset =
         presets.find { it.id == id } ?: presets.first()
+
+    /** A preset is "local" if it ships a GGUF for use with a local server. */
+    fun isLocalPreset(preset: QuantaAiModelPreset): Boolean = preset.ggufUrl != null
 
     fun modelsDir(context: android.content.Context): java.io.File =
         java.io.File(context.filesDir, "ai-models").apply { mkdirs() }

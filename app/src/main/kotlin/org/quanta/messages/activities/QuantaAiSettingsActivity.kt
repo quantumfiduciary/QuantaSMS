@@ -137,7 +137,27 @@ class QuantaAiSettingsActivity : SimpleActivity() {
         val checked = items.find { it.value == config.aiMode }?.id ?: 0
         RadioGroupDialog(this, items, checked) { selected ->
             config.aiMode = selected as String
+            alignModelPresetWithMode()
             refreshUi()
+        }
+    }
+
+    // Keep the selected model sensible for the chosen connection: cloud endpoints need a cloud
+    // model name (e.g. gpt-4o-mini), while a local server needs a GGUF model. This makes each mode
+    // work out of the box instead of sending a GGUF repo name to OpenAI (or vice versa).
+    private fun alignModelPresetWithMode() {
+        val preset = QuantaAiModelCatalog.fromId(config.aiModelPreset)
+        if (preset.id == "custom") return
+        val mode = QuantaAiMode.fromId(config.aiMode)
+        val isLocalModel = QuantaAiModelCatalog.isLocalPreset(preset)
+        when (mode) {
+            QuantaAiMode.OPENAI_COMPAT -> if (isLocalModel) {
+                config.aiModelPreset = QuantaAiModelCatalog.DEFAULT_CLOUD_ID
+            }
+            QuantaAiMode.LOCAL_SERVER -> if (!isLocalModel) {
+                config.aiModelPreset = QuantaAiModelCatalog.DEFAULT_LOCAL_ID
+            }
+            QuantaAiMode.OFF -> Unit
         }
     }
 

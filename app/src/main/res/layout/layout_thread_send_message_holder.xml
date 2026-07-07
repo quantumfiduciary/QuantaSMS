@@ -117,6 +117,34 @@
             android:paddingVertical="@dimen/tiny_margin">
 
             <LinearLayout
+                android:id="@+id/compose_tool_ai"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="?selectableItemBackgroundBorderless"
+                android:gravity="center_horizontal"
+                android:minWidth="56dp"
+                android:orientation="vertical"
+                android:paddingHorizontal="@dimen/small_margin"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <ImageView
+                    android:id="@+id/compose_tool_ai_icon"
+                    android:layout_width="@dimen/normal_icon_size"
+                    android:layout_height="@dimen/normal_icon_size"
+                    android:contentDescription="@string/ai_compose_action"
+                    android:padding="@dimen/small_margin"
+                    android:src="@drawable/ic_settings_ai_vector" />
+
+                <org.fossify.commons.views.MyTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1"
+                    android:text="@string/ai_compose_action"
+                    android:textSize="@dimen/smaller_text_size" />
+            </LinearLayout>
+
+            <LinearLayout
                 android:id="@+id/compose_tool_schedule"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
