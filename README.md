@@ -34,6 +34,22 @@ or a self-hosted / OpenAI-compatible AI endpoint you configure yourself).
 
 ---
 
+## Why QuantaSMS?
+
+On **July 6, 2026, Samsung shut down Samsung Messages** in the US and began pushing Galaxy owners to
+switch to **Google Messages**, promising to migrate their message history over
+([Droid Life](https://www.droid-life.com/2026/07/06/samsung-messages-discontinued-switch-google-messages/)).
+For most people the "default" path now leads to Google Messages — a closed-source app tied to a Google
+account, with cloud-routed RCS and Gemini-powered features
+([9to5Google](https://9to5google.com/2026/06/27/new-google-messages-featur)).
+
+That's a great experience for many users, but it isn't a *privacy-first* one. QuantaSMS exists as the
+alternative for people who want a modern, well-designed messaging app **without** handing their
+conversations to a cloud provider. Your messages stay on your device, there are no ads or trackers, and
+every networked feature is opt-in and points at infrastructure **you** control.
+
+---
+
 ## Highlights
 
 - **Modern themed UI** — six theme presets plus a fully custom theme:
@@ -96,7 +112,34 @@ Install it over USB with `adb install -r <path-to-apk>`.
 
 ---
 
-## How QuantaSMS compares
+## QuantaSMS vs. Google Messages
+
+If Samsung (or your carrier) is nudging you toward Google Messages, here's how QuantaSMS compares. The
+goal isn't feature parity with a cloud platform — it's giving you a private, local-first option.
+
+| Capability | Google Messages | **QuantaSMS** |
+| --- | :---: | :---: |
+| Open source | ❌ Proprietary | ✅ GPL v3 |
+| No ads / no tracking / no telemetry | ❌ Google analytics & services | ✅ None |
+| Works without a Google account | ❌ | ✅ |
+| Messages stored locally by default | ⚠️ Cloud-backed (RCS, backup) | ✅ On-device only |
+| SMS + MMS | ✅ | ✅ |
+| RCS chat (typing, read receipts, hi-res media) | ✅ via Google servers | ❌ SMS/MMS only |
+| End-to-end encryption | ✅ RCS (Google-routed, incl. iOS 26.5+) | ✅ Optional SMS E2EE between QuantaSMS users |
+| AI assist | ✅ Magic Compose / Gemini (cloud) | ✅ Quanta AI — **bring-your-own** local or OpenAI-compatible endpoint |
+| Chat themes / customization | ✅ Chat themes | ✅ 6 theme presets + fully custom |
+| Scheduled messages | ✅ | ✅ |
+| Advanced search & filters | ⚠️ basic | ✅ unread / groups / attachments / scheduled |
+| Local notes (text + voice) | ❌ | ✅ |
+| Screenshot block / incognito / audit log | ❌ | ✅ |
+| LAN file/message sharing | ❌ | ✅ Quanta Nearby (LocalSend-compatible) |
+| Local API gateway for automation | ❌ | ✅ (opt-in) |
+
+**Honest trade-off:** Google Messages has full **RCS** (delivered through Google's servers). QuantaSMS
+is deliberately **SMS/MMS-only** and local-first — you trade cloud RCS features for keeping your
+conversations off third-party servers.
+
+### How QuantaSMS compares to other open-source clients
 
 | Capability | Stock / carrier SMS | Fossify Messages | **QuantaSMS** |
 | --- | :---: | :---: | :---: |
@@ -114,7 +157,7 @@ Install it over USB with `adb install -r <path-to-apk>`.
 | Optional on-device / self-hosted AI | ❌ | ❌ | ✅ Quanta AI |
 | Local API gateway for automation | ❌ | ❌ | ✅ (opt-in) |
 
-*Comparison reflects typical configurations; individual OEM SMS apps vary.*
+*Comparisons reflect typical configurations as of mid-2026; cloud apps and OEM SMS apps change often.*
 
 ---
 
