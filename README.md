@@ -153,10 +153,6 @@ under **Settings → General → Sponsorships** if it isn't visible yet.
 - MMS handling via `android-smsmms`; UI/common utilities via the `fossify-commons` library (Apache 2.0 / GPL).
 - QuantaSMS is an independent fork and is not affiliated with or endorsed by Fossify or Simple Mobile Tools.
 
-> **Roadmap note:** the app currently consumes `fossify-commons` as a Maven dependency
-> (`org.fossify.commons`). Vendoring it under `org.quanta.commons` to fully drop the `org.fossify`
-> namespace from dependencies is a planned next step.
-
 ## License
 
 GPL v3 — see [LICENSE](LICENSE).

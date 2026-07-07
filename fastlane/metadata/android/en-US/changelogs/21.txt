@@ -1,0 +1,7 @@
+First QuantaSMS release — an independent, privacy-first fork of Fossify Messages.
+
+- Optional Quanta AI: bring your own OpenAI-compatible API or local server to suggest replies, rewrite drafts, and summarize threads.
+- AI action button on the compose bar.
+- Quantum light/dark themes and a bento-style settings layout.
+- Voice compose and gesture shortcuts.
+- New QuantaSMS name and icon.

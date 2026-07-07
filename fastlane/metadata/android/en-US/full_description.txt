@@ -1,32 +1,27 @@
-Fossify Messenger is your trusted messaging companion, designed to enhance your messaging experience in various ways.
+QuantaSMS is a private, open-source SMS/MMS app that keeps your messages on your device — never in the cloud.
 
 📱 STAY CONNECTED WITH EASE:
-With Fossify Messenger, you can effortlessly send SMS and MMS messages to stay connected with your loved ones. Enjoy SMS/MMS based group messaging and express yourself with photos, emojis, and quick greetings.
+Send SMS and MMS messages, including group conversations, and express yourself with photos, emojis, and quick replies.
 
 🚫 BLOCK UNWANTED MESSAGES:
-Take control of your messaging experience with a robust blocking feature, easily preventing unwanted messages, even from unknown contacts. You can also export and import blocked numbers for hassle-free backup. Additionally, customize your experience by preventing messages with specific words or phrases from reaching your inbox.
+Take control with robust blocking — stop unwanted messages, even from unknown contacts. Export and import blocked numbers, and block messages containing specific words or phrases.
 
 🔒 EFFORTLESS SMS BACKUP:
-Say goodbye to worries about losing important messages. Fossify Messenger offers convenient SMS backup functionality by allowing you to export and import your messages. This feature ensures that you can easily switch devices without losing your valuable conversations.
-
-🚀 LIGHTNING-FAST AND LIGHTWEIGHT:
-Despite its powerful features, Fossify Messenger boasts a remarkably small app size, making it quick and easy to download and install. Experience speed and efficiency while enjoying the peace of mind that comes with SMS backup.
+Export and import your messages so you can switch devices without losing your conversations.
 
 🔐 ENHANCED PRIVACY:
-Customize what appears on your lock screen for added privacy. Choose to display only the sender, message content, or nothing at all. Your messages are in your control.
+Choose what appears on your lock screen — sender, message content, or nothing at all. Optional end-to-end encryption, incognito threads, and app lock keep your conversations yours.
 
-🔍 EFFICIENT MESSAGE SEARCH:
-Say goodbye to endless scrolling through conversations. Fossify Messenger simplifies message retrieval with a quick and efficient search feature. Find what you need, when you need it.
+✨ QUANTA AI (OPTIONAL):
+Bring your own AI. Connect an OpenAI-compatible API or a local llama.cpp / Ollama server to suggest replies, rewrite drafts, and summarize threads. Your messages are only sent to AI when you explicitly choose an AI action.
 
-🌈 MODERN DESIGN & USER-FRIENDLY INTERFACE:
-Enjoy a clean, modern design with a user-friendly interface. The app features a material design and a dark theme option, providing a visually appealing and comfortable user experience.
+🌈 MODERN DESIGN:
+A clean, modern interface with quantum light and dark themes, a bento-style settings layout, voice compose, and gesture shortcuts.
 
 🌐 OPEN-SOURCE TRANSPARENCY:
-Your privacy is a top priority. Fossify Messenger operates without requiring an internet connection, guaranteeing message security and stability. Our app is completely free of ads and does not request unnecessary permissions. Moreover, it is fully open-source, providing you with peace of mind, as you have access to the source code for security and privacy audits.
+QuantaSMS works without an internet connection for core messaging, contains no ads, and requests no unnecessary permissions. The full source code is available for security and privacy audits.
 
-Make the switch to Fossify Messenger and experience messaging the way it should be – private, efficient, and user-friendly. Download now and join our community committed to safeguarding your messaging experience.
+Source code: https://github.com/quantumfiduciary/QuantaSMS
+Support development: https://buymeacoffee.com/quantumelements
 
-Explore more Fossify apps: https://www.fossify.org
-Open-Source Code: https://www.github.com/FossifyOrg
-Join the community on Reddit: https://www.reddit.com/r/Fossify
-Connect on Telegram: https://t.me/Fossify
+QuantaSMS is an independent fork of Fossify Messages and is not affiliated with or endorsed by Fossify or Simple Mobile Tools.
