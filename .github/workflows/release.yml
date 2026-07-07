@@ -1,0 +1,49 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to release (e.g. v2.0.0)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      - name: Build core debug APK
+        run: ./gradlew assembleCoreDebug --no-daemon
+
+      - name: Locate APK
+        id: apk
+        run: echo "path=$(find app/build/outputs/apk -name 'QuantaSMS-*.apk' | head -n 1)" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          name: QuantaSMS ${{ github.event.inputs.tag || github.ref_name }}
+          generate_release_notes: true
+          body: |
+            Privacy-first SMS/MMS for Android. Download the APK below and sideload it.
+
+            **Install:** enable "Install unknown apps" for your browser/file manager, open the APK, tap Install, then set QuantaSMS as your default SMS app when prompted.
+
+            > The APK is debug-signed for open sideloading. If you build from source with your own keystore, use a release build instead.
+          files: ${{ steps.apk.outputs.path }}
