@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="@dimen/activity_margin"
+    android:paddingVertical="@dimen/tiny_margin">
+
+    <org.fossify.commons.views.MyTextView
+        android:id="@+id/personal_note_body"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/item_sent_background"
+        android:padding="@dimen/normal_margin"
+        android:textSize="@dimen/normal_text_size"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="1"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_percent="0.85"
+        tools:text="Remember to call the dentist tomorrow." />
+
+    <org.fossify.commons.views.MyTextView
+        android:id="@+id/personal_note_time"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/tiny_margin"
+        android:alpha="0.7"
+        android:textSize="@dimen/smaller_text_size"
+        app:layout_constraintEnd_toEndOf="@id/personal_note_body"
+        app:layout_constraintTop_toBottomOf="@id/personal_note_body"
+        tools:text="8:42 PM" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

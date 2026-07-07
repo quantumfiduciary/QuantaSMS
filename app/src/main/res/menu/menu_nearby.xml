@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/nearby_companion"
+        android:title="@string/companion_title"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/nearby_qr"
+        android:icon="@drawable/ic_qrcode_vector"
+        android:title="@string/nearby_qr_pairing"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/nearby_settings"
+        android:icon="@drawable/ic_settings_cog_vector"
+        android:title="@string/nearby_settings"
+        app:showAsAction="ifRoom" />
+</menu>

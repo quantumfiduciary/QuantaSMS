@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <org.fossify.commons.views.MyAppBarLayout
+        android:id="@+id/integration_appbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/integration_toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:title="@string/integration_settings" />
+    </org.fossify.commons.views.MyAppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/integration_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:id="@+id/integration_holder"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <org.fossify.commons.views.MyTextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/activity_margin"
+                android:text="@string/integration_summary"
+                android:textSize="@dimen/smaller_text_size" />
+
+            <org.fossify.commons.views.MyMaterialSwitch
+                android:id="@+id/integration_web"
+                style="@style/SettingsHolderSwitchStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/integration_web" />
+
+            <org.fossify.commons.views.MyMaterialSwitch
+                android:id="@+id/integration_sms"
+                style="@style/SettingsHolderSwitchStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/integration_sms" />
+
+            <org.fossify.commons.views.MyMaterialSwitch
+                android:id="@+id/integration_telephony"
+                style="@style/SettingsHolderSwitchStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/integration_telephony" />
+
+            <org.fossify.commons.views.MyMaterialSwitch
+                android:id="@+id/integration_notifications"
+                style="@style/SettingsHolderSwitchStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/integration_notifications" />
+
+            <org.fossify.commons.views.MyMaterialSwitch
+                android:id="@+id/integration_clipboard"
+                style="@style/SettingsHolderSwitchStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/integration_clipboard" />
+
+            <org.fossify.commons.views.MyMaterialSwitch
+                android:id="@+id/integration_clipboard_passwords"
+                style="@style/SettingsHolderSwitchStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/integration_clipboard_passwords" />
+
+            <org.fossify.commons.views.MyMaterialSwitch
+                android:id="@+id/integration_find_phone"
+                style="@style/SettingsHolderSwitchStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/integration_find_phone" />
+
+            <org.fossify.commons.views.MyMaterialSwitch
+                android:id="@+id/integration_mdns"
+                style="@style/SettingsHolderSwitchStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/integration_mdns" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

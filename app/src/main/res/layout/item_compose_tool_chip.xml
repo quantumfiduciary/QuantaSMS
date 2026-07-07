@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="?selectableItemBackgroundBorderless"
+    android:gravity="center_horizontal"
+    android:minWidth="56dp"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/small_margin"
+    android:paddingVertical="@dimen/tiny_margin">
+
+    <ImageView
+        android:id="@+id/compose_tool_icon"
+        android:layout_width="@dimen/normal_icon_size"
+        android:layout_height="@dimen/normal_icon_size"
+        android:contentDescription="@null"
+        android:padding="@dimen/small_margin"
+        tools:src="@drawable/ic_schedule_send_vector" />
+
+    <org.fossify.commons.views.MyTextView
+        android:id="@+id/compose_tool_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:maxLines="1"
+        android:textSize="@dimen/smaller_text_size"
+        tools:text="Schedule" />
+</LinearLayout>

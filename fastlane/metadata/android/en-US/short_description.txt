@@ -1,0 +1,1 @@
+Privacy-first SMS/MMS with quantum themes, group MMS fixes, and optional local API gateway.
