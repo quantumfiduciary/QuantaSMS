@@ -1,0 +1,1 @@
+Fixes the Quanta Nearby crash (foreground service contract), adds a crash guard that auto-disables Nearby if it ever crashes, and recenters the launcher icon. Install QuantaSMS-2.0.2.apk from Releases.
