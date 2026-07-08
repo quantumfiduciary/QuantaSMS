@@ -12,6 +12,7 @@ import org.fossify.commons.helpers.ensureBackgroundThread
 import org.quanta.messages.extensions.rescheduleAllScheduledMessages
 import org.quanta.messages.gateway.GatewayController
 import org.quanta.messages.helpers.MessagingCache
+import org.quanta.messages.helpers.QuantaCrashGuard
 import org.quanta.messages.helpers.QuantaFossifyBypass
 import org.quanta.messages.nearby.NearbyManager
 
@@ -20,6 +21,7 @@ class App : FossifyApp() {
 
     override fun onCreate() {
         super.onCreate()
+        QuantaCrashGuard.install(this)
         QuantaFossifyBypass.init(this)
         GatewayController.applyState(this)
         ensureBackgroundThread {

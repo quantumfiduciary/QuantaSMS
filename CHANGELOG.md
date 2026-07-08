@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.2] - 2026-07-07
+### Fixed
+- Quanta Nearby foreground service now always fulfils the `startForeground()` contract, fixing an
+  uncatchable crash (`RemoteServiceException`) that killed the app when turning Nearby on.
+- Added a crash guard that records the last crash and automatically disables Nearby if it is the
+  cause, so the app can no longer get stuck in a crash-on-open loop.
+- Redrew the launcher icon so the quantum "Q" is centered and no longer cropped by the icon mask.
+
 ## [2.0.1] - 2026-07-07
 ### Fixed
 - Quanta Nearby no longer crashes when opening the screen: hardened the local database (recovery

@@ -25,11 +25,26 @@ class NearbyService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        // The service is launched with startForegroundService(), which means Android REQUIRES a
+        // matching startForeground() call within a few seconds. If we bail out (e.g. the feature was
+        // turned off, or building the notification fails) without calling it, the OS kills the whole
+        // app with an uncatchable RemoteServiceException. So always promote to foreground first, then
+        // decide whether to keep running.
+        val promoted = promoteToForeground()
+        if (!promoted) {
+            stopSelf()
+            return START_NOT_STICKY
+        }
         if (!config.nearbyEnabled) {
             stopSelf()
             return START_NOT_STICKY
         }
+        return START_STICKY
+    }
+
+    private fun promoteToForeground(): Boolean {
         return try {
+            NearbyNotificationChannels.ensureServiceChannel(this)
             val notification = buildNotification()
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 startForeground(
@@ -40,11 +55,10 @@ class NearbyService : Service() {
             } else {
                 startForeground(NOTIFICATION_ID, notification)
             }
-            START_STICKY
-        } catch (e: Exception) {
-            android.util.Log.e("NearbyService", "Failed to start foreground service", e)
-            stopSelf()
-            START_NOT_STICKY
+            true
+        } catch (t: Throwable) {
+            android.util.Log.e("NearbyService", "Failed to enter foreground", t)
+            false
         }
     }
 
@@ -77,13 +91,19 @@ class NearbyService : Service() {
                 } else {
                     context.startService(intent)
                 }
-            } catch (e: Exception) {
-                android.util.Log.e("NearbyService", "Unable to start service", e)
+            } catch (t: Throwable) {
+                // Starting a foreground service from the background is not allowed on Android 12+.
+                // Nearby networking still runs without the persistent notification in that case.
+                android.util.Log.e("NearbyService", "Unable to start service", t)
             }
         }
 
         fun stop(context: Context) {
-            context.stopService(Intent(context, NearbyService::class.java))
+            try {
+                context.stopService(Intent(context, NearbyService::class.java))
+            } catch (t: Throwable) {
+                android.util.Log.e("NearbyService", "Unable to stop service", t)
+            }
         }
     }
 }
