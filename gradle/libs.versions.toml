@@ -57,7 +57,7 @@ kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serializa
 kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version = "1.10.2" }
 #Ktor
 ktor-server-core = { module = "io.ktor:ktor-server-core", version = "3.1.2" }
-ktor-server-netty = { module = "io.ktor:ktor-server-netty", version = "3.1.2" }
+ktor-server-cio = { module = "io.ktor:ktor-server-cio", version = "3.1.2" }
 ktor-server-auth = { module = "io.ktor:ktor-server-auth", version = "3.1.2" }
 ktor-server-content-negotiation = { module = "io.ktor:ktor-server-content-negotiation", version = "3.1.2" }
 ktor-serialization-kotlinx-json = { module = "io.ktor:ktor-serialization-kotlinx-json", version = "3.1.2" }

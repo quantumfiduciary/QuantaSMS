@@ -6,11 +6,11 @@ import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.Application
 import io.ktor.server.application.call
 import io.ktor.server.application.install
+import io.ktor.server.cio.CIO
+import io.ktor.server.cio.CIOApplicationEngine
 import io.ktor.server.engine.EmbeddedServer
 import io.ktor.server.engine.embeddedServer
 import io.ktor.server.engine.sslConnector
-import io.ktor.server.netty.Netty
-import io.ktor.server.netty.NettyApplicationEngine
 import io.ktor.server.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.server.request.receive
 import io.ktor.server.request.receiveChannel
@@ -53,7 +53,7 @@ class NearbyServer(
     private val certBundle: NearbyCertificate.CertBundle,
     private val onRegister: (DeviceInfoDto, String) -> Unit,
 ) {
-    private var server: EmbeddedServer<NettyApplicationEngine, NettyApplicationEngine.Configuration>? = null
+    private var server: EmbeddedServer<CIOApplicationEngine, CIOApplicationEngine.Configuration>? = null
 
     fun deviceInfo(): DeviceInfoDto {
         val config = context.config
@@ -76,7 +76,7 @@ class NearbyServer(
         CompanionAuth.reset()
         val serverPort = context.config.nearbyPort
         server = embeddedServer(
-            factory = Netty,
+            factory = CIO,
             configure = {
                 sslConnector(
                     keyStore = certBundle.keyStore,

@@ -31,6 +31,17 @@ object NearbyManager {
         }
         ensureBackgroundThread {
             synchronized(stateLock) {
+            // Crash-loop breaker: if the previous start never cleared this flag, it crashed the
+            // process (often a native crash the JVM handler can't catch). Disable Nearby so the app
+            // launches cleanly instead of crashing again.
+            if (appContext.config.nearbyStartPending) {
+                android.util.Log.e("NearbyManager", "Previous Nearby start crashed; disabling Nearby")
+                appContext.config.nearbyEnabled = false
+                appContext.config.nearbyStartPending = false
+                stop(appContext)
+                return@synchronized
+            }
+            appContext.config.nearbyStartPending = true
             try {
                 stop(appContext)
                 certBundle = NearbyCertificate.loadOrCreate(appContext)
@@ -71,8 +82,10 @@ object NearbyManager {
 
                 ClipboardRelayService.start(appContext)
                 NearbyService.start(appContext)
+                appContext.config.nearbyStartPending = false
             } catch (t: Throwable) {
                 android.util.Log.e("NearbyManager", "Failed to start Nearby", t)
+                appContext.config.nearbyStartPending = false
                 stop(appContext)
             }
             }
