@@ -8,10 +8,10 @@ import io.ktor.server.application.install
 import io.ktor.server.auth.UserPasswordCredential
 import io.ktor.server.auth.authenticate
 import io.ktor.server.auth.basic
+import io.ktor.server.cio.CIO
+import io.ktor.server.cio.CIOApplicationEngine
 import io.ktor.server.engine.EmbeddedServer
 import io.ktor.server.engine.embeddedServer
-import io.ktor.server.netty.Netty
-import io.ktor.server.netty.NettyApplicationEngine
 import io.ktor.server.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.server.request.receive
 import io.ktor.server.response.respond
@@ -32,7 +32,7 @@ data class GatewayMessageRequest(
 data class GatewayTextMessage(val text: String = "")
 
 object GatewayController {
-    private var server: EmbeddedServer<NettyApplicationEngine, NettyApplicationEngine.Configuration>? = null
+    private var server: EmbeddedServer<CIOApplicationEngine, CIOApplicationEngine.Configuration>? = null
 
     fun applyState(context: Context) {
         stop()
@@ -46,7 +46,7 @@ object GatewayController {
         val username = context.config.gatewayUsername
         val password = context.config.gatewayPassword
 
-        server = embeddedServer(Netty, port = port) {
+        server = embeddedServer(CIO, port = port) {
             install(ContentNegotiation) { json() }
             install(io.ktor.server.auth.Authentication) {
                 basic("gateway") {

@@ -394,6 +394,16 @@ class Config(context: Context) : BaseConfig(context) {
         get() = prefs.getBoolean(NEARBY_DB_ENCRYPTED_MIGRATED, false)
         set(value) = prefs.edit().putBoolean(NEARBY_DB_ENCRYPTED_MIGRATED, value).apply()
 
+    // Watchdog flag for the Nearby startup. It is written with commit() (synchronous, flushed to
+    // disk) right before the risky server/networking start, and cleared once startup succeeds. If a
+    // launch finds it still set, the previous start crashed the process (including native crashes
+    // that the JVM crash handler can't see), so Nearby is auto-disabled to break the crash loop.
+    var nearbyStartPending: Boolean
+        get() = prefs.getBoolean(NEARBY_START_PENDING, false)
+        set(value) {
+            prefs.edit().putBoolean(NEARBY_START_PENDING, value).commit()
+        }
+
     var secureModeEnabled: Boolean
         get() = prefs.getBoolean(SECURE_MODE_ENABLED, false)
         set(value) = prefs.edit().putBoolean(SECURE_MODE_ENABLED, value).apply()

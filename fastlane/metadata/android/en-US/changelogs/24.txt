@@ -1,0 +1,1 @@
+Real fix for the Quanta Nearby crash: replaced the Netty server engine with Ktor CIO (Android-safe) and added a watchdog that disables Nearby if a previous start crashed. Install QuantaSMS-2.0.3.apk from Releases.

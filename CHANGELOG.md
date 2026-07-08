@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.3] - 2026-07-07
+### Fixed
+- Quanta Nearby crash-on-launch (real root cause): switched the on-device HTTP/HTTPS server from the
+  Netty engine to Ktor's CIO engine. Netty reaches into JVM internals that aren't available on
+  Android and was crashing natively, which the in-app crash handler could not intercept.
+- Added a persistent Nearby start watchdog that survives native crashes: if a previous start never
+  finished, Nearby is disabled on the next launch so the app can never get stuck in a crash loop.
+
 ## [2.0.2] - 2026-07-07
 ### Fixed
 - Quanta Nearby foreground service now always fulfils the `startForeground()` contract, fixing an
