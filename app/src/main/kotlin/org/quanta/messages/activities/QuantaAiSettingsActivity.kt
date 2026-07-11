@@ -5,9 +5,7 @@ import org.fossify.commons.dialogs.RadioGroupDialog
 import org.fossify.commons.extensions.beGone
 import org.fossify.commons.extensions.beVisible
 import org.fossify.commons.extensions.beVisibleIf
-import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.toast
-import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.NavigationIcon
 import org.fossify.commons.helpers.ensureBackgroundThread
@@ -19,6 +17,7 @@ import org.quanta.messages.ai.QuantaAiMode
 import org.quanta.messages.ai.QuantaAiModelCatalog
 import org.quanta.messages.databinding.ActivityQuantaAiSettingsBinding
 import org.quanta.messages.extensions.config
+import org.quanta.messages.helpers.QuantaSettingsUi
 import org.quanta.messages.helpers.SupportHelper
 
 class QuantaAiSettingsActivity : SimpleActivity() {
@@ -43,9 +42,7 @@ class QuantaAiSettingsActivity : SimpleActivity() {
     override fun onResume() {
         super.onResume()
         setupTopAppBar(binding.aiAppbar, NavigationIcon.Arrow)
-        org.quanta.messages.ui.theme.QuantaThemeBridge.applyTopToolbar(this, binding.aiAppbar)
-        binding.aiHolder.setBackgroundColor(getProperBackgroundColor())
-        updateTextColors(binding.aiHolder)
+        QuantaSettingsUi.applySettingsChrome(this, binding.aiHolder, binding.aiAppbar)
         refreshUi()
     }
 

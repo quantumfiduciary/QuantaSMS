@@ -1010,7 +1010,7 @@ class ThreadActivity : SimpleActivity() {
         binding.messageHolder.threadReadAloud.applyColorFilter(getProperTextColor())
         binding.messageHolder.threadReadAloud.setOnClickListener { readThreadAloud() }
         binding.messageHolder.threadReadAloud.setOnLongClickListener {
-            toast(R.string.read_aloud_tap_hint)
+            showReadAloudMenu()
             true
         }
         composeToolVoice.beVisibleIf(config.voiceInputEnabled)
@@ -1069,8 +1069,46 @@ class ThreadActivity : SimpleActivity() {
 
     private fun readThreadAloud() {
         val bodies = org.quanta.messages.helpers.ReadAloudHelper.speakBodies(this, messages)
+        readAloudBodies(bodies)
+    }
+
+    private fun readAloudBodies(bodies: List<String>) {
         if (bodies.isEmpty()) return
         TtsManager.getInstance(this).speakSequence(bodies)
+    }
+
+    private fun showReadAloudMenu() {
+        val scopeLabel = org.quanta.messages.helpers.ReadAloudHelper.scopeLabel(this)
+        val items = arrayListOf(
+            org.fossify.commons.models.RadioItem(
+                READ_MENU_LAST,
+                getString(R.string.read_aloud_scope_last_one),
+            ),
+            org.fossify.commons.models.RadioItem(
+                READ_MENU_THREAD,
+                getString(R.string.read_aloud_scope_thread),
+            ),
+            org.fossify.commons.models.RadioItem(
+                READ_MENU_SCOPE,
+                "${getString(R.string.read_aloud_scope)}: $scopeLabel",
+            ),
+            org.fossify.commons.models.RadioItem(
+                READ_MENU_SETTINGS,
+                getString(R.string.voice_and_speech),
+            ),
+        )
+        org.fossify.commons.dialogs.RadioGroupDialog(this, items, titleId = R.string.read_aloud) { selected ->
+            when (selected as Int) {
+                READ_MENU_LAST -> readAloudBodies(
+                    org.quanta.messages.helpers.ReadAloudHelper.speakLastMessage(this, messages),
+                )
+                READ_MENU_THREAD -> readAloudBodies(
+                    org.quanta.messages.helpers.ReadAloudHelper.speakFullThread(this, messages),
+                )
+                READ_MENU_SCOPE -> readThreadAloud()
+                READ_MENU_SETTINGS -> startActivity(Intent(this, VoiceSettingsActivity::class.java))
+            }
+        }
     }
 
     private fun showAiActionsDialog() {
@@ -2376,5 +2414,9 @@ class ThreadActivity : SimpleActivity() {
         private const val AI_ACTION_SMART_REPLY = 0
         private const val AI_ACTION_REWRITE = 1
         private const val AI_ACTION_SUMMARIZE = 2
+        private const val READ_MENU_LAST = 10
+        private const val READ_MENU_THREAD = 11
+        private const val READ_MENU_SCOPE = 12
+        private const val READ_MENU_SETTINGS = 13
     }
 }

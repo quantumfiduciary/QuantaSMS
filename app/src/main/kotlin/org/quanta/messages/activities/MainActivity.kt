@@ -22,7 +22,7 @@ import org.fossify.commons.extensions.beGone
 import org.fossify.commons.extensions.beGoneIf
 import org.fossify.commons.extensions.beVisible
 import org.fossify.commons.extensions.beVisibleIf
-import org.fossify.commons.extensions.checkWhatsNew
+import org.quanta.messages.helpers.AppUpdateChecker
 import org.fossify.commons.extensions.convertToBitmap
 import org.fossify.commons.extensions.fadeIn
 import org.fossify.commons.extensions.formatDateOrTime
@@ -48,7 +48,6 @@ import org.fossify.commons.helpers.SHORT_ANIMATION_DURATION
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.helpers.isQPlus
 import org.fossify.commons.models.FAQItem
-import org.fossify.commons.models.Release
 import org.quanta.messages.BuildConfig
 import org.quanta.messages.R
 import org.quanta.messages.adapters.ConversationsAdapter
@@ -797,7 +796,7 @@ class MainActivity : SimpleActivity() {
     }
 
     private fun checkWhatsNewDialog() {
-        // Quanta: skip Fossify "what's new" prompts
+        AppUpdateChecker.maybeCheckOnLaunch(this)
     }
 
     private fun setupBottomNav() {

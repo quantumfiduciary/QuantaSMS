@@ -142,22 +142,55 @@ android {
     }
 }
 
-// Rename output APKs to "QuantaSMS-<version>.apk" (no "core"/"debug" in the filename).
-// The modern AGP DSL no longer exposes applicationVariants for renaming, so rename the produced
-// APK after assembling. Debug and release land in separate folders, so the shared name never collides.
-tasks.matching { it.name.startsWith("assemble") }.configureEach {
-    doLast {
-        val apkVersionName = project.property("VERSION_NAME").toString()
-        val apkRoot = layout.buildDirectory.dir("outputs/apk").orNull?.asFile ?: return@doLast
-        apkRoot.walkTopDown()
-            .filter { it.isFile && it.extension == "apk" }
-            .forEach { apk ->
-                val renamed = File(apk.parentFile, "QuantaSMS-$apkVersionName.apk")
-                if (apk.name != renamed.name) {
-                    apk.copyTo(renamed, overwrite = true)
-                    apk.delete()
+// Rename variant APKs to "QuantaSMS-<version>.apk" after a successful assemble.
+// Incremental builds can emit truncated APKs (~7 MB) that Android rejects as "invalid".
+// Never copy those over a good package — fail the build with a clear clean-build hint instead.
+val MIN_VALID_APK_BYTES = 15_000_000L
+
+listOf(
+    "assembleCoreDebug" to "outputs/apk/core/debug",
+    "assembleCoreRelease" to "outputs/apk/core/release",
+).forEach { (taskName, outputPath) ->
+    tasks.matching { it.name == taskName }.configureEach {
+        doLast {
+            val apkVersionName = project.property("VERSION_NAME").toString()
+            val variantDir = layout.buildDirectory.dir(outputPath).orNull?.asFile ?: return@doLast
+            val target = File(variantDir, "QuantaSMS-$apkVersionName.apk")
+            val source = variantDir.listFiles()
+                ?.filter { file ->
+                    file.isFile &&
+                        file.extension.equals("apk", ignoreCase = true) &&
+                        file.absolutePath != target.absolutePath
                 }
+                ?.maxByOrNull { it.lastModified() }
+                ?: return@doLast
+
+            if (source.length() < MIN_VALID_APK_BYTES) {
+                if (target.exists() && target.length() >= MIN_VALID_APK_BYTES) {
+                    logger.warn(
+                        "Gradle produced a truncated ${source.name} (${source.length()} bytes). " +
+                            "Keeping existing valid ${target.name} (${target.length()} bytes). " +
+                            "Run: gradlew clean $taskName",
+                    )
+                    source.delete()
+                    return@doLast
+                }
+                if (target.exists() && target.length() < MIN_VALID_APK_BYTES) {
+                    target.delete()
+                }
+                source.delete()
+                throw GradleException(
+                    "APK output looks truncated (${source.length()} bytes). " +
+                        "Android will reject this as invalid. Run: gradlew clean $taskName",
+                )
             }
+
+            source.copyTo(target, overwrite = true)
+            if (source.name != target.name) {
+                source.delete()
+            }
+            logger.lifecycle("Packaged ${target.name} (${target.length()} bytes)")
+        }
     }
 }
 

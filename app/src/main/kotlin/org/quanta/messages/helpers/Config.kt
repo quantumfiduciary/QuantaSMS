@@ -324,6 +324,22 @@ class Config(context: Context) : BaseConfig(context) {
         get() = prefs.getInt(READ_ALOUD_COUNT, 3)
         set(value) = prefs.edit().putInt(READ_ALOUD_COUNT, value.coerceIn(1, 50)).apply()
 
+    var readAloudLongPress: Boolean
+        get() = prefs.getBoolean(READ_ALOUD_LONG_PRESS, true)
+        set(value) = prefs.edit().putBoolean(READ_ALOUD_LONG_PRESS, value).apply()
+
+    var appUpdateMode: String
+        get() = prefs.getString(APP_UPDATE_MODE, APP_UPDATE_MODE_NOTIFY)!!
+        set(value) = prefs.edit().putString(APP_UPDATE_MODE, value).apply()
+
+    var appUpdateLastCheckMs: Long
+        get() = prefs.getLong(APP_UPDATE_LAST_CHECK_MS, 0L)
+        set(value) = prefs.edit().putLong(APP_UPDATE_LAST_CHECK_MS, value).apply()
+
+    var appUpdateDismissedVersion: String
+        get() = prefs.getString(APP_UPDATE_DISMISSED_VERSION, "")!!
+        set(value) = prefs.edit().putString(APP_UPDATE_DISMISSED_VERSION, value).apply()
+
     var myNotesSmsMirrorEnabled: Boolean
         get() = prefs.getBoolean(MY_NOTES_SMS_MIRROR, false)
         set(value) = prefs.edit().putBoolean(MY_NOTES_SMS_MIRROR, value).apply()
@@ -403,6 +419,38 @@ class Config(context: Context) : BaseConfig(context) {
         set(value) {
             prefs.edit().putBoolean(NEARBY_START_PENDING, value).commit()
         }
+
+    var nearbyCrashCount: Int
+        get() = prefs.getInt(NEARBY_CRASH_COUNT, 0)
+        set(value) {
+            prefs.edit().putInt(NEARBY_CRASH_COUNT, value).commit()
+        }
+
+    var nearbyLastDisableReason: String
+        get() = prefs.getString(NEARBY_LAST_DISABLE_REASON, "")!!
+        set(value) {
+            prefs.edit().putString(NEARBY_LAST_DISABLE_REASON, value).commit()
+        }
+
+    fun setNearbyEnabledCommit(enabled: Boolean) {
+        prefs.edit().putBoolean(NEARBY_ENABLED, enabled).commit()
+    }
+
+    /** Atomically enable Nearby for a user toggle and clear stale crash-loop state. */
+    fun commitNearbyManualEnable(): Boolean {
+        return prefs.edit()
+            .putBoolean(NEARBY_ENABLED, true)
+            .putBoolean(NEARBY_START_PENDING, false)
+            .putString(NEARBY_LAST_DISABLE_REASON, "")
+            .putInt(NEARBY_CRASH_COUNT, 0)
+            .commit()
+    }
+
+    fun resetNearbyCrashCount() {
+        nearbyCrashCount = 0
+        nearbyLastDisableReason = ""
+        nearbyStartPending = false
+    }
 
     var secureModeEnabled: Boolean
         get() = prefs.getBoolean(SECURE_MODE_ENABLED, false)
@@ -513,7 +561,7 @@ class Config(context: Context) : BaseConfig(context) {
         set(value) = prefs.edit().putBoolean(COMPANION_FIND_PHONE, value).apply()
 
     var companionMdns: Boolean
-        get() = prefs.getBoolean(COMPANION_MDNS, true)
+        get() = prefs.getBoolean(COMPANION_MDNS, false)
         set(value) = prefs.edit().putBoolean(COMPANION_MDNS, value).apply()
 
     var uiClickSoundEnabled: Boolean

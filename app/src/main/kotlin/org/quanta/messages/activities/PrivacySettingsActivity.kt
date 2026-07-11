@@ -3,13 +3,13 @@ package org.quanta.messages.activities
 import android.content.Intent
 import android.os.Bundle
 import org.fossify.commons.dialogs.RadioGroupDialog
-import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.NavigationIcon
 import org.fossify.commons.models.RadioItem
 import org.quanta.messages.R
 import org.quanta.messages.databinding.ActivityPrivacySettingsBinding
 import org.quanta.messages.extensions.config
+import org.quanta.messages.helpers.QuantaSettingsUi
 import org.quanta.messages.helpers.AUTO_LOCK_1M
 import org.quanta.messages.helpers.AUTO_LOCK_30S
 import org.quanta.messages.helpers.AUTO_LOCK_5M
@@ -30,12 +30,15 @@ class PrivacySettingsActivity : SimpleActivity() {
         binding.privacyEncryptionLink.setOnClickListener {
             startActivity(Intent(this, EncryptionSettingsActivity::class.java))
         }
+        binding.privacyAuditLogView.setOnClickListener {
+            startActivity(Intent(this, AuditLogActivity::class.java))
+        }
     }
 
     override fun onResume() {
         super.onResume()
         setupTopAppBar(binding.privacyAppbar, NavigationIcon.Arrow)
-        updateTextColors(binding.privacyHolder)
+        QuantaSettingsUi.applySettingsChrome(this, binding.privacyHolder, binding.privacyAppbar)
         bindSwitches()
         setupAutoLock()
     }

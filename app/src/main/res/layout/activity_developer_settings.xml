@@ -26,60 +26,75 @@
             android:id="@+id/developer_holder"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:padding="@dimen/activity_margin">
 
-            <org.fossify.commons.views.MyMaterialSwitch
-                android:id="@+id/developer_gateway_switch"
-                style="@style/SettingsHolderSwitchStyle"
+            <org.fossify.commons.views.MyTextView
+                style="@style/SettingsSectionLabelStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="0dp"
                 android:text="@string/api_gateway" />
 
-            <org.fossify.commons.views.MyMaterialSwitch
-                android:id="@+id/developer_notification_debug"
-                style="@style/SettingsHolderSwitchStyle"
+            <LinearLayout
+                style="@style/QuantaSettingsCard"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/notification_debug" />
+                android:layout_height="wrap_content">
 
-            <org.fossify.commons.views.MyEditText
-                android:id="@+id/developer_gateway_port"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="@dimen/activity_margin"
-                android:hint="@string/gateway_port"
-                android:inputType="number" />
+                <org.fossify.commons.views.MyMaterialSwitch
+                    android:id="@+id/developer_gateway_switch"
+                    style="@style/SettingsHolderSwitchInCardStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/api_gateway" />
 
-            <org.fossify.commons.views.MyEditText
-                android:id="@+id/developer_gateway_username"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="@dimen/activity_margin"
-                android:hint="@string/gateway_credentials"
-                android:inputType="text" />
+                <org.fossify.commons.views.MyMaterialSwitch
+                    android:id="@+id/developer_notification_debug"
+                    style="@style/SettingsHolderSwitchInCardStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/notification_debug" />
 
-            <org.fossify.commons.views.MyEditText
-                android:id="@+id/developer_gateway_password"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="@dimen/activity_margin"
-                android:hint="@string/gateway_credentials"
-                android:inputType="textPassword" />
+                <org.fossify.commons.views.MyEditText
+                    android:id="@+id/developer_gateway_port"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/small_margin"
+                    android:hint="@string/gateway_port"
+                    android:inputType="number" />
 
-            <org.fossify.commons.views.MyEditText
-                android:id="@+id/developer_gateway_webhook"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="@dimen/activity_margin"
-                android:hint="@string/gateway_webhook_url"
-                android:inputType="textUri" />
+                <org.fossify.commons.views.MyEditText
+                    android:id="@+id/developer_gateway_username"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/small_margin"
+                    android:hint="@string/gateway_credentials"
+                    android:inputType="text" />
 
-            <org.fossify.commons.views.MyButton
-                android:id="@+id/developer_save_gateway"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_margin="@dimen/activity_margin"
-                android:text="@string/settings" />
+                <org.fossify.commons.views.MyEditText
+                    android:id="@+id/developer_gateway_password"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/small_margin"
+                    android:hint="@string/gateway_credentials"
+                    android:inputType="textPassword" />
+
+                <org.fossify.commons.views.MyEditText
+                    android:id="@+id/developer_gateway_webhook"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/small_margin"
+                    android:hint="@string/gateway_webhook_url"
+                    android:inputType="textUri" />
+
+                <org.fossify.commons.views.MyButton
+                    android:id="@+id/developer_save_gateway"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/small_margin"
+                    android:text="@string/settings" />
+            </LinearLayout>
+
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </LinearLayout>

@@ -47,6 +47,43 @@
                 android:textSize="@dimen/normal_text_size" />
 
             <org.fossify.commons.views.MyTextView
+                android:id="@+id/about_check_updates"
+                style="@style/SettingsHolderTextViewStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/small_margin"
+                android:background="?selectableItemBackground"
+                android:padding="@dimen/activity_margin"
+                android:text="@string/app_update_check_now" />
+
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/about_update_mode"
+                style="@style/SettingsHolderTextViewStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?selectableItemBackground"
+                android:padding="@dimen/activity_margin"
+                android:text="@string/app_update_mode_label" />
+
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/about_update_last_check"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:alpha="0.7"
+                android:paddingHorizontal="@dimen/activity_margin"
+                android:paddingBottom="@dimen/small_margin"
+                android:textSize="@dimen/smaller_text_size" />
+
+            <org.fossify.commons.views.MyTextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:alpha="0.7"
+                android:paddingHorizontal="@dimen/activity_margin"
+                android:paddingBottom="@dimen/small_margin"
+                android:text="@string/app_update_summary"
+                android:textSize="@dimen/smaller_text_size" />
+
+            <org.fossify.commons.views.MyTextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/activity_margin"

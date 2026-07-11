@@ -26,101 +26,151 @@
             android:id="@+id/nearby_settings_holder"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:padding="@dimen/activity_margin">
 
-            <org.fossify.commons.views.MyMaterialSwitch
-                android:id="@+id/nearby_enabled_switch"
-                style="@style/SettingsHolderSwitchStyle"
+            <org.fossify.commons.views.MyTextView
+                style="@style/SettingsSectionLabelStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="0dp"
                 android:text="@string/nearby_enable" />
 
-            <org.fossify.commons.views.MyEditText
-                android:id="@+id/nearby_alias_input"
-                style="@style/SettingsHolderTextViewStyle"
+            <LinearLayout
+                style="@style/QuantaSettingsCard"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="@string/nearby_alias"
-                android:padding="@dimen/activity_margin" />
+                android:layout_height="wrap_content">
 
-            <org.fossify.commons.views.MyMaterialSwitch
-                android:id="@+id/nearby_auto_accept_switch"
-                style="@style/SettingsHolderSwitchStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/nearby_auto_accept" />
+                <org.fossify.commons.views.MyMaterialSwitch
+                    android:id="@+id/nearby_enabled_switch"
+                    style="@style/SettingsHolderSwitchInCardStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/nearby_enable" />
 
-            <org.fossify.commons.views.MyTextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingHorizontal="@dimen/activity_margin"
-                android:paddingBottom="@dimen/small_margin"
-                android:text="@string/nearby_auto_accept_summary"
-                android:textSize="@dimen/smaller_text_size" />
+                <org.fossify.commons.views.MyEditText
+                    android:id="@+id/nearby_alias_input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/small_margin"
+                    android:hint="@string/nearby_alias" />
 
-            <org.fossify.commons.views.MyMaterialSwitch
-                android:id="@+id/nearby_stealth_switch"
-                style="@style/SettingsHolderSwitchStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/nearby_stealth_mode" />
-
-            <org.fossify.commons.views.MyTextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingHorizontal="@dimen/activity_margin"
-                android:paddingBottom="@dimen/small_margin"
-                android:text="@string/nearby_stealth_summary"
-                android:textSize="@dimen/smaller_text_size" />
-
-            <org.fossify.commons.views.MyMaterialSwitch
-                android:id="@+id/nearby_encrypt_switch"
-                style="@style/SettingsHolderSwitchStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/nearby_encrypt_at_rest" />
+                <org.fossify.commons.views.MyTextView
+                    android:id="@+id/nearby_disable_reason"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/small_margin"
+                    android:textColor="?attr/colorError"
+                    android:textSize="@dimen/smaller_text_size"
+                    android:visibility="gone" />
+            </LinearLayout>
 
             <org.fossify.commons.views.MyTextView
+                style="@style/SettingsSectionLabelStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingHorizontal="@dimen/activity_margin"
-                android:paddingBottom="@dimen/small_margin"
-                android:text="@string/nearby_encrypt_summary"
-                android:textSize="@dimen/smaller_text_size" />
+                android:text="@string/nearby_privacy_section" />
 
-            <org.fossify.commons.views.MyEditText
-                android:id="@+id/nearby_pin_input"
-                style="@style/SettingsHolderTextViewStyle"
+            <LinearLayout
+                style="@style/QuantaSettingsCard"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="@string/nearby_pin_optional"
-                android:inputType="numberPassword"
-                android:padding="@dimen/activity_margin" />
+                android:layout_height="wrap_content">
+
+                <org.fossify.commons.views.MyMaterialSwitch
+                    android:id="@+id/nearby_auto_accept_switch"
+                    style="@style/SettingsHolderSwitchInCardStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/nearby_auto_accept" />
+
+                <org.fossify.commons.views.MyTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/QuantaSettingsSummary"
+                    android:text="@string/nearby_auto_accept_summary" />
+
+                <org.fossify.commons.views.MyMaterialSwitch
+                    android:id="@+id/nearby_stealth_switch"
+                    style="@style/SettingsHolderSwitchInCardStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/nearby_stealth_mode" />
+
+                <org.fossify.commons.views.MyTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/QuantaSettingsSummary"
+                    android:text="@string/nearby_stealth_summary" />
+
+                <org.fossify.commons.views.MyMaterialSwitch
+                    android:id="@+id/nearby_encrypt_switch"
+                    style="@style/SettingsHolderSwitchInCardStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/nearby_encrypt_at_rest" />
+
+                <org.fossify.commons.views.MyTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/QuantaSettingsSummary"
+                    android:text="@string/nearby_encrypt_summary" />
+
+                <org.fossify.commons.views.MyEditText
+                    android:id="@+id/nearby_pin_input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/small_margin"
+                    android:hint="@string/nearby_pin_optional"
+                    android:inputType="numberPassword" />
+            </LinearLayout>
 
             <org.fossify.commons.views.MyTextView
-                android:id="@+id/nearby_companion_link"
-                style="@style/SettingsHolderTextViewStyle"
+                style="@style/SettingsSectionLabelStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="?selectableItemBackground"
-                android:padding="@dimen/activity_margin"
-                android:text="@string/companion_title" />
+                android:text="@string/nearby_startup_log_title" />
+
+            <LinearLayout
+                style="@style/QuantaSettingsCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <org.fossify.commons.views.MyTextView
+                    android:id="@+id/nearby_startup_log_link"
+                    style="@style/SettingsHolderTextViewInCardStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/nearby_startup_log_title" />
+
+                <org.fossify.commons.views.MyTextView
+                    android:id="@+id/nearby_crash_log_link"
+                    style="@style/SettingsHolderTextViewInCardStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/nearby_crash_log_title" />
+
+                <org.fossify.commons.views.MyTextView
+                    android:id="@+id/nearby_companion_link"
+                    style="@style/SettingsHolderTextViewInCardStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/companion_title" />
+
+                <org.fossify.commons.views.MyTextView
+                    android:id="@+id/nearby_qr_link"
+                    style="@style/SettingsHolderTextViewInCardStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/nearby_qr_pairing_link" />
+            </LinearLayout>
 
             <org.fossify.commons.views.MyTextView
-                android:id="@+id/nearby_qr_link"
-                style="@style/SettingsHolderTextViewStyle"
+                style="@style/QuantaSettingsIntro"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="?selectableItemBackground"
-                android:padding="@dimen/activity_margin"
-                android:text="@string/nearby_qr_pairing_link" />
+                android:layout_marginTop="@dimen/small_margin"
+                android:text="@string/nearby_disclaimer" />
 
-            <org.fossify.commons.views.MyTextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:padding="@dimen/activity_margin"
-                android:text="@string/nearby_disclaimer"
-                android:textSize="@dimen/smaller_text_size" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </LinearLayout>

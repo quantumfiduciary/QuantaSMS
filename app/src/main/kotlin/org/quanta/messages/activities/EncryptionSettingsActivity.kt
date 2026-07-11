@@ -4,13 +4,13 @@ import android.os.Bundle
 import org.fossify.commons.dialogs.ConfirmationDialog
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.toast
-import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.NavigationIcon
 import org.quanta.messages.R
 import org.quanta.messages.crypto.SecureModeManager
 import org.quanta.messages.databinding.ActivityEncryptionSettingsBinding
 import org.quanta.messages.extensions.config
+import org.quanta.messages.helpers.QuantaSettingsUi
 import org.quanta.messages.nearby.db.NearbyDatabase
 
 class EncryptionSettingsActivity : SimpleActivity() {
@@ -27,7 +27,7 @@ class EncryptionSettingsActivity : SimpleActivity() {
     override fun onResume() {
         super.onResume()
         setupTopAppBar(binding.encryptionAppbar, NavigationIcon.Arrow)
-        updateTextColors(binding.encryptionHolder)
+        QuantaSettingsUi.applySettingsChrome(this, binding.encryptionHolder, binding.encryptionAppbar)
         bindSwitches()
     }
 

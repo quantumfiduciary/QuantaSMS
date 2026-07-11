@@ -6,4 +6,5 @@ class Events {
     class NearbyPeersUpdated
     class NearbyMessagesUpdated
     class NearbyInboxUpdated
+    class NearbyAutoDisabled(val reason: String)
 }

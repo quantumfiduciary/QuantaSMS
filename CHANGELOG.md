@@ -6,6 +6,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.4] - 2026-07-11
+
+### Added
+- Audit log viewer (Privacy → View audit log) with share and clear.
+- Nearby health status on the Nearby screen with restart and disable-reason hints.
+- Nearby startup and crash diagnostic logs in Nearby settings.
+- Read-aloud toolbar menu (long-press): last message, full thread, current scope, voice settings.
+- TTS speech pitch control in Voice settings.
+- In-app update checker with download progress (GitHub Releases).
+- Gateway webhook POST on successful `/message` send (when URL is configured).
+- Clipboard auto-clear option in Integration settings.
+- Bento-style sub-settings screens and Help & Features layout.
+- Release smoke-test checklist and manual confirmation gate for workflow_dispatch releases.
+
+### Fixed
+- **Quanta Nearby stability (device-verified):** CIO engine no longer attempts HTTPS (unsupported on
+  Android), preventing async startup crashes.
+- Fixed UI freeze/ANR when enabling Nearby caused by blocking `start(wait = true)` on the server
+  thread while the UI polled startup health.
+- Fixed X25519 identity key generation on Android by replacing the system stub Bouncy Castle
+  provider with the bundled provider; identity keys are preloaded during startup.
+- Hardened Nearby discovery announce loop so crypto/network errors cannot crash the process.
+- Nearby auto-resumes on app launch when previously enabled (unless a crash-loop watchdog is active).
+- Gradle APK packaging no longer overwrites a valid release APK with a truncated incremental build.
+- Crash guard gracefully handles port conflicts, CIO HTTPS errors, and crypto provider failures.
+
+### Changed
+- Nearby LAN protocol defaults to HTTP with app-layer E2E encryption (CIO-compatible).
+- Nearby debug bisect flags only apply in debug builds.
+
 ## [2.0.3] - 2026-07-07
 ### Fixed
 - Quanta Nearby crash-on-launch (real root cause): switched the on-device HTTP/HTTPS server from the
@@ -46,9 +76,3 @@ cloud-based Google Messages.
 - Rebranded to QuantaSMS with a new app name, icon, and identity.
 - Refreshed the About screen with sponsor and source-code links.
 - Fixed the top search bar styling so it matches the toolbar.
-
-### Removed
-- Removed upstream Fossify release plumbing, store metadata, and the "fake app" warning.
-
-[Unreleased]: https://github.com/quantumfiduciary/QuantaSMS/compare/2.0.0...HEAD
-[2.0.0]: https://github.com/quantumfiduciary/QuantaSMS/releases/tag/2.0.0

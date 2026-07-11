@@ -7,7 +7,7 @@
 <p align="center"><b>Quantum Messaging — private, local-first SMS/MMS for Android.</b></p>
 
 <p align="center">
-  <img src="https://shieldcn.dev/badge/version-2.0.0-blue.svg" alt="version" />
+  <img src="https://shieldcn.dev/badge/version-2.0.4-blue.svg" alt="version" />
   <img src="https://shieldcn.dev/badge/platform-Android-3DDC84.svg?logo=android" alt="platform" />
   <img src="https://shieldcn.dev/badge/Kotlin-2.4.0-7F52FF.svg?logo=kotlin" alt="Kotlin" />
   <img src="https://shieldcn.dev/badge/min%20SDK-26-orange.svg?logo=android" alt="min SDK" />
@@ -98,7 +98,7 @@ Most "AI messaging" sends your texts to a vendor's servers. Quanta AI never does
 Send messages and files to your other devices over **Wi‑Fi, with no internet and no account** —
 inspired by LocalSend.
 
-- **Peer-to-peer over your LAN** with mDNS discovery, so devices find each other automatically.
+- **Peer-to-peer over your LAN** (HTTP + app-layer E2E encryption) with mDNS discovery, so devices find each other automatically.
 - **End-to-end encrypted** transfers with **PIN pairing** and pinned trusted devices.
 - **Stealth mode** keeps you undiscoverable until you want to pair.
 - **Per-device incognito** hides a peer from the inbox strip and suppresses its notifications.
