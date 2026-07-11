@@ -180,26 +180,6 @@ Store listing assets also live under `fastlane/metadata/android/en-US/images/`.
 
 ---
 
-## Website & video ads
-
-The marketing site is hosted on **Cloudflare Pages**:
-
-- **Landing page:** [quantasms.pages.dev](https://quantasms.pages.dev)
-- **Video ads:** [quantasms.pages.dev/#videos](https://quantasms.pages.dev/#videos)
-
-| Ad | Format | Link |
-| --- | --- | --- |
-| Hero overview | 16:9 · 30s | [Watch](https://quantasms.pages.dev/assets/videos/quantasms-hero-16x9.mp4) |
-| Social reel | 9:16 · 15s | [Watch](https://quantasms.pages.dev/assets/videos/quantasms-reel-9x16.mp4) |
-
-The site source lives locally in `QuantaSMS-landing/` (sibling to this repo). Redeploy with:
-
-```powershell
-npx wrangler pages deploy D:\APPS\smsapp\Messages-main\QuantaSMS-landing --project-name=quantasms --branch=main
-```
-
----
-
 ## Install
 
 ### Option A — download a prebuilt APK
