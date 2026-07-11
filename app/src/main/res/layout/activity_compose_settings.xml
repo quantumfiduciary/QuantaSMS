@@ -26,22 +26,35 @@
             android:id="@+id/compose_settings_holder"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
-
-            <org.fossify.commons.views.MyMaterialSwitch
-                android:id="@+id/compose_toolbar_switch"
-                style="@style/SettingsHolderSwitchStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/compose_toolbar" />
+            android:orientation="vertical"
+            android:padding="@dimen/activity_margin">
 
             <org.fossify.commons.views.MyTextView
-                android:id="@+id/compose_keyboard_mode"
-                style="@style/SettingsHolderTextViewStyle"
+                style="@style/SettingsSectionLabelStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:padding="@dimen/activity_margin"
-                android:text="@string/keyboard_mode" />
+                android:layout_marginTop="0dp"
+                android:text="@string/compose_and_keyboard" />
+
+            <LinearLayout
+                style="@style/QuantaSettingsCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <org.fossify.commons.views.MyMaterialSwitch
+                    android:id="@+id/compose_toolbar_switch"
+                    style="@style/SettingsHolderSwitchInCardStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/compose_toolbar" />
+
+                <org.fossify.commons.views.MyTextView
+                    android:id="@+id/compose_keyboard_mode"
+                    style="@style/SettingsHolderTextViewInCardStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/keyboard_mode" />
+            </LinearLayout>
 
             <org.fossify.commons.views.MyTextView
                 android:id="@+id/compose_templates_label"
@@ -50,24 +63,32 @@
                 android:layout_height="wrap_content"
                 android:text="@string/quick_templates" />
 
-            <org.fossify.commons.views.MyEditText
-                android:id="@+id/compose_template_input"
+            <LinearLayout
+                style="@style/QuantaSettingsCard"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="@dimen/activity_margin"
-                android:hint="@string/template_hint" />
+                android:layout_height="wrap_content">
 
-            <org.fossify.commons.views.MyButton
-                android:id="@+id/compose_add_template"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_margin="@dimen/activity_margin"
-                android:text="@string/add_template" />
+                <org.fossify.commons.views.MyEditText
+                    android:id="@+id/compose_template_input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/template_hint" />
 
-            <ListView
-                android:id="@+id/compose_templates_list"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
+                <org.fossify.commons.views.MyButton
+                    android:id="@+id/compose_add_template"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/small_margin"
+                    android:text="@string/add_template" />
+
+                <ListView
+                    android:id="@+id/compose_templates_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/small_margin"
+                    android:nestedScrollingEnabled="false" />
+            </LinearLayout>
+
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </LinearLayout>

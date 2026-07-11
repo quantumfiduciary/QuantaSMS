@@ -4,10 +4,8 @@ import android.net.Uri
 import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContracts
 import org.fossify.commons.dialogs.RadioGroupDialog
-import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.toast
-import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.NavigationIcon
 import org.fossify.commons.models.RadioItem
@@ -18,6 +16,7 @@ import org.quanta.messages.extensions.config
 import androidx.recyclerview.widget.GridLayoutManager
 import org.quanta.messages.ui.theme.BubbleStyle
 import org.quanta.messages.ui.theme.ThemePreset
+import org.quanta.messages.helpers.QuantaSettingsUi
 import org.quanta.messages.ui.theme.QuantaThemeBridge
 import org.quanta.messages.ui.theme.ToolbarStyle
 
@@ -59,9 +58,7 @@ class AppearanceActivity : SimpleActivity() {
     override fun onResume() {
         super.onResume()
         setupTopAppBar(binding.appearanceAppbar, NavigationIcon.Arrow)
-        org.quanta.messages.ui.theme.QuantaThemeBridge.applyTopToolbar(this, binding.appearanceAppbar)
-        binding.appearanceHolder.setBackgroundColor(getProperBackgroundColor())
-        updateTextColors(binding.appearanceHolder)
+        QuantaSettingsUi.applySettingsChrome(this, binding.appearanceHolder, binding.appearanceAppbar)
         setupThemeList()
         setupBubbleStyle()
         setupAmoledSwitch()

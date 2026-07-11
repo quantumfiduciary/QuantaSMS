@@ -5,6 +5,7 @@ import android.os.Bundle
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.extensions.getProperBackgroundColor
+import org.fossify.commons.extensions.toast
 import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.NavigationIcon
@@ -14,6 +15,7 @@ import org.quanta.messages.adapters.NearbyDevicesAdapter
 import org.quanta.messages.databinding.ActivityNearbyBinding
 import org.quanta.messages.extensions.config
 import org.quanta.messages.models.Events
+import org.quanta.messages.nearby.NearbyManager
 import org.quanta.messages.nearby.NearbyPeerRegistry
 import org.quanta.messages.nearby.NearbyRepository
 import org.greenrobot.eventbus.EventBus
@@ -71,8 +73,19 @@ class NearbyActivity : SimpleActivity() {
             )
         }
         binding.nearbyStatus.setOnClickListener {
-            if (!config.nearbyEnabled) {
-                startActivity(Intent(this, NearbySettingsActivity::class.java))
+            when (NearbyManager.health(this)) {
+                NearbyManager.Health.DISABLED ->
+                    startActivity(Intent(this, NearbySettingsActivity::class.java))
+                NearbyManager.Health.ENABLED_NOT_RUNNING -> restartNearby()
+                else -> Unit
+            }
+        }
+        binding.nearbyHealthAction.setOnClickListener {
+            when (NearbyManager.health(this)) {
+                NearbyManager.Health.DISABLED ->
+                    startActivity(Intent(this, NearbySettingsActivity::class.java))
+                NearbyManager.Health.ENABLED_NOT_RUNNING -> restartNearby()
+                else -> startActivity(Intent(this, NearbySettingsActivity::class.java))
             }
         }
     }
@@ -82,6 +95,12 @@ class NearbyActivity : SimpleActivity() {
         setupTopAppBar(binding.nearbyAppbar, NavigationIcon.Arrow)
         binding.root.setBackgroundColor(getProperBackgroundColor())
         updateTextColors(binding.root)
+        when (NearbyManager.health(this)) {
+            NearbyManager.Health.ENABLED_NOT_RUNNING -> {
+                NearbyManager.applyState(this, userInitiated = true)
+            }
+            else -> Unit
+        }
         refreshUi()
     }
 
@@ -106,27 +125,77 @@ class NearbyActivity : SimpleActivity() {
         refreshConversations()
     }
 
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    fun onNearbyAutoDisabled(event: Events.NearbyAutoDisabled) {
+        toast(event.reason)
+        refreshUi()
+    }
+
     private fun refreshUi() {
-        val enabled = config.nearbyEnabled
-        binding.nearbyStatus.text = if (enabled) {
-            getString(R.string.nearby_active_as, config.nearbyAlias)
-        } else {
-            getString(R.string.nearby_enable_hint)
+        val health = NearbyManager.health(this)
+        binding.nearbyStatus.text = when (health) {
+            NearbyManager.Health.DISABLED -> getString(R.string.nearby_enable_hint)
+            NearbyManager.Health.STARTING -> getString(R.string.nearby_starting)
+            NearbyManager.Health.RUNNING -> getString(R.string.nearby_active_as, config.nearbyAlias)
+            NearbyManager.Health.ENABLED_NOT_RUNNING -> getString(R.string.nearby_not_running)
         }
+
+        val disableReason = config.nearbyLastDisableReason
+        val healthDetail = when (health) {
+            NearbyManager.Health.RUNNING -> {
+                val protocol = if (NearbyManager.isRunning()) "LAN" else ""
+                getString(R.string.nearby_health_running, protocol.ifBlank { "active" })
+            }
+            NearbyManager.Health.ENABLED_NOT_RUNNING -> disableReason.ifBlank {
+                getString(R.string.nearby_health_not_running_hint)
+            }
+            NearbyManager.Health.STARTING -> getString(R.string.nearby_health_starting)
+            NearbyManager.Health.DISABLED -> disableReason
+        }
+        binding.nearbyHealthDetail.beVisibleIf(healthDetail.isNotBlank())
+        binding.nearbyHealthDetail.text = healthDetail
+
+        val showAction = health == NearbyManager.Health.DISABLED ||
+            health == NearbyManager.Health.ENABLED_NOT_RUNNING
+        binding.nearbyHealthAction.beVisibleIf(showAction)
+        binding.nearbyHealthAction.text = when (health) {
+            NearbyManager.Health.DISABLED -> getString(R.string.nearby_open_settings)
+            NearbyManager.Health.ENABLED_NOT_RUNNING -> getString(R.string.nearby_restart)
+            else -> ""
+        }
+
         refreshDevices()
         refreshConversations()
     }
 
+    private fun restartNearby() {
+        if (!config.nearbyEnabled) {
+            startActivity(Intent(this, NearbySettingsActivity::class.java))
+            return
+        }
+        config.resetNearbyCrashCount()
+        config.nearbyLastDisableReason = ""
+        NearbyManager.applyState(this, userInitiated = true)
+        toast(R.string.nearby_restart_started)
+        binding.root.postDelayed({ refreshUi() }, 800)
+    }
+
     private fun refreshDevices() {
-        val devices = if (config.nearbyEnabled) NearbyPeerRegistry.getPeers() else emptyList()
+        val devices = if (config.nearbyEnabled && NearbyManager.isRunning()) {
+            NearbyPeerRegistry.getPeers()
+        } else {
+            emptyList()
+        }
         (binding.nearbyDevicesList.adapter as? NearbyDevicesAdapter)?.updateItems(devices)
-        binding.nearbyDevicesEmpty.beVisibleIf(config.nearbyEnabled && devices.isEmpty())
+        binding.nearbyDevicesEmpty.beVisibleIf(
+            config.nearbyEnabled && NearbyManager.isRunning() && devices.isEmpty(),
+        )
     }
 
     private fun refreshConversations() {
         ensureBackgroundThread {
             val peers = try {
-                NearbyRepository.getPeers(this)
+                if (config.nearbyEnabled) NearbyRepository.getPeers(this) else emptyList()
             } catch (t: Throwable) {
                 android.util.Log.e("NearbyActivity", "Failed to load conversations", t)
                 emptyList()

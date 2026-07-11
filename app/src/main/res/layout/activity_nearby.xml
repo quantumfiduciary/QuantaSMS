@@ -36,6 +36,24 @@
                 android:text="@string/nearby_disabled" />
 
             <org.fossify.commons.views.MyTextView
+                android:id="@+id/nearby_health_detail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:alpha="0.8"
+                android:paddingHorizontal="@dimen/activity_margin"
+                android:paddingBottom="@dimen/small_margin"
+                android:textSize="@dimen/smaller_text_size"
+                android:visibility="gone" />
+
+            <org.fossify.commons.views.MyButton
+                android:id="@+id/nearby_health_action"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/activity_margin"
+                android:layout_marginBottom="@dimen/small_margin"
+                android:visibility="gone" />
+
+            <org.fossify.commons.views.MyTextView
                 style="@style/QuantaSectionTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

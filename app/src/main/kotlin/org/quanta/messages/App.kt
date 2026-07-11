@@ -10,8 +10,11 @@ import org.fossify.commons.extensions.hasPermission
 import org.fossify.commons.helpers.PERMISSION_READ_CONTACTS
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.quanta.messages.extensions.rescheduleAllScheduledMessages
+import org.quanta.messages.extensions.config
 import org.quanta.messages.gateway.GatewayController
+import org.quanta.messages.helpers.ClipboardAutoClear
 import org.quanta.messages.helpers.MessagingCache
+import org.quanta.messages.crypto.QuantaCryptoProvider
 import org.quanta.messages.helpers.QuantaCrashGuard
 import org.quanta.messages.helpers.QuantaFossifyBypass
 import org.quanta.messages.nearby.NearbyManager
@@ -21,12 +24,11 @@ class App : FossifyApp() {
 
     override fun onCreate() {
         super.onCreate()
+        QuantaCryptoProvider.ensure()
         QuantaCrashGuard.install(this)
         QuantaFossifyBypass.init(this)
         GatewayController.applyState(this)
-        ensureBackgroundThread {
-            NearbyManager.applyState(this)
-        }
+        ClipboardAutoClear.applyState(this)
         if (hasPermission(PERMISSION_READ_CONTACTS)) {
             listOf(
                 ContactsContract.Contacts.CONTENT_URI,
@@ -42,6 +44,9 @@ class App : FossifyApp() {
 
         ensureBackgroundThread {
             rescheduleAllScheduledMessages()
+            if (config.nearbyEnabled && !config.nearbyStartPending) {
+                NearbyManager.applyState(this)
+            }
         }
     }
 

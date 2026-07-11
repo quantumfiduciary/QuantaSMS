@@ -5,7 +5,7 @@ data class NearbyPeer(
     val alias: String,
     val ipAddress: String,
     val port: Int,
-    val protocol: String = "https",
+    val protocol: String = "http",
     val deviceModel: String? = null,
     val deviceType: String? = null,
     val lastSeen: Long = System.currentTimeMillis(),

@@ -9,13 +9,13 @@ import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.getAlertDialogBuilder
 import org.fossify.commons.extensions.setupDialogStuff
 import org.fossify.commons.extensions.toast
-import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.NavigationIcon
 import org.fossify.commons.models.RadioItem
 import org.quanta.messages.R
 import org.quanta.messages.databinding.ActivityVoiceSettingsBinding
 import org.quanta.messages.extensions.config
+import org.quanta.messages.helpers.QuantaSettingsUi
 import org.quanta.messages.helpers.READ_ALOUD_INCOMING_ONLY
 import org.quanta.messages.helpers.READ_ALOUD_LAST_N
 import org.quanta.messages.helpers.READ_ALOUD_LAST_ONE
@@ -40,14 +40,17 @@ class VoiceSettingsActivity : SimpleActivity() {
     override fun onResume() {
         super.onResume()
         setupTopAppBar(binding.voiceAppbar, NavigationIcon.Arrow)
-        updateTextColors(binding.voiceHolder)
+        QuantaSettingsUi.applySettingsChrome(this, binding.voiceHolder, binding.voiceAppbar)
         setupTtsEngine()
         setupEdgeVoice()
         setupSpeechRate()
+        setupSpeechPitch()
         binding.voiceInputEnabled.isChecked = config.voiceInputEnabled
         binding.voiceInputEnabled.setOnCheckedChangeListener { _, v -> config.voiceInputEnabled = v }
         binding.voiceReadAuto.isChecked = config.readAloudAuto
         binding.voiceReadAuto.setOnCheckedChangeListener { _, v -> config.readAloudAuto = v }
+        binding.voiceReadLongPress.isChecked = config.readAloudLongPress
+        binding.voiceReadLongPress.setOnCheckedChangeListener { _, v -> config.readAloudLongPress = v }
         setupReadAloudScope()
         setupReadAloudCount()
         binding.voiceTestTts.setOnClickListener {
@@ -165,6 +168,29 @@ class VoiceSettingsActivity : SimpleActivity() {
             RadioGroupDialog(this, items, checked) { selected ->
                 config.ttsSpeechRate = selected as Float
                 setupSpeechRate()
+            }
+        }
+    }
+
+    private fun setupSpeechPitch() {
+        val pitch = config.ttsSpeechPitch
+        binding.voiceSpeechPitch.text = "${getString(R.string.tts_speech_pitch)}: ${"%.1f".format(pitch)}x"
+        binding.voiceSpeechPitch.setOnClickListener {
+            val items = arrayListOf(
+                RadioItem(0, "0.8x", 0.8f),
+                RadioItem(1, "1.0x", 1.0f),
+                RadioItem(2, "1.2x", 1.2f),
+                RadioItem(3, "1.4x", 1.4f),
+            )
+            val checked = when {
+                pitch < 0.9f -> 0
+                pitch < 1.1f -> 1
+                pitch < 1.3f -> 2
+                else -> 3
+            }
+            RadioGroupDialog(this, items, checked) { selected ->
+                config.ttsSpeechPitch = selected as Float
+                setupSpeechPitch()
             }
         }
     }

@@ -90,7 +90,7 @@ class NearbyMdnsDiscovery(
                         alias = resolved.serviceName,
                         ipAddress = host,
                         port = resolved.port,
-                        protocol = "https",
+                        protocol = self.protocol,
                         deviceType = "mdns",
                     ),
                 )

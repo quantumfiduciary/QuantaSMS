@@ -73,9 +73,9 @@ class NearbyDiscovery(
     }
 
     private fun broadcastAnnouncement() {
-        val info = onSelfInfo().copy(announce = true)
-        val json = NearbyJson.instance.encodeToString(info)
         runCatching {
+            val info = onSelfInfo().copy(announce = true)
+            val json = NearbyJson.instance.encodeToString(info)
             val group = InetAddress.getByName(NEARBY_MULTICAST_ADDRESS)
             DatagramPacket(
                 json.toByteArray(),
@@ -85,6 +85,8 @@ class NearbyDiscovery(
             ).let { packet ->
                 MulticastSocket().use { it.send(packet) }
             }
+        }.onFailure {
+            android.util.Log.w("NearbyDiscovery", "announce failed", it)
         }
     }
 

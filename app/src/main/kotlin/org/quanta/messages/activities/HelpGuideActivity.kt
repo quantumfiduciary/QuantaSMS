@@ -3,13 +3,12 @@ package org.quanta.messages.activities
 import android.content.Intent
 import android.os.Bundle
 import org.fossify.commons.extensions.beVisibleIf
-import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperPrimaryColor
-import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.NavigationIcon
 import org.quanta.messages.databinding.ActivityHelpGuideBinding
 import org.quanta.messages.helpers.OnboardingHelper
+import org.quanta.messages.helpers.QuantaSettingsUi
 import org.quanta.messages.helpers.UiSoundHelper
 
 class HelpGuideActivity : SimpleActivity() {
@@ -70,8 +69,7 @@ class HelpGuideActivity : SimpleActivity() {
     override fun onResume() {
         super.onResume()
         setupTopAppBar(binding.helpAppbar, NavigationIcon.Arrow)
-        binding.helpHolder.setBackgroundColor(getProperBackgroundColor())
-        updateTextColors(binding.helpHolder)
+        QuantaSettingsUi.applySettingsChrome(this, binding.helpHolder, binding.helpAppbar)
         binding.helpGetStarted.setBackgroundColor(getProperPrimaryColor())
     }
 }
