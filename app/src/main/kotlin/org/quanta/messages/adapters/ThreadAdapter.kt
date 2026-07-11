@@ -6,11 +6,14 @@ import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
 import android.util.TypedValue
+import android.view.Gravity
 import android.view.Menu
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.RelativeLayout
+import androidx.appcompat.view.ContextThemeWrapper
+import androidx.appcompat.widget.PopupMenu
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.constraintlayout.widget.ConstraintSet
 import androidx.core.graphics.drawable.toDrawable
@@ -36,6 +39,7 @@ import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.copyToClipboard
 import org.fossify.commons.extensions.formatDateOrTime
 import org.fossify.commons.extensions.getContrastColor
+import org.fossify.commons.extensions.getPopupMenuTheme
 import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.getTextSize
 import org.fossify.commons.extensions.getTimeFormat
@@ -276,6 +280,28 @@ class ThreadAdapter(
         finishActMode()
     }
 
+    private fun readMessageAloud(message: Message) {
+        val body = org.quanta.messages.helpers.ReadAloudHelper.speakSingleMessage(activity, message)
+            ?: return
+        TtsManager.getInstance(activity).speak(body)
+    }
+
+    private fun showMessageContextMenu(anchor: View, holder: ViewHolder, message: Message) {
+        val theme = activity.getPopupMenuTheme()
+        val contextTheme = ContextThemeWrapper(activity, theme)
+        PopupMenu(contextTheme, anchor, Gravity.END).apply {
+            inflate(R.menu.menu_message_context)
+            setOnMenuItemClickListener { item ->
+                when (item.itemId) {
+                    R.id.message_read_aloud -> readMessageAloud(message)
+                    R.id.message_select -> holder.viewLongClicked()
+                }
+                true
+            }
+            show()
+        }
+    }
+
     private fun showMessageDetails() {
         val message = getSelectedItems().firstOrNull() as? Message ?: return
         MessageDetailsDialog(activity, message)
@@ -382,7 +408,17 @@ class ThreadAdapter(
                 setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize)
                 beVisibleIf(message.body.isNotEmpty())
                 setOnLongClickListener {
-                    holder.viewLongClicked()
+                    if (actModeCallback.isSelectable) {
+                        holder.viewLongClicked()
+                    } else if (message.body.isNotBlank()) {
+                        if (activity.config.readAloudLongPress) {
+                            readMessageAloud(message)
+                        } else {
+                            showMessageContextMenu(it, holder, message)
+                        }
+                    } else {
+                        holder.viewLongClicked()
+                    }
                     true
                 }
 

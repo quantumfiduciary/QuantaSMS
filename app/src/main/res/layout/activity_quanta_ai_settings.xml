@@ -31,28 +31,23 @@
             <org.fossify.commons.views.MyTextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:alpha="0.85"
-                android:text="@string/quanta_ai_intro"
-                android:textSize="@dimen/normal_text_size" />
+                style="@style/QuantaSettingsIntro"
+                android:text="@string/quanta_ai_intro" />
 
             <org.fossify.commons.views.MyTextView
                 android:id="@+id/ai_usage_hint"
-                style="@style/QuantaCard"
+                style="@style/QuantaSettingsCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/medium_margin"
                 android:alpha="0.9"
-                android:padding="@dimen/activity_margin"
                 android:text="@string/ai_compose_hint"
                 android:textSize="@dimen/smaller_text_size" />
 
             <LinearLayout
-                style="@style/QuantaCard"
+                style="@style/QuantaSettingsCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/medium_margin"
-                android:orientation="vertical"
-                android:padding="@dimen/activity_margin">
+                android:orientation="vertical">
 
                 <org.fossify.commons.views.MyTextView
                     style="@style/QuantaSectionTitle"
@@ -85,12 +80,10 @@
 
             <LinearLayout
                 android:id="@+id/ai_config_section"
-                style="@style/QuantaCard"
+                style="@style/QuantaSettingsCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/medium_margin"
-                android:orientation="vertical"
-                android:padding="@dimen/activity_margin">
+                android:orientation="vertical">
 
                 <org.fossify.commons.views.MyTextView
                     style="@style/QuantaSectionTitle"
@@ -100,19 +93,15 @@
 
                 <org.fossify.commons.views.MyTextView
                     android:id="@+id/ai_mode_picker"
-                    style="@style/SettingsHolderTextViewStyle"
+                    style="@style/SettingsHolderTextViewInCardStyle"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="?selectableItemBackground"
-                    android:padding="@dimen/activity_margin" />
+                    android:layout_height="wrap_content" />
 
                 <org.fossify.commons.views.MyTextView
                     android:id="@+id/ai_model_picker"
-                    style="@style/SettingsHolderTextViewStyle"
+                    style="@style/SettingsHolderTextViewInCardStyle"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="?selectableItemBackground"
-                    android:padding="@dimen/activity_margin" />
+                    android:layout_height="wrap_content" />
 
                 <org.fossify.commons.views.MyTextView
                     android:id="@+id/ai_model_description"
@@ -174,12 +163,10 @@
 
             <LinearLayout
                 android:id="@+id/ai_download_section"
-                style="@style/QuantaCard"
+                style="@style/QuantaSettingsCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/medium_margin"
-                android:orientation="vertical"
-                android:padding="@dimen/activity_margin">
+                android:orientation="vertical">
 
                 <org.fossify.commons.views.MyTextView
                     style="@style/QuantaSectionTitle"

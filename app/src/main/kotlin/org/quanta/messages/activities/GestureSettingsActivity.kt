@@ -2,7 +2,6 @@ package org.quanta.messages.activities
 
 import android.os.Bundle
 import org.fossify.commons.dialogs.RadioGroupDialog
-import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.NavigationIcon
 import org.fossify.commons.models.RadioItem
@@ -12,6 +11,7 @@ import org.quanta.messages.extensions.config
 import org.quanta.messages.helpers.GESTURE_SHAKE_ACTION_COMPOSE
 import org.quanta.messages.helpers.GESTURE_SHAKE_ACTION_SCROLL_TOP
 import org.quanta.messages.helpers.GESTURE_SHAKE_ACTION_SEARCH
+import org.quanta.messages.helpers.QuantaSettingsUi
 
 class GestureSettingsActivity : SimpleActivity() {
 
@@ -27,7 +27,7 @@ class GestureSettingsActivity : SimpleActivity() {
     override fun onResume() {
         super.onResume()
         setupTopAppBar(binding.gestureAppbar, NavigationIcon.Arrow)
-        updateTextColors(binding.gestureHolder)
+        QuantaSettingsUi.applySettingsChrome(this, binding.gestureHolder, binding.gestureAppbar)
 
         binding.gestureShakeCompose.isChecked = config.gestureShakeCompose
         binding.gestureSwipeUpSearch.isChecked = config.gestureSwipeUpSearch

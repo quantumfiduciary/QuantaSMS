@@ -77,6 +77,7 @@ object GatewayController {
                     }
                     context.sendMessageCompat(text, numbers, null, emptyList())
                     AuditLogger.log(context, "gateway_send count=${numbers.size}")
+                    GatewayWebhook.notifyMessageSent(context, numbers, text)
                     call.respond(HttpStatusCode.Accepted, mapOf("status" to "queued"))
                 }
             }

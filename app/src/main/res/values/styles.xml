@@ -12,6 +12,54 @@
         <item name="android:padding">@dimen/activity_margin</item>
     </style>
 
+    <style name="QuantaSettingsCard">
+        <item name="android:layout_marginStart">14dp</item>
+        <item name="android:layout_marginEnd">14dp</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:layout_marginBottom">6dp</item>
+        <item name="android:background">@drawable/bg_quanta_card</item>
+        <item name="android:padding">@dimen/activity_margin</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="QuantaSettingsIntro">
+        <item name="android:layout_marginStart">20dp</item>
+        <item name="android:layout_marginEnd">20dp</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:alpha">0.85</item>
+        <item name="android:textSize">@dimen/normal_text_size</item>
+    </style>
+
+    <style name="QuantaSettingsSummary">
+        <item name="android:paddingTop">2dp</item>
+        <item name="android:paddingBottom">8dp</item>
+        <item name="android:alpha">0.72</item>
+        <item name="android:textSize">@dimen/smaller_text_size</item>
+    </style>
+
+    <style name="QuantaHelpCard" parent="@style/QuantaSettingsCard">
+        <item name="android:background">@drawable/bg_quanta_card_ripple</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="SettingsHolderTextViewInCardStyle">
+        <item name="android:paddingStart">4dp</item>
+        <item name="android:paddingEnd">4dp</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingBottom">14dp</item>
+        <item name="android:background">@drawable/bg_settings_row_incard</item>
+    </style>
+
+    <style name="SettingsHolderSwitchInCardStyle" parent="@style/SettingsHolderSwitchStyle">
+        <item name="android:layout_marginStart">0dp</item>
+        <item name="android:layout_marginEnd">0dp</item>
+        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:layout_marginBottom">2dp</item>
+        <item name="android:background">@android:color/transparent</item>
+    </style>
+
     <style name="QuantaSectionTitle">
         <item name="android:textSize">13sp</item>
         <item name="android:textAllCaps">true</item>

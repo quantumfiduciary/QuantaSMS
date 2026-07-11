@@ -50,7 +50,7 @@ class NearbyService : Service() {
                 startForeground(
                     NOTIFICATION_ID,
                     notification,
-                    ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC,
+                    ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE,
                 )
             } else {
                 startForeground(NOTIFICATION_ID, notification)
@@ -80,7 +80,7 @@ class NearbyService : Service() {
     }
 
     companion object {
-        private const val NOTIFICATION_ID = 53317
+        private const val NOTIFICATION_ID = 53319
 
         fun start(context: Context) {
             NearbyNotificationChannels.ensureServiceChannel(context)

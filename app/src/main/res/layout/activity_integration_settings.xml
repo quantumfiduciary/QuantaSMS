@@ -26,70 +26,97 @@
             android:id="@+id/integration_holder"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:padding="@dimen/activity_margin">
 
             <org.fossify.commons.views.MyTextView
+                style="@style/QuantaSettingsIntro"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:padding="@dimen/activity_margin"
-                android:text="@string/integration_summary"
-                android:textSize="@dimen/smaller_text_size" />
+                android:text="@string/integration_summary" />
 
-            <org.fossify.commons.views.MyMaterialSwitch
-                android:id="@+id/integration_web"
-                style="@style/SettingsHolderSwitchStyle"
+            <org.fossify.commons.views.MyTextView
+                style="@style/SettingsSectionLabelStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/integration_web" />
+                android:layout_marginTop="0dp"
+                android:text="@string/integration_settings" />
 
-            <org.fossify.commons.views.MyMaterialSwitch
-                android:id="@+id/integration_sms"
-                style="@style/SettingsHolderSwitchStyle"
+            <LinearLayout
+                style="@style/QuantaSettingsCard"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/integration_sms" />
+                android:layout_height="wrap_content">
 
-            <org.fossify.commons.views.MyMaterialSwitch
-                android:id="@+id/integration_telephony"
-                style="@style/SettingsHolderSwitchStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/integration_telephony" />
+                <org.fossify.commons.views.MyMaterialSwitch
+                    android:id="@+id/integration_web"
+                    style="@style/SettingsHolderSwitchInCardStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/integration_web" />
 
-            <org.fossify.commons.views.MyMaterialSwitch
-                android:id="@+id/integration_notifications"
-                style="@style/SettingsHolderSwitchStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/integration_notifications" />
+                <org.fossify.commons.views.MyMaterialSwitch
+                    android:id="@+id/integration_sms"
+                    style="@style/SettingsHolderSwitchInCardStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/integration_sms" />
 
-            <org.fossify.commons.views.MyMaterialSwitch
-                android:id="@+id/integration_clipboard"
-                style="@style/SettingsHolderSwitchStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/integration_clipboard" />
+                <org.fossify.commons.views.MyMaterialSwitch
+                    android:id="@+id/integration_telephony"
+                    style="@style/SettingsHolderSwitchInCardStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/integration_telephony" />
 
-            <org.fossify.commons.views.MyMaterialSwitch
-                android:id="@+id/integration_clipboard_passwords"
-                style="@style/SettingsHolderSwitchStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/integration_clipboard_passwords" />
+                <org.fossify.commons.views.MyMaterialSwitch
+                    android:id="@+id/integration_notifications"
+                    style="@style/SettingsHolderSwitchInCardStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/integration_notifications" />
 
-            <org.fossify.commons.views.MyMaterialSwitch
-                android:id="@+id/integration_find_phone"
-                style="@style/SettingsHolderSwitchStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/integration_find_phone" />
+                <org.fossify.commons.views.MyMaterialSwitch
+                    android:id="@+id/integration_clipboard"
+                    style="@style/SettingsHolderSwitchInCardStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/integration_clipboard" />
 
-            <org.fossify.commons.views.MyMaterialSwitch
-                android:id="@+id/integration_mdns"
-                style="@style/SettingsHolderSwitchStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/integration_mdns" />
+                <org.fossify.commons.views.MyMaterialSwitch
+                    android:id="@+id/integration_clipboard_passwords"
+                    style="@style/SettingsHolderSwitchInCardStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/integration_clipboard_passwords" />
+
+                <org.fossify.commons.views.MyTextView
+                    android:id="@+id/integration_clipboard_auto_clear"
+                    style="@style/SettingsHolderTextViewInCardStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/clipboard_auto_clear" />
+
+                <org.fossify.commons.views.MyTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/QuantaSettingsSummary"
+                    android:text="@string/clipboard_auto_clear_summary" />
+
+                <org.fossify.commons.views.MyMaterialSwitch
+                    android:id="@+id/integration_find_phone"
+                    style="@style/SettingsHolderSwitchInCardStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/integration_find_phone" />
+
+                <org.fossify.commons.views.MyMaterialSwitch
+                    android:id="@+id/integration_mdns"
+                    style="@style/SettingsHolderSwitchInCardStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/integration_mdns" />
+            </LinearLayout>
+
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </LinearLayout>

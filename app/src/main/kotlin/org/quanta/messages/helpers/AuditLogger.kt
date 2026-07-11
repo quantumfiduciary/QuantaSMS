@@ -24,6 +24,12 @@ object AuditLogger {
         return if (file.exists()) file.readText() else ""
     }
 
+    fun clear(context: Context) {
+        runCatching {
+            File(context.filesDir, FILE_NAME).delete()
+        }
+    }
+
     private fun timestamp(): String =
         SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date())
 }

@@ -4,13 +4,13 @@ import android.os.Bundle
 import android.widget.ArrayAdapter
 import org.fossify.commons.dialogs.RadioGroupDialog
 import org.fossify.commons.extensions.toast
-import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.NavigationIcon
 import org.fossify.commons.models.RadioItem
 import org.quanta.messages.R
 import org.quanta.messages.databinding.ActivityComposeSettingsBinding
 import org.quanta.messages.extensions.config
+import org.quanta.messages.helpers.QuantaSettingsUi
 import org.quanta.messages.helpers.COMPOSE_MODE_COMPACT
 import org.quanta.messages.helpers.COMPOSE_MODE_EXPANDED
 import org.quanta.messages.helpers.QuickTemplateStore
@@ -29,7 +29,7 @@ class ComposeSettingsActivity : SimpleActivity() {
     override fun onResume() {
         super.onResume()
         setupTopAppBar(binding.composeSettingsAppbar, NavigationIcon.Arrow)
-        updateTextColors(binding.composeSettingsHolder)
+        QuantaSettingsUi.applySettingsChrome(this, binding.composeSettingsHolder, binding.composeSettingsAppbar)
         binding.composeToolbarSwitch.isChecked = config.composeToolbarEnabled
         binding.composeToolbarSwitch.setOnCheckedChangeListener { _, v -> config.composeToolbarEnabled = v }
         setupKeyboardMode()

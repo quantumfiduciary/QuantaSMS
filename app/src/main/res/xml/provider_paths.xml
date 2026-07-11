@@ -2,6 +2,7 @@
 <paths>
     <cache-path name="compressed_files" path="compressed/"/>
     <cache-path name="attachment_files" path="attachments/"/>
+    <cache-path name="app_updates" path="updates/"/>
     <files-path name="nearby_files" path="nearby_files/"/>
     <files-path name="voice_notes" path="voice-notes/"/>
 </paths>

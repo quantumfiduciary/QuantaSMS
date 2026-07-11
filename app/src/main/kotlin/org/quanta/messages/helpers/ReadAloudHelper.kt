@@ -9,14 +9,29 @@ object ReadAloudHelper {
 
     fun speakBodies(context: Context, messages: List<Message>): List<String> {
         val filtered = filterMessages(context, messages)
-        return filtered.map { message ->
-            val sender = if (message.isReceivedMessage()) {
-                message.senderName.ifBlank { message.senderPhoneNumber }
-            } else {
-                context.getString(R.string.me)
-            }
-            "$sender says: ${message.body}"
+        return filtered.mapNotNull { speakSingleMessage(context, it) }
+    }
+
+    fun speakLastMessage(context: Context, messages: List<Message>): List<String> {
+        val last = messages.lastOrNull { it.body.isNotBlank() } ?: return emptyList()
+        return listOfNotNull(speakSingleMessage(context, last))
+    }
+
+    fun speakFullThread(context: Context, messages: List<Message>): List<String> {
+        return messages
+            .filter { it.body.isNotBlank() }
+            .takeLast(50)
+            .mapNotNull { speakSingleMessage(context, it) }
+    }
+
+    fun speakSingleMessage(context: Context, message: Message): String? {
+        if (message.body.isBlank()) return null
+        val sender = if (message.isReceivedMessage()) {
+            message.senderName.ifBlank { message.senderPhoneNumber }
+        } else {
+            context.getString(R.string.me)
         }
+        return "$sender says: ${message.body}"
     }
 
     fun filterMessages(context: Context, messages: List<Message>): List<Message> {

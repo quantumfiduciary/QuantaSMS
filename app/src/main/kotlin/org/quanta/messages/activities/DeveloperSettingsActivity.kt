@@ -2,13 +2,13 @@ package org.quanta.messages.activities
 
 import android.os.Bundle
 import org.fossify.commons.extensions.toast
-import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.NavigationIcon
 import org.quanta.messages.R
 import org.quanta.messages.databinding.ActivityDeveloperSettingsBinding
 import org.quanta.messages.extensions.config
 import org.quanta.messages.gateway.GatewayController
+import org.quanta.messages.helpers.QuantaSettingsUi
 
 class DeveloperSettingsActivity : SimpleActivity() {
 
@@ -24,7 +24,7 @@ class DeveloperSettingsActivity : SimpleActivity() {
     override fun onResume() {
         super.onResume()
         setupTopAppBar(binding.developerAppbar, NavigationIcon.Arrow)
-        updateTextColors(binding.developerHolder)
+        QuantaSettingsUi.applySettingsChrome(this, binding.developerHolder, binding.developerAppbar)
         binding.developerGatewaySwitch.isChecked = config.gatewayEnabled
         binding.developerNotificationDebug.isChecked = config.notificationDebug
         binding.developerGatewayPort.setText(config.gatewayPort.toString())

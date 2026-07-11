@@ -2,33 +2,18 @@ package org.quanta.messages.helpers
 
 import android.content.Context
 import org.quanta.messages.extensions.config
+import org.quanta.messages.nearby.NearbyManager
 import java.io.File
 import java.io.PrintWriter
 import java.io.StringWriter
 
 /**
- * Fail-safe crash handler. Two goals:
- *  1. Persist the last crash stack trace to a file so it can be inspected after the fact.
- *  2. Break crash loops caused by an optional subsystem (currently Quanta Nearby): if a crash
- *     mentions the Nearby stack, disable Nearby so the next launch starts clean instead of
- *     crashing again immediately.
- *
- * The original (default) handler is always invoked afterwards so the OS still reports the crash.
+ * Fail-safe crash handler. Persists the last crash stack trace and breaks Nearby crash loops by
+ * disabling Nearby on any uncaught exception while it is enabled.
  */
 object QuantaCrashGuard {
 
     private const val CRASH_FILE = "quanta_last_crash.txt"
-
-    private val nearbyMarkers = listOf(
-        "org.quanta.messages.nearby",
-        "org.quanta.messages.services.NearbyService",
-        "org.quanta.messages.services.ClipboardRelayService",
-        "NearbyManager",
-        "NearbyDatabase",
-        "sqlcipher",
-        "io.ktor",
-        "io.netty",
-    )
 
     fun install(context: Context) {
         val appContext = context.applicationContext
@@ -37,14 +22,31 @@ object QuantaCrashGuard {
             try {
                 val trace = stackTraceString(throwable)
                 writeCrashFile(appContext, trace)
-                if (nearbyMarkers.any { trace.contains(it, ignoreCase = true) }) {
-                    runCatching { appContext.config.nearbyEnabled = false }
+                if (appContext.config.nearbyEnabled) {
+                    if (isRecoverableNearbyFailure(throwable)) {
+                        NearbyManager.gracefulDisable(
+                            appContext,
+                            nearbyFailureReason(throwable),
+                        )
+                        return@setDefaultUncaughtExceptionHandler
+                    }
+                    appContext.config.setNearbyEnabledCommit(false)
+                    appContext.config.nearbyStartPending = false
+                    appContext.config.nearbyCrashCount = appContext.config.nearbyCrashCount + 1
+                    appContext.config.nearbyLastDisableReason =
+                        "App crashed while Nearby was active (${throwable.javaClass.simpleName})"
                 }
             } catch (_: Throwable) {
                 // Never let the guard itself get in the way of the real crash report.
             }
             previous?.uncaughtException(thread, throwable)
         }
+    }
+
+    fun readCrashLog(context: Context): String {
+        val file = File(context.applicationContext.filesDir, CRASH_FILE)
+        if (!file.exists()) return "(no crash log yet)"
+        return file.readText().takeLast(12_000)
     }
 
     private fun writeCrashFile(context: Context, trace: String) {
@@ -58,5 +60,61 @@ object QuantaCrashGuard {
         val writer = StringWriter()
         PrintWriter(writer).use { throwable.printStackTrace(it) }
         return writer.toString()
+    }
+
+    private fun isRecoverableNearbyFailure(throwable: Throwable): Boolean {
+        return isPortBindFailure(throwable) ||
+            isCioHttpsUnsupported(throwable) ||
+            isCryptoProviderFailure(throwable)
+    }
+
+    private fun isCryptoProviderFailure(throwable: Throwable): Boolean {
+        var current: Throwable? = throwable
+        while (current != null) {
+            if (current is java.security.NoSuchAlgorithmException &&
+                current.message?.contains("X25519", ignoreCase = true) == true
+            ) {
+                return true
+            }
+            current = current.cause
+        }
+        return false
+    }
+
+    private fun isCioHttpsUnsupported(throwable: Throwable): Boolean {
+        var current: Throwable? = throwable
+        while (current != null) {
+            if (current is UnsupportedOperationException &&
+                current.message?.contains("HTTPS", ignoreCase = true) == true
+            ) {
+                return true
+            }
+            current = current.cause
+        }
+        return false
+    }
+
+    private fun nearbyFailureReason(throwable: Throwable): String {
+        return when {
+            isCryptoProviderFailure(throwable) ->
+                "Nearby crypto error (X25519). Update the app and try enabling again."
+            isCioHttpsUnsupported(throwable) ->
+                "Nearby server error (HTTPS unsupported on this device). Update the app and try again."
+            isPortBindFailure(throwable) ->
+                "Nearby port conflict (${throwable.javaClass.simpleName}). Try enabling again."
+            else -> "Nearby error (${throwable.javaClass.simpleName})"
+        }
+    }
+
+    private fun isPortBindFailure(throwable: Throwable): Boolean {
+        var current: Throwable? = throwable
+        while (current != null) {
+            if (current is java.net.BindException) return true
+            val message = current.message.orEmpty()
+            if (message.contains("Address already in use", ignoreCase = true)) return true
+            if (message.contains("EADDRINUSE", ignoreCase = true)) return true
+            current = current.cause
+        }
+        return false
     }
 }

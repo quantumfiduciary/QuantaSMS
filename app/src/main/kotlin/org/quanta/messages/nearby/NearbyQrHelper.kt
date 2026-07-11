@@ -19,7 +19,7 @@ data class NearbyQrPayload(
   val alias: String,
   val fingerprint: String,
   val port: Int = NEARBY_DEFAULT_PORT,
-  val protocol: String = "https",
+    val protocol: String = "http",
   val ip: String? = null,
 )
 

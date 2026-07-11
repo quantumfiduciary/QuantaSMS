@@ -12,7 +12,7 @@ data class DeviceInfoDto(
     val deviceType: String? = "mobile",
     val fingerprint: String,
     val port: Int,
-    val protocol: String = "https",
+    val protocol: String = "http",
     val download: Boolean = true,
     val announce: Boolean? = null,
     val publicKey: String? = null,

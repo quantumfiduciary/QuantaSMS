@@ -101,6 +101,7 @@ const val VOICE_INPUT_ENABLED = "voice_input_enabled"
 const val READ_ALOUD_AUTO = "read_aloud_auto"
 const val READ_ALOUD_SCOPE = "read_aloud_scope"
 const val READ_ALOUD_COUNT = "read_aloud_count"
+const val READ_ALOUD_LONG_PRESS = "read_aloud_long_press"
 
 // Personal notes (local-only thread)
 const val PERSONAL_NOTES_THREAD_ID = -1L
@@ -119,6 +120,14 @@ const val READ_ALOUD_LAST_ONE = "last_one"
 const val READ_ALOUD_LAST_N = "last_n"
 const val READ_ALOUD_INCOMING_ONLY = "incoming_only"
 const val READ_ALOUD_THREAD = "thread_all"
+
+// App updates (GitHub Releases)
+const val APP_UPDATE_MODE = "app_update_mode"
+const val APP_UPDATE_MODE_OFF = "off"
+const val APP_UPDATE_MODE_NOTIFY = "notify"
+const val APP_UPDATE_MODE_AUTO = "auto"
+const val APP_UPDATE_LAST_CHECK_MS = "app_update_last_check_ms"
+const val APP_UPDATE_DISMISSED_VERSION = "app_update_dismissed_version"
 const val DEFAULT_EDGE_VOICE = "en-US-JennyNeural"
 
 // Quanta Nearby (LocalSend-compatible LAN P2P)
@@ -137,6 +146,8 @@ const val NEARBY_CERT_PINNING = "nearby_cert_pinning"
 const val NEARBY_ENCRYPT_DB = "nearby_encrypt_db"
 const val NEARBY_DB_ENCRYPTED_MIGRATED = "nearby_db_encrypted_migrated"
 const val NEARBY_START_PENDING = "nearby_start_pending"
+const val NEARBY_CRASH_COUNT = "nearby_crash_count"
+const val NEARBY_LAST_DISABLE_REASON = "nearby_last_disable_reason"
 const val SECURE_MODE_ENABLED = "secure_mode_enabled"
 const val SMS_E2E_ENABLED = "sms_e2e_enabled"
 const val SMS_ENCRYPT_DRAFTS = "sms_encrypt_drafts"
