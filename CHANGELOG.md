@@ -6,6 +6,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.5] - 2026-07-11
+
+### Added
+- **Personal Notes** on the bottom navigation bar (opens My Notes).
+- **eSIM-aware SIM labels** in the compose SIM picker and message details dialog.
+- Curated **screenshots** for the README and Play Store metadata (`docs/screenshots/`).
+
+### Fixed
+- Bottom navigation **Notes** item now opens Personal Notes reliably (first-tap selection bug).
+- **Settings** bottom-nav item no longer hidden behind the compose FAB.
+- **New conversation** UX: message-first compose screen, cleaner recipient bar, optional recipient until send, no overlapping checkmarks.
+- **Launcher icon** safe-zone tuning for Samsung One UI adaptive icon masks.
+
+### Changed
+- Compose **+ FAB** opens a blank message screen directly; add recipients via the toolbar.
+- Bottom navigation: **Notes · Search · Nearby · Settings** (compose via FAB).
+- Logo asset pipeline uses `graphics/QuantaSMS-transparent-small-Logo.png` and `graphics/new-Messages-Icon-02.png`.
+
 ## [2.0.4] - 2026-07-11
 
 ### Added

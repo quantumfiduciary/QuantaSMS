@@ -7,7 +7,7 @@
 <p align="center"><b>Quantum Messaging — private, local-first SMS/MMS for Android.</b></p>
 
 <p align="center">
-  <img src="https://shieldcn.dev/badge/version-2.0.4-blue.svg" alt="version" />
+  <img src="https://shieldcn.dev/badge/version-2.0.5-blue.svg" alt="version" />
   <img src="https://shieldcn.dev/badge/platform-Android-3DDC84.svg?logo=android" alt="platform" />
   <img src="https://shieldcn.dev/badge/Kotlin-2.4.0-7F52FF.svg?logo=kotlin" alt="Kotlin" />
   <img src="https://shieldcn.dev/badge/min%20SDK-26-orange.svg?logo=android" alt="min SDK" />
@@ -58,7 +58,7 @@ every networked feature is opt-in and points at infrastructure **you** control.
 - **Light *and* dark mode** — pick Daylight for light, or System to follow your phone automatically.
 - **Bento-style Settings** — grouped rounded cards, section headers, and icons for fast navigation.
 - **Group MMS by default** — sensible group replies out of the box, with a per-thread broadcast toggle.
-- **Bottom navigation** — Inbox, Search, Compose, Archive, Settings.
+- **Bottom navigation** — Notes, Search, Nearby, and Settings (compose via the + FAB).
 - **Powerful search** — filter by unread, groups, attachments, and scheduled messages.
 - **Compose tools** — schedule messages, templates, attachments, dual-SIM picker.
 - **My Notes** — local text and voice notes with waveform playback.
@@ -159,7 +159,19 @@ attention or leaving your phone.
 
 ## Screenshots
 
-> Add screenshots to `fastlane/metadata/android/en-US/images/` and reference them here.
+<p align="center">
+  <img src="docs/screenshots/02-inbox.jpg" alt="QuantaSMS inbox" width="240" />
+  <img src="docs/screenshots/03-new-conversation.jpg" alt="New conversation compose" width="240" />
+  <img src="docs/screenshots/04-conversation.jpg" alt="Conversation thread" width="240" />
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/05-settings.jpg" alt="Bento-style settings" width="240" />
+  <img src="docs/screenshots/06-nearby.jpg" alt="Quanta Nearby" width="240" />
+  <img src="docs/screenshots/01-launcher-home.jpg" alt="Launcher icon on Samsung One UI" width="240" />
+</p>
+
+Store listing assets also live under `fastlane/metadata/android/en-US/images/`.
 
 ---
 
@@ -192,7 +204,7 @@ $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
 The APK is written to:
 
 ```
-app/build/outputs/apk/core/debug/QuantaSMS-2.0.0.apk
+app/build/outputs/apk/core/debug/QuantaSMS-2.0.5.apk
 ```
 
 Install it over USB with `adb install -r <path-to-apk>`.

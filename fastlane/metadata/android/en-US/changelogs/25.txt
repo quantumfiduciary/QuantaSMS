@@ -1,0 +1,1 @@
+v2.0.5: Notes on bottom nav, cleaner new-conversation compose, Settings no longer hidden behind FAB, eSIM SIM labels, refreshed launcher icon and store screenshots. Install QuantaSMS-2.0.5.apk from Releases.

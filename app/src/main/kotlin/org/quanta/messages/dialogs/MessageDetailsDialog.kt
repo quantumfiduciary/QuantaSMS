@@ -11,6 +11,7 @@ import org.fossify.commons.extensions.setupDialogStuff
 import org.quanta.messages.R
 import org.quanta.messages.extensions.config
 import org.quanta.messages.extensions.subscriptionManagerCompat
+import org.quanta.messages.helpers.SimSubscriptionHelper
 import org.quanta.messages.models.Message
 import org.joda.time.DateTime
 
@@ -59,8 +60,12 @@ class MessageDetailsDialog(val activity: BaseSimpleActivity, val message: Messag
     }
 
     private fun Message.getSIM(availableSIMs: List<SubscriptionInfo>): String {
-        return availableSIMs.firstOrNull { it.subscriptionId == subscriptionId }?.displayName?.toString()
-            ?: activity.getString(org.fossify.commons.R.string.unknown)
+        val info = availableSIMs.firstOrNull { it.subscriptionId == subscriptionId }
+        return if (info != null) {
+            SimSubscriptionHelper.label(info)
+        } else {
+            activity.getString(org.fossify.commons.R.string.unknown)
+        }
     }
 
     private fun Message.getSentOrReceivedAtLabel(): Int {

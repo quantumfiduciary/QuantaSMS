@@ -68,6 +68,8 @@ import org.quanta.messages.helpers.PersonalNotesHelper
 import org.quanta.messages.helpers.SEARCHED_MESSAGE_ID
 import org.quanta.messages.helpers.THREAD_ID
 import org.quanta.messages.helpers.THREAD_TITLE
+import org.quanta.messages.helpers.NEW_CONVERSATION
+import org.quanta.messages.helpers.generateRandomId
 import org.quanta.messages.helpers.UiSoundHelper
 import org.quanta.messages.models.Conversation
 import org.quanta.messages.models.Events
@@ -218,6 +220,7 @@ class MainActivity : SimpleActivity() {
             when (menuItem.itemId) {
                 R.id.show_recycle_bin -> launchRecycleBin()
                 R.id.show_archived -> launchArchivedConversations()
+                R.id.help_guide -> startActivity(Intent(this, HelpGuideActivity::class.java))
                 R.id.settings -> launchSettings()
                 R.id.about -> launchAbout()
                 else -> return@setOnMenuItemClickListener false
@@ -551,7 +554,10 @@ class MainActivity : SimpleActivity() {
 
     private fun launchNewConversation() {
         hideKeyboard()
-        Intent(this, NewConversationActivity::class.java).apply {
+        Intent(this, ThreadActivity::class.java).apply {
+            putExtra(THREAD_ID, generateRandomId())
+            putExtra(THREAD_TITLE, getString(R.string.new_conversation))
+            putExtra(NEW_CONVERSATION, true)
             startActivity(this)
         }
     }
@@ -583,8 +589,12 @@ class MainActivity : SimpleActivity() {
 
         val bmp = drawable.convertToBitmap()
 
-        val intent = Intent(this, NewConversationActivity::class.java)
-        intent.action = Intent.ACTION_VIEW
+        val intent = Intent(this, ThreadActivity::class.java).apply {
+            putExtra(THREAD_ID, generateRandomId())
+            putExtra(THREAD_TITLE, newEvent)
+            putExtra(NEW_CONVERSATION, true)
+            action = Intent.ACTION_VIEW
+        }
         return ShortcutInfo.Builder(this, "new_conversation")
             .setShortLabel(newEvent)
             .setLongLabel(newEvent)
@@ -800,34 +810,41 @@ class MainActivity : SimpleActivity() {
     }
 
     private fun setupBottomNav() {
-        binding.mainBottomNav.selectedItemId = R.id.nav_inbox
+        binding.mainBottomNav.menu.setGroupCheckable(0, false, true)
         binding.mainBottomNav.setOnItemSelectedListener { item ->
             UiSoundHelper.playClick(this)
             when (item.itemId) {
-                R.id.nav_inbox -> true
+                R.id.nav_notes -> {
+                    startActivity(Intent(this, PersonalNotesActivity::class.java))
+                }
                 R.id.nav_search -> {
                     startActivity(Intent(this, SearchActivity::class.java))
-                    false
                 }
                 R.id.nav_nearby -> {
                     startActivity(Intent(this, NearbyActivity::class.java))
-                    false
                 }
                 R.id.nav_settings -> {
                     launchSettings()
-                    false
                 }
-                R.id.nav_more -> {
-                    showMoreBottomSheet()
-                    false
-                }
-                else -> false
+            }
+            false
+        }
+        binding.mainBottomNav.setOnItemReselectedListener { item ->
+            when (item.itemId) {
+                R.id.nav_notes -> startActivity(Intent(this, PersonalNotesActivity::class.java))
+                R.id.nav_search -> startActivity(Intent(this, SearchActivity::class.java))
+                R.id.nav_nearby -> startActivity(Intent(this, NearbyActivity::class.java))
+                R.id.nav_settings -> launchSettings()
             }
         }
         binding.mainBottomNav.findViewById<android.view.View>(R.id.nav_search)?.setOnLongClickListener {
             if (config.voiceInputEnabled) {
                 launchVoiceSearch()
             }
+            true
+        }
+        binding.mainBottomNav.findViewById<android.view.View>(R.id.nav_settings)?.setOnLongClickListener {
+            showMoreBottomSheet()
             true
         }
     }

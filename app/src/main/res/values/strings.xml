@@ -27,6 +27,11 @@
     </plurals>
     <!-- New conversation -->
     <string name="new_conversation">New conversation</string>
+    <string name="add_recipient_before_send">Add a contact or phone number before sending.</string>
+    <string name="new_conversation_recipient_hint">Tap to add recipient</string>
+    <string name="new_conversation_recipient_optional">Optional — add a recipient now or when you send.</string>
+    <string name="done">Done</string>
+    <string name="confirm_selection">Add recipient</string>
     <string name="add_contact_or_number">Add Contact or Number…</string>
     <string name="suggestions">Suggestions</string>
     <!-- Group conversation -->
@@ -158,6 +163,7 @@
     <string name="custom_colors">Custom colors</string>
     <!-- Navigation -->
     <string name="nav_inbox">Inbox</string>
+    <string name="nav_notes">Notes</string>
     <string name="nav_search">Search</string>
     <string name="nav_compose">Compose</string>
     <string name="nav_archive">Archive</string>
@@ -184,6 +190,7 @@
     <string name="help_section_privacy_body">Settings → Privacy &amp; security. Auto-lock, block screenshots, hide app-switcher preview, confirm before send, encryption, and incognito conversations.</string>
     <string name="help_section_compose_body">Settings → Compose &amp; keyboard. Toggle the compose toolbar, compact keyboard, quick templates, and character counter. In a thread, use the icon row above the message box.</string>
     <string name="help_section_voice_body">Settings → Voice &amp; speech. Dictate messages, read threads aloud, choose TTS voice, and adjust speech rate.</string>
+    <string name="help_section_notes_body">Bottom bar → Notes opens My Notes — private text and voice notes stored only on this device.</string>
     <string name="help_section_nearby_body">Bottom bar → Nearby, or Settings → Nearby. Share files over Wi‑Fi with stealth mode, PIN pairing, and end-to-end encryption.</string>
     <string name="help_section_companion_body">Nearby → Companion. Open the web UI on your computer to sync SMS, relay notifications, ring your phone, and more.</string>
     <string name="version_x">Version %1$s</string>

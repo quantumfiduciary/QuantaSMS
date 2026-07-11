@@ -93,6 +93,7 @@ import org.fossify.commons.helpers.ExportResult
 import org.fossify.commons.helpers.KEY_PHONE
 import org.fossify.commons.helpers.MyContactsContentProvider
 import org.fossify.commons.helpers.NavigationIcon
+import org.fossify.commons.helpers.PERMISSION_READ_CONTACTS
 import org.fossify.commons.helpers.PERMISSION_READ_PHONE_STATE
 import org.fossify.commons.helpers.SimpleContactsHelper
 import org.fossify.commons.helpers.VcfExporter
@@ -171,6 +172,7 @@ import org.quanta.messages.helpers.THREAD_ATTACHMENT_URI
 import org.quanta.messages.helpers.THREAD_ATTACHMENT_URIS
 import org.quanta.messages.helpers.THREAD_ID
 import org.quanta.messages.helpers.THREAD_NUMBER
+import org.quanta.messages.helpers.NEW_CONVERSATION
 import org.quanta.messages.helpers.THREAD_TEXT
 import org.quanta.messages.helpers.THREAD_TITLE
 import org.quanta.messages.helpers.generateRandomId
@@ -220,6 +222,7 @@ class ThreadActivity : SimpleActivity() {
     private var isJumpingToMessage = false
     private var isRecycleBin = false
     private var isLaunchedFromShortcut = false
+    private var isNewConversation = false
 
     private var isScheduledMessage: Boolean = false
     private var messageToResend: Long? = null
@@ -265,6 +268,7 @@ class ThreadActivity : SimpleActivity() {
         }
         isRecycleBin = intent.getBooleanExtra(IS_RECYCLE_BIN, false)
         isLaunchedFromShortcut = intent.getBooleanExtra(IS_LAUNCHED_FROM_SHORTCUT, false)
+        isNewConversation = intent.getBooleanExtra(NEW_CONVERSATION, false)
 
         bus = EventBus.getDefault()
         bus!!.register(this)
@@ -273,6 +277,11 @@ class ThreadActivity : SimpleActivity() {
         setupAttachmentPickerView()
         hideAttachmentPicker()
         maybeSetupRecycleBinView()
+        binding.threadToolbar.setOnClickListener {
+            if (!isRecycleBin && (isNewConversation || participants.isEmpty())) {
+                showNewConversationRecipients()
+            }
+        }
     }
 
     override fun onResume() {
@@ -582,25 +591,29 @@ class ThreadActivity : SimpleActivity() {
             }
 
             if (participants.isEmpty()) {
-                val name = intent.getStringExtra(THREAD_TITLE) ?: ""
-                val number = intent.getStringExtra(THREAD_NUMBER)
-                if (number == null) {
-                    toast(org.fossify.commons.R.string.unknown_error_occurred)
-                    finish()
-                    return@ensureBackgroundThread
-                }
+                if (isNewConversation) {
+                    // Recipient is chosen in the toolbar — stay on a blank compose screen.
+                } else {
+                    val name = intent.getStringExtra(THREAD_TITLE) ?: ""
+                    val number = intent.getStringExtra(THREAD_NUMBER)
+                    if (number == null) {
+                        toast(org.fossify.commons.R.string.unknown_error_occurred)
+                        finish()
+                        return@ensureBackgroundThread
+                    }
 
-                val phoneNumber = PhoneNumber(number, 0, "", number)
-                val contact = SimpleContact(
-                    rawId = 0,
-                    contactId = 0,
-                    name = name,
-                    photoUri = "",
-                    phoneNumbers = arrayListOf(phoneNumber),
-                    birthdays = ArrayList(),
-                    anniversaries = ArrayList()
-                )
-                participants.add(contact)
+                    val phoneNumber = PhoneNumber(number, 0, "", number)
+                    val contact = SimpleContact(
+                        rawId = 0,
+                        contactId = 0,
+                        name = name,
+                        photoUri = "",
+                        phoneNumbers = arrayListOf(phoneNumber),
+                        birthdays = ArrayList(),
+                        anniversaries = ArrayList()
+                    )
+                    participants.add(contact)
+                }
             }
 
             if (!isRecycleBin) {
@@ -674,7 +687,7 @@ class ThreadActivity : SimpleActivity() {
                 }
 
                 binding.addContactOrNumber.onTextChangeListener {
-                    binding.confirmInsertedNumber.beVisibleIf(it.length > 2)
+                    binding.confirmInsertedNumber.beVisibleIf(it.isNotBlank())
                 }
             }
         }
@@ -942,25 +955,11 @@ class ThreadActivity : SimpleActivity() {
             }
 
             confirmManageContacts.setOnClickListener {
-                hideKeyboard()
-                threadAddContacts.beGone()
+                finishManagingRecipients()
+            }
 
-                val numbers = HashSet<String>()
-                participants.forEach { contact ->
-                    contact.phoneNumbers.forEach {
-                        numbers.add(it.normalizedNumber)
-                    }
-                }
-
-                val newThreadId = getThreadId(numbers)
-                if (threadId != newThreadId) {
-                    hideKeyboard()
-                    Intent(this@ThreadActivity, ThreadActivity::class.java).apply {
-                        putExtra(THREAD_ID, newThreadId)
-                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
-                        startActivity(this)
-                    }
-                }
+            recipientDoneText.setOnClickListener {
+                finishManagingRecipients()
             }
 
             threadTypeMessage.setText(intent.getStringExtra(THREAD_TEXT))
@@ -1283,12 +1282,17 @@ class ThreadActivity : SimpleActivity() {
 
     private fun setupThreadTitle() {
         val title = conversation?.title
-        binding.threadToolbar.title = if (!title.isNullOrEmpty()) {
-            title
-        } else {
-            participants.getThreadTitle()
+        binding.threadToolbar.title = when {
+            !title.isNullOrEmpty() -> title
+            participants.isNotEmpty() -> participants.getThreadTitle()
+            isNewConversation -> getString(R.string.new_conversation)
+            else -> participants.getThreadTitle()
         }
-        updateEncryptionIndicator()
+        if (isNewConversation && participants.isEmpty()) {
+            binding.threadToolbar.subtitle = getString(R.string.new_conversation_recipient_hint)
+        } else {
+            updateEncryptionIndicator()
+        }
     }
 
     private fun updateEncryptionIndicator() {
@@ -1317,16 +1321,14 @@ class ThreadActivity : SimpleActivity() {
 
     @SuppressLint("MissingPermission")
     private fun setupSIMSelector() {
+        availableSIMCards.clear()
         val availableSIMs = subscriptionManagerCompat().activeSubscriptionInfoList ?: return
         if (availableSIMs.size <= 1) {
             binding.messageHolder.composeToolSim.beGone()
             return
         }
         availableSIMs.forEachIndexed { index, subscriptionInfo ->
-            var label = subscriptionInfo.displayName?.toString() ?: ""
-            if (subscriptionInfo.number?.isNotEmpty() == true) {
-                label += " (${subscriptionInfo.number})"
-            }
+            val label = org.quanta.messages.helpers.SimSubscriptionHelper.label(subscriptionInfo)
             availableSIMCards.add(SIMCard(index + 1, subscriptionInfo.subscriptionId, label))
         }
 
@@ -1470,9 +1472,20 @@ class ThreadActivity : SimpleActivity() {
         if (binding.threadAddContacts.isVisible()) {
             hideKeyboard()
             binding.threadAddContacts.beGone()
+            if (isNewConversation && participants.isNotEmpty()) {
+                isNewConversation = false
+                setupThreadTitle()
+            }
         } else {
+            showNewConversationRecipients()
+        }
+    }
+
+    private fun showNewConversationRecipients() {
+        handlePermission(PERMISSION_READ_CONTACTS) {
             showSelectedContacts()
             binding.threadAddContacts.beVisible()
+            binding.recipientBarHint.beVisibleIf(participants.isEmpty())
             binding.addContactOrNumber.requestFocus()
             showKeyboard(binding.addContactOrNumber)
         }
@@ -1506,6 +1519,46 @@ class ThreadActivity : SimpleActivity() {
             }
         }
         showSelectedContact(views)
+        binding.selectedContactsRow.beVisibleIf(participants.isNotEmpty())
+        binding.recipientBarHint.beVisibleIf(participants.isEmpty())
+        binding.recipientDoneText.beVisibleIf(participants.isEmpty())
+    }
+
+    private fun finishManagingRecipients() {
+        hideKeyboard()
+        val numbers = HashSet<String>()
+        participants.forEach { contact ->
+            contact.phoneNumbers.forEach {
+                numbers.add(it.normalizedNumber)
+            }
+        }
+        if (numbers.isEmpty()) {
+            binding.threadAddContacts.beGone()
+            binding.messageHolder.threadTypeMessage.requestFocus()
+            showKeyboard(binding.messageHolder.threadTypeMessage)
+            return
+        }
+
+        binding.threadAddContacts.beGone()
+        isNewConversation = false
+
+        val newThreadId = getThreadId(numbers)
+        if (threadId != newThreadId) {
+            hideKeyboard()
+            Intent(this, ThreadActivity::class.java).apply {
+                putExtra(THREAD_ID, newThreadId)
+                putExtra(
+                    THREAD_NUMBER,
+                    if (numbers.size == 1) numbers.first() else Gson().toJson(numbers),
+                )
+                putExtra(THREAD_TITLE, participants.getThreadTitle())
+                putExtra(THREAD_TEXT, binding.messageHolder.threadTypeMessage.value)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                startActivity(this)
+            }
+        } else {
+            setupThreadTitle()
+        }
     }
 
     private fun addSelectedContact(contact: SimpleContact) {
@@ -1516,6 +1569,7 @@ class ThreadActivity : SimpleActivity() {
 
         participants.add(contact)
         showSelectedContacts()
+        setupThreadTitle()
         updateMessageType()
     }
 
@@ -1815,6 +1869,11 @@ class ThreadActivity : SimpleActivity() {
     }
 
     private fun sendMessage() {
+        if (participants.isEmpty()) {
+            toast(R.string.add_recipient_before_send)
+            showNewConversationRecipients()
+            return
+        }
         if (needsKeyExchangePrompt()) {
             ConfirmationDialog(this, getString(R.string.sms_key_exchange_prompt)) {
                 val phone = participants.firstOrNull()?.phoneNumbers?.firstOrNull()?.value.orEmpty()
@@ -1950,13 +2009,12 @@ class ThreadActivity : SimpleActivity() {
             LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT)
         newLinearLayout.orientation = LinearLayout.HORIZONTAL
 
-        val sideMargin =
-            (binding.selectedContacts.layoutParams as RelativeLayout.LayoutParams).leftMargin
+        val sideMargin = resources.getDimension(org.fossify.commons.R.dimen.activity_margin).toInt()
         val mediumMargin = resources.getDimension(org.fossify.commons.R.dimen.medium_margin).toInt()
         val parentWidth = realScreenSize.x - sideMargin * 2
         val firstRowWidth =
             parentWidth - resources.getDimension(org.fossify.commons.R.dimen.normal_icon_size)
-                .toInt() + sideMargin / 2
+                .toInt() - mediumMargin
         var widthSoFar = 0
         var isFirstRow = true
 
