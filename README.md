@@ -7,6 +7,12 @@
 <p align="center"><b>Quantum Messaging — private, local-first SMS/MMS for Android.</b></p>
 
 <p align="center">
+  <a href="https://quantasms.pages.dev"><b>🌐 quantasms.pages.dev</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/quantumfiduciary/QuantaSMS/releases"><b>Download APK</b></a>
+</p>
+
+<p align="center">
   <img src="https://shieldcn.dev/badge/version-2.0.5-blue.svg" alt="version" />
   <img src="https://shieldcn.dev/badge/platform-Android-3DDC84.svg?logo=android" alt="platform" />
   <img src="https://shieldcn.dev/badge/Kotlin-2.4.0-7F52FF.svg?logo=kotlin" alt="Kotlin" />
@@ -171,6 +177,26 @@ attention or leaving your phone.
 </p>
 
 Store listing assets also live under `fastlane/metadata/android/en-US/images/`.
+
+---
+
+## Website & video ads
+
+The marketing site is hosted on **Cloudflare Pages**:
+
+- **Landing page:** [quantasms.pages.dev](https://quantasms.pages.dev)
+- **Video ads:** [quantasms.pages.dev/#videos](https://quantasms.pages.dev/#videos)
+
+| Ad | Format | Link |
+| --- | --- | --- |
+| Hero overview | 16:9 · 30s | [Watch](https://quantasms.pages.dev/assets/videos/quantasms-hero-16x9.mp4) |
+| Social reel | 9:16 · 15s | [Watch](https://quantasms.pages.dev/assets/videos/quantasms-reel-9x16.mp4) |
+
+The site source lives locally in `QuantaSMS-landing/` (sibling to this repo). Redeploy with:
+
+```powershell
+npx wrangler pages deploy D:\APPS\smsapp\Messages-main\QuantaSMS-landing --project-name=quantasms --branch=main
+```
 
 ---
 

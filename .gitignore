@@ -16,3 +16,9 @@ fastlane/report.xml
 # Local device captures and duplicate art sources (curated copies live in docs/screenshots/)
 graphics/Screenshot_*.jpg
 graphics/new-Messages-Icon.png
+
+# Local-only workspace tools (Volta Studio, ad production) — never push to GitHub
+../Misc/
+
+# Wrangler local state (Pages deploys from sibling QuantaSMS-landing folder)
+.wrangler/
