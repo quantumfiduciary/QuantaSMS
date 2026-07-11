@@ -168,7 +168,6 @@ attention or leaving your phone.
 <p align="center">
   <img src="docs/screenshots/05-settings.jpg" alt="Bento-style settings" width="240" />
   <img src="docs/screenshots/06-nearby.jpg" alt="Quanta Nearby" width="240" />
-  <img src="docs/screenshots/01-launcher-home.jpg" alt="Launcher icon on Samsung One UI" width="240" />
 </p>
 
 Store listing assets also live under `fastlane/metadata/android/en-US/images/`.
