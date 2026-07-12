@@ -23,28 +23,21 @@
 </p>
 
 <p align="center">
-  <video src="docs/videos/quantasms-promo-16x9.mp4" controls width="900" poster="docs/videos/poster-promo-16x9.jpg">
-    <a href="docs/videos/quantasms-promo-16x9.mp4">Watch the QuantaSMS promo (MP4)</a>
+  <video src="graphics/videos/quantasms-promo-16x9.mp4" controls width="900" poster="graphics/videos/poster-promo-16x9.jpg">
+    <a href="graphics/videos/quantasms-promo-16x9.mp4">Watch the QuantaSMS promo (MP4)</a>
   </video>
-  <br />
-  <sub>Privacy-first SMS · themes · Quanta AI · Nearby · open source — produced with <a href="https://github.com/quantumfiduciary/Volta-Studio">Volta Studio</a></sub>
 </p>
 
 ---
 
 ## What is QuantaSMS?
 
-**QuantaSMS** is a privacy-first, open-source SMS/MMS client for Android. It began as a fork of a
-Fossify/Simple Mobile Tools–style messenger and has grown into its own app with a modern themed UI,
-smarter group messaging, a powerful search, compose tooling, hardened privacy controls, **optional
+**QuantaSMS** is a privacy-first, open-source SMS/MMS client for Android. It offers a modern themed UI,
+smarter group messaging, powerful search, compose tooling, hardened privacy controls, **optional
 on-device AI**, and an **optional local API gateway** — all without shipping your messages to the cloud.
 
-Everything stays on your device by default. Networking is only used for the things SMS/MMS genuinely
-require (carrier MMS), plus features you explicitly turn on (Nearby LAN sharing, the local API gateway,
-or a self-hosted / OpenAI-compatible AI endpoint you configure yourself).
-
-> **Package ID:** `org.quanta.sms` (debug builds install as `org.quanta.sms.debug`, so they can sit
-> side-by-side with a release build).
+Everything stays on your device by default. Networking is only used for carrier MMS and for features you
+explicitly turn on (Nearby LAN sharing, the local API gateway, or an AI endpoint you configure yourself).
 
 ---
 
@@ -53,12 +46,11 @@ or a self-hosted / OpenAI-compatible AI endpoint you configure yourself).
 On **July 6, 2026, Samsung shut down Samsung Messages** in the US and began pushing Galaxy owners to
 switch to **Google Messages**, promising to migrate their message history over
 ([Droid Life](https://www.droid-life.com/2026/07/06/samsung-messages-discontinued-switch-google-messages/)).
-For most people the "default" path now leads to Google Messages — a closed-source app tied to a Google
+For most people the default path now leads to Google Messages — a closed-source app tied to a Google
 account, with cloud-routed RCS and Gemini-powered features
 ([9to5Google](https://9to5google.com/2026/06/27/new-google-messages-featur)).
 
-That's a great experience for many users, but it isn't a *privacy-first* one. QuantaSMS exists as the
-alternative for people who want a modern, well-designed messaging app **without** handing their
+QuantaSMS is the alternative for people who want a modern messaging app **without** handing their
 conversations to a cloud provider. Your messages stay on your device, there are no ads or trackers, and
 every networked feature is opt-in and points at infrastructure **you** control.
 
@@ -76,115 +68,68 @@ every networked feature is opt-in and points at infrastructure **you** control.
 - **Powerful search** — filter by unread, groups, attachments, and scheduled messages.
 - **Compose tools** — schedule messages, templates, attachments, dual-SIM picker.
 - **My Notes** — local text and voice notes with waveform playback.
-- **Gesture shortcuts** — shake (compose / search / scroll to top), swipe up to search, swipe down to
-  compose, and double-tap to jump to the top of the inbox.
+- **Gesture shortcuts** — shake, swipe, and double-tap actions for compose, search, and inbox navigation.
 - **Privacy & security** — screenshot blocking, incognito threads, an audit log, and a local-only mode.
 - **Quanta Nearby** — LocalSend-compatible LAN messaging and file sharing (off by default).
-- **Quanta AI (optional)** — connect a local server or any OpenAI-compatible API you control. All AI
-  features are free and open source.
+- **Quanta AI (optional)** — connect a local server or any OpenAI-compatible API you control.
 - **Developer SMS gateway (optional)** — a local HTTP server (off by default) for programmatic SMS.
 
 ---
 
 ## Feature deep-dive
 
-QuantaSMS ships several capabilities you won't find in a typical SMS app. Each is **local-first** and,
-where networking is involved, **opt-in** and pointed at infrastructure you control.
-
 ### ✨ Quanta AI — bring-your-own AI, no cloud lock-in
 
 Most "AI messaging" sends your texts to a vendor's servers. Quanta AI never does that automatically —
 **you choose the provider and you choose when to invoke it.**
 
-- **Two modes:** connect an **OpenAI-compatible API** (with your own key) or a **local server** you run
-  yourself (llama.cpp / Ollama on your LAN). Presets included: GPT-4o mini / GPT-4o for cloud,
-  VibeThinker 3B / Qwen 0.5B / Gemma 2 2B for local — or enter a custom model name.
-- **Where to use it:** in any conversation, tap the **AI button on the compose bar** (or the overflow
-  menu) for:
-  - **Suggest a reply** — drafts a context-aware response into your input box.
-  - **Rewrite my draft** — with a tone picker (friendly, formal, shorter, warmer, or fix grammar).
-  - **Summarize thread** — condenses a long conversation into a few bullet points in a dialog.
-- **Privacy:** SMS stays on-device. Text is only sent to your configured endpoint when you explicitly
-  trigger an AI action. Configure it under **Settings → Quanta AI**. It's free and open source.
+- Connect an **OpenAI-compatible API** (with your own key) or a **local server** you run yourself.
+- **Suggest a reply**, **rewrite my draft** (with tone options), or **summarize thread**.
+- Text is only sent to your configured endpoint when you explicitly trigger an AI action.
 
 ### 📡 Quanta Nearby — LocalSend-style LAN sharing
 
-Send messages and files to your other devices over **Wi‑Fi, with no internet and no account** —
-inspired by LocalSend.
+Send messages and files to your other devices over **Wi‑Fi, with no internet and no account**.
 
-- **Peer-to-peer over your LAN** (HTTP + app-layer E2E encryption) with mDNS discovery, so devices find each other automatically.
-- **End-to-end encrypted** transfers with **PIN pairing** and pinned trusted devices.
-- **Stealth mode** keeps you undiscoverable until you want to pair.
-- **Per-device incognito** hides a peer from the inbox strip and suppresses its notifications.
-- Find it in the **bottom bar → Nearby**, or configure it under **Settings → Nearby**. Off by default.
+- Automatic device discovery with **PIN pairing** and trusted devices.
+- **Stealth mode** and per-device incognito options.
+- Find it in the **bottom bar → Nearby**. Off by default.
 
 ### 🖥️ Web Companion — your phone's SMS on your computer
 
-A **KDE Connect–inspired** companion that runs a local web UI so you can work from your desktop —
-over your own network, not a cloud relay.
+A local web companion so you can read and send SMS from your desktop over your own network.
 
-- **SMS sync** — read and send texts from the browser.
-- **Notification relay** — see phone notifications on your computer.
-- **Telephony relay**, **clipboard sync**, and **find-my-phone** (ring your device).
-- Paired and served locally; open it from **Nearby → Companion**. Everything is opt-in per feature.
+- SMS sync, notification relay, clipboard sync, and find-my-phone.
+- Open it from **Nearby → Companion**. Everything is opt-in.
 
 ### 🗒️ My Notes — private text & voice notes
 
-A local scratchpad that lives inside your messaging app, so quick thoughts don't require another app.
+A local scratchpad inside the messaging app — text and voice notes with waveform playback, stored on-device.
 
-- **Text notes** and **voice notes** with **waveform playback**.
-- Stored **on-device**; nothing is uploaded.
-- Optionally pinned to the top of your inbox for fast access. Find it under **Settings → My Notes**.
+### 🔌 Developer SMS gateway
 
-### 🔌 Developer SMS gateway — automate texting
+A self-hosted HTTP API for programmatic SMS from scripts or home automation. Off by default.
+See [docs/API.md](docs/API.md) for usage.
 
-A small **local HTTP server** (Ktor) for programmatic SMS from your scripts, home automation, or LAN
-tools — entirely self-hosted.
+### 🕵️ Incognito conversations
 
-- **Off by default**, disabled entirely in local-only mode.
-- **HTTP Basic auth** (your username/password) on a configurable **port (default 8080)**.
-- Send via `POST /message`:
-
-```bash
-curl -u USER:PASS http://PHONE_IP:8080/message \
-  -H "Content-Type: application/json" \
-  -d '{"textMessage":{"text":"Hello from QuantaSMS"},"phoneNumbers":["+15551234567"]}'
-```
-
-- Every gateway send is written to the on-device **audit log**. Configure under **Settings → Developer**.
-
-### 🕵️ Incognito conversations — how it works
-
-Incognito is a **per-conversation privacy toggle**, useful when you don't want a specific chat drawing
-attention or leaving your phone.
-
-- **How to enable:** open the conversation → **⋮ overflow menu → Incognito conversation**. Toggle it off
-  the same way (a toast confirms the change).
-- **What it does today:**
-  - **Silences notifications** for that thread — no banner, sound, or preview when new messages arrive.
-  - **Excludes the thread from Web Companion sync / notification relay**, so it won't appear on your
-    paired computer.
-- **What it does *not* do:** it doesn't hide the thread from the inbox or lock it behind a password.
-  For that, use **App lock** and **screenshot blocking** under **Settings → Privacy & security**.
-- **Tip:** combine incognito (no alerts) with **app lock** (no access without unlock) for a sensitive
-  conversation you want kept quiet and protected.
+Silence notifications for a specific thread and exclude it from Web Companion sync. Combine with
+**app lock** and **screenshot blocking** for sensitive chats.
 
 ---
 
 ## Screenshots
 
 <p align="center">
-  <img src="docs/screenshots/02-inbox.jpg" alt="QuantaSMS inbox" width="240" />
-  <img src="docs/screenshots/03-new-conversation.jpg" alt="New conversation compose" width="240" />
-  <img src="docs/screenshots/04-conversation.jpg" alt="Conversation thread" width="240" />
+  <img src="graphics/screenshots/02-inbox.jpg" alt="QuantaSMS inbox" width="240" />
+  <img src="graphics/screenshots/03-new-conversation.jpg" alt="New conversation compose" width="240" />
+  <img src="graphics/screenshots/04-conversation.jpg" alt="Conversation thread" width="240" />
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/05-settings.jpg" alt="Bento-style settings" width="240" />
-  <img src="docs/screenshots/06-nearby.jpg" alt="Quanta Nearby" width="240" />
+  <img src="graphics/screenshots/05-settings.jpg" alt="Bento-style settings" width="240" />
+  <img src="graphics/screenshots/06-nearby.jpg" alt="Quanta Nearby" width="240" />
 </p>
-
-Store listing assets also live under `fastlane/metadata/android/en-US/images/`.
 
 ---
 
@@ -196,38 +141,23 @@ Store listing assets also live under `fastlane/metadata/android/en-US/images/`.
    [**Releases**](https://github.com/quantumfiduciary/QuantaSMS/releases) page.
 2. On your phone, enable **Settings → Apps → Special access → Install unknown apps** for your browser/file manager.
 3. Open the APK and tap **Install**.
-4. Launch QuantaSMS and, when prompted, set it as your **default SMS app** (required by Android for any SMS client).
+4. Launch QuantaSMS and set it as your **default SMS app** when prompted.
 
 ### Option B — build from source
 
-**Prerequisites:** Android Studio (or the Android SDK + JDK 17), and an Android device/emulator on API 26+.
+**Prerequisites:** Android Studio (or the Android SDK + JDK 17), and a device or emulator on API 26+.
 
 ```bash
 git clone https://github.com/quantumfiduciary/QuantaSMS.git
 cd QuantaSMS
-
-# Windows (PowerShell)
-$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
-./gradlew.bat assembleCoreDebug
-
-# macOS / Linux
 ./gradlew assembleCoreDebug
 ```
 
-The APK is written to:
-
-```
-app/build/outputs/apk/core/debug/QuantaSMS-2.0.5.apk
-```
-
-Install it over USB with `adb install -r <path-to-apk>`.
+Install the APK from `app/build/outputs/apk/core/debug/` with `adb install -r <path-to-apk>`.
 
 ---
 
 ## QuantaSMS vs. Google Messages
-
-If Samsung (or your carrier) is nudging you toward Google Messages, here's how QuantaSMS compares. The
-goal isn't feature parity with a cloud platform — it's giving you a private, local-first option.
 
 | Capability | Google Messages | **QuantaSMS** |
 | --- | :---: | :---: |
@@ -237,19 +167,18 @@ goal isn't feature parity with a cloud platform — it's giving you a private, l
 | Messages stored locally by default | ⚠️ Cloud-backed (RCS, backup) | ✅ On-device only |
 | SMS + MMS | ✅ | ✅ |
 | RCS chat (typing, read receipts, hi-res media) | ✅ via Google servers | ❌ SMS/MMS only |
-| End-to-end encryption | ✅ RCS (Google-routed, incl. iOS 26.5+) | ✅ Optional SMS E2EE between QuantaSMS users |
-| AI assist | ✅ Magic Compose / Gemini (cloud) | ✅ Quanta AI — **bring-your-own** local or OpenAI-compatible endpoint |
+| End-to-end encryption | ✅ RCS (Google-routed) | ✅ Optional SMS E2EE between QuantaSMS users |
+| AI assist | ✅ Magic Compose / Gemini (cloud) | ✅ Quanta AI — bring-your-own endpoint |
 | Chat themes / customization | ✅ Chat themes | ✅ 6 theme presets + fully custom |
 | Scheduled messages | ✅ | ✅ |
 | Advanced search & filters | ⚠️ basic | ✅ unread / groups / attachments / scheduled |
 | Local notes (text + voice) | ❌ | ✅ |
 | Screenshot block / incognito / audit log | ❌ | ✅ |
-| LAN file/message sharing | ❌ | ✅ Quanta Nearby (LocalSend-compatible) |
+| LAN file/message sharing | ❌ | ✅ Quanta Nearby |
 | Local API gateway for automation | ❌ | ✅ (opt-in) |
 
-**Honest trade-off:** Google Messages has full **RCS** (delivered through Google's servers). QuantaSMS
-is deliberately **SMS/MMS-only** and local-first — you trade cloud RCS features for keeping your
-conversations off third-party servers.
+**Trade-off:** Google Messages has full **RCS** through Google's servers. QuantaSMS is deliberately
+**SMS/MMS-only** and local-first.
 
 ### How QuantaSMS compares to other open-source clients
 
@@ -258,9 +187,9 @@ conversations off third-party servers.
 | Open source | ❌ | ✅ | ✅ |
 | No ads / no tracking | ⚠️ varies | ✅ | ✅ |
 | SMS + MMS | ✅ | ✅ | ✅ |
-| Group MMS sensible defaults | ⚠️ | ⚠️ | ✅ (default + per-thread toggle) |
+| Group MMS sensible defaults | ⚠️ | ⚠️ | ✅ |
 | Theme presets | ⚠️ limited | ⚠️ colors only | ✅ 6 presets + custom |
-| Light **and** dark mode | ⚠️ | ✅ | ✅ (Daylight / System) |
+| Light **and** dark mode | ⚠️ | ✅ | ✅ |
 | Scheduled messages | ⚠️ varies | ✅ | ✅ |
 | Advanced search & filters | ⚠️ | ⚠️ | ✅ |
 | Local notes (text + voice) | ❌ | ❌ | ✅ |
@@ -269,36 +198,28 @@ conversations off third-party servers.
 | Optional on-device / self-hosted AI | ❌ | ❌ | ✅ Quanta AI |
 | Local API gateway for automation | ❌ | ❌ | ✅ (opt-in) |
 
-*Comparisons reflect typical configurations as of mid-2026; cloud apps and OEM SMS apps change often.*
-
 ---
 
 ## Privacy
 
 - **Local-first:** messages, notes, and settings live on your device.
 - **No analytics or trackers.**
-- **Opt-in networking:** Nearby, the API gateway, and AI are all off until you enable them, and AI talks
-  only to the endpoint *you* configure.
+- **Opt-in networking:** Nearby, the API gateway, and AI are all off until you enable them.
 - **Hardening options:** screenshot blocking, incognito threads, and an on-device audit log.
 
 ---
 
 ## Support the project
 
-QuantaSMS is **free and open source** (GPL v3). If it's useful to you, optional support funds new
-features, maintenance, and on-device AI work:
+QuantaSMS is **free and open source** (GPL v3). Optional support helps fund maintenance and new features:
 
 <p>
   <a href="https://github.com/sponsors/quantumfiduciary"><img src="https://shieldcn.dev/badge/GitHub-Sponsors-EA4AAA.svg?logo=githubsponsors" alt="GitHub Sponsors" /></a>
   <a href="https://buymeacoffee.com/quantumelements"><img src="https://shieldcn.dev/badge/support-Buy%20Me%20a%20Coffee-yellow.svg?logo=buymeacoffee" alt="Buy Me a Coffee" /></a>
 </p>
 
-- **GitHub:** https://github.com/quantumfiduciary
 - **GitHub Sponsors:** https://github.com/sponsors/quantumfiduciary
 - **Buy Me a Coffee:** https://buymeacoffee.com/quantumelements
-
-The **Sponsor** button on this repo is driven by [`.github/FUNDING.yml`](.github/FUNDING.yml). Enable it
-under **Settings → General → Sponsorships** if it isn't visible yet.
 
 ---
 

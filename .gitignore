@@ -13,7 +13,7 @@ fastlane/report.xml
 .kotlin/
 .github_push_batches/
 
-# Local device captures and duplicate art sources (curated copies live in docs/screenshots/)
+# Local device captures and duplicate art sources (curated copies live in graphics/screenshots/)
 graphics/Screenshot_*.jpg
 graphics/new-Messages-Icon.png
 
