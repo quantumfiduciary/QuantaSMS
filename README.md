@@ -1,7 +1,7 @@
 # QuantaSMS
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/quantumfiduciary/QuantaSMS/refs/heads/main/graphics/QuantaSMS%20-%20Logo.png" alt="QuantaSMS logo" width="280" />
+  <img src="graphics/QuantaSMS%20-%20Logo.png" alt="QuantaSMS logo" width="280" />
 </p>
 
 <p align="center"><b>Quantum Messaging — private, local-first SMS/MMS for Android.</b></p>
@@ -23,8 +23,8 @@
 </p>
 
 <p align="center">
-  <video src="https://raw.githubusercontent.com/quantumfiduciary/QuantaSMS/refs/heads/main/docs/videos/quantasms-promo-16x9.mp4" controls width="900" poster="https://raw.githubusercontent.com/quantumfiduciary/QuantaSMS/refs/heads/main/docs/videos/poster-promo-16x9.jpg">
-    <a href="https://raw.githubusercontent.com/quantumfiduciary/QuantaSMS/refs/heads/main/docs/videos/quantasms-promo-16x9.mp4">Watch the QuantaSMS promo (MP4)</a>
+  <video src="docs/videos/quantasms-promo-16x9.mp4" controls width="900" poster="docs/videos/poster-promo-16x9.jpg">
+    <a href="docs/videos/quantasms-promo-16x9.mp4">Watch the QuantaSMS promo (MP4)</a>
   </video>
   <br />
   <sub>Privacy-first SMS · themes · Quanta AI · Nearby · open source — produced with <a href="https://github.com/quantumfiduciary/Volta-Studio">Volta Studio</a></sub>
@@ -174,14 +174,14 @@ attention or leaving your phone.
 ## Screenshots
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/quantumfiduciary/QuantaSMS/refs/heads/main/docs/screenshots/02-inbox.jpg" alt="QuantaSMS inbox" width="240" />
-  <img src="https://raw.githubusercontent.com/quantumfiduciary/QuantaSMS/refs/heads/main/docs/screenshots/03-new-conversation.jpg" alt="New conversation compose" width="240" />
-  <img src="https://raw.githubusercontent.com/quantumfiduciary/QuantaSMS/refs/heads/main/docs/screenshots/04-conversation.jpg" alt="Conversation thread" width="240" />
+  <img src="docs/screenshots/02-inbox.jpg" alt="QuantaSMS inbox" width="240" />
+  <img src="docs/screenshots/03-new-conversation.jpg" alt="New conversation compose" width="240" />
+  <img src="docs/screenshots/04-conversation.jpg" alt="Conversation thread" width="240" />
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/quantumfiduciary/QuantaSMS/refs/heads/main/docs/screenshots/05-settings.jpg" alt="Bento-style settings" width="240" />
-  <img src="https://raw.githubusercontent.com/quantumfiduciary/QuantaSMS/refs/heads/main/docs/screenshots/06-nearby.jpg" alt="Quanta Nearby" width="240" />
+  <img src="docs/screenshots/05-settings.jpg" alt="Bento-style settings" width="240" />
+  <img src="docs/screenshots/06-nearby.jpg" alt="Quanta Nearby" width="240" />
 </p>
 
 Store listing assets also live under `fastlane/metadata/android/en-US/images/`.
