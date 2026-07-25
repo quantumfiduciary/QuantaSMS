@@ -22,6 +22,7 @@ import org.quanta.messages.nearby.NearbyManager
 import org.quanta.messages.nearby.NearbyPeer
 import org.quanta.messages.nearby.NearbyRepository
 import org.quanta.messages.nearby.client.NearbyClient
+import org.quanta.messages.ui.theme.QuantaThemeBridge
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
@@ -97,8 +98,21 @@ class NearbyThreadActivity : SimpleActivity() {
             null
         }
         setupTopAppBar(binding.nearbyThreadAppbar, NavigationIcon.Arrow)
-        binding.root.setBackgroundColor(getProperBackgroundColor())
-        updateTextColors(binding.root)
+        if (BuildConfig.DEBUG) {
+            QuantaThemeBridge.applyTopToolbar(this, binding.nearbyThreadAppbar)
+            QuantaThemeBridge.applyBackground(this, binding.root, chat = true)
+            updateTextColors(binding.root)
+            QuantaThemeBridge.applyComposeField(
+                context = this,
+                field = binding.nearbyThreadCompose,
+                editText = binding.nearbyThreadInput,
+                icons = listOf(binding.nearbyThreadAttach),
+                labeledButtons = listOf(binding.nearbyThreadSend),
+            )
+        } else {
+            binding.root.setBackgroundColor(getProperBackgroundColor())
+            updateTextColors(binding.root)
+        }
         updateThreadMenu()
         NearbyRepository.markPeerRead(this, fingerprint)
         refreshMessages()

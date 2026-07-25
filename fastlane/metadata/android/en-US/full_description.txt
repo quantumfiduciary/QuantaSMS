@@ -18,7 +18,7 @@ Choose what appears on your lock screen — sender, message content, or nothing 
 Bring your own AI. Connect an OpenAI-compatible API or a local llama.cpp / Ollama server to suggest replies, rewrite drafts, and summarize threads. Your messages are only sent to AI when you explicitly choose an AI action.
 
 🌈 MODERN DESIGN:
-A clean, modern interface with quantum light and dark themes, a bento-style settings layout, voice compose, and gesture shortcuts.
+A clean, modern interface with quantum light and dark themes (including Daylight, Void, Pulse, Relic, and Terminal), theme-aware settings and compose chrome, a bento-style settings layout, voice compose, and gesture shortcuts.
 
 🌐 OPEN-SOURCE TRANSPARENCY:
 QuantaSMS works without an internet connection for core messaging, contains no ads, and requests no unnecessary permissions. The full source code is available for security and privacy audits.

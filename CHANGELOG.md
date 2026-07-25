@@ -6,6 +6,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.6] - 2026-07-25
+
+### Added
+- Richer **theme picker** in Appearance: live color previews, descriptions, and radio selection.
+- **Camera** action on the chat compose toolbar (quick capture beside attach).
+- Shared **compose-field theming** for chat, My Notes, and Nearby threads so input chrome tracks the active preset.
+
+### Fixed
+- **Quantum Daylight / light presets:** conversation-list text no longer stays white-on-white (Material You system-theme override was ignoring Quanta token colors).
+- **Settings, About, Companion, Nearby, and related screens:** bento cards and rows no longer stay stuck on a fixed dark fill under light themes.
+- **My Notes / chat footers:** compose bars and input pills remain visible on light backgrounds instead of blending into white.
+- **Personal Notes and Nearby bubbles:** text, icons, and waveforms use bubble contrast colors for every preset (including Relic, Pulse, and Terminal).
+- Section labels and settings/help accent icons now follow the selected theme primary color.
+- Main **More** bottom sheet text and icons themed for light and dark presets.
+- Recycle Bin empty-state text contrast; My Notes inbox avatar tint on light themes.
+
+### Changed
+- Compact bottom-nav and compose toolbar icons (debug overlay sizing).
+- Wider chat bubbles with improved line spacing for long messages (debug overlay).
+- Theme surfaces are retinted globally on resume so new screens inherit correct card/text contrast automatically.
+
 ## [2.0.5] - 2026-07-11
 
 ### Added

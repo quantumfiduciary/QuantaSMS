@@ -21,6 +21,14 @@ Complete this checklist on a **physical Android device** before tagging a GitHub
 - [ ] Long-press a message → Read this message works
 - [ ] Long-press read-aloud toolbar button → menu appears
 
+## Themes / Appearance
+- [ ] Settings → Appearance → switch to **Quantum Daylight** — inbox list text is readable
+- [ ] Settings, About QuantaSMS, and Help cards are light (not stuck dark) with readable text
+- [ ] Open a chat — compose footer and input pill are visible; Camera action is present
+- [ ] My Notes — compose footer visible; note bubbles readable
+- [ ] Switch to **Quantum Void** (or another dark preset) — cards/text remain readable
+- [ ] Theme picker shows previews and a selected radio state
+
 ## Updates (optional, needs network)
 - [ ] About → Check for updates responds (up to date or offers download)
 

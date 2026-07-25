@@ -50,6 +50,7 @@ import org.fossify.commons.helpers.FontHelper
 import org.fossify.commons.helpers.SimpleContactsHelper
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.views.MyRecyclerView
+import org.quanta.messages.BuildConfig
 import org.quanta.messages.R
 import org.quanta.messages.activities.NewConversationActivity
 import org.quanta.messages.activities.SimpleActivity
@@ -105,9 +106,13 @@ class ThreadAdapter(
 
     @SuppressLint("MissingPermission")
     private val hasMultipleSIMCards = (activity.subscriptionManagerCompat().activeSubscriptionInfoList?.size ?: 0) > 1
-    private val maxChatBubbleWidth = (activity.usableScreenSize.x * 0.8f).toInt()
+    private val maxChatBubbleWidth = (
+        activity.usableScreenSize.x * if (BuildConfig.DEBUG) DEBUG_BUBBLE_WIDTH_RATIO else RELEASE_BUBBLE_WIDTH_RATIO
+    ).toInt()
 
     companion object {
+        private const val DEBUG_BUBBLE_WIDTH_RATIO = 0.92f
+        private const val RELEASE_BUBBLE_WIDTH_RATIO = 0.8f
         private const val MAX_MEDIA_HEIGHT_RATIO = 3
         private const val SIM_BITS = 21
         private const val SIM_MASK = (1L shl SIM_BITS) - 1

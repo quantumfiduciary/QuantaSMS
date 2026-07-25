@@ -133,10 +133,11 @@
                     android:layout_width="@dimen/normal_icon_size"
                     android:layout_height="@dimen/normal_icon_size"
                     android:contentDescription="@string/ai_compose_action"
-                    android:padding="@dimen/small_margin"
+                    android:padding="@dimen/quanta_compose_icon_padding"
                     android:src="@drawable/ic_settings_ai_vector" />
 
                 <org.fossify.commons.views.MyTextView
+                    android:id="@+id/compose_tool_ai_label"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:maxLines="1"
@@ -155,13 +156,15 @@
                 android:paddingHorizontal="@dimen/small_margin">
 
                 <ImageView
+                    android:id="@+id/compose_tool_schedule_icon"
                     android:layout_width="@dimen/normal_icon_size"
                     android:layout_height="@dimen/normal_icon_size"
                     android:contentDescription="@string/schedule_send"
-                    android:padding="@dimen/small_margin"
+                    android:padding="@dimen/quanta_compose_icon_padding"
                     android:src="@drawable/ic_schedule_send_vector" />
 
                 <org.fossify.commons.views.MyTextView
+                    android:id="@+id/compose_tool_schedule_label"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:maxLines="1"
@@ -180,13 +183,15 @@
                 android:paddingHorizontal="@dimen/small_margin">
 
                 <ImageView
+                    android:id="@+id/compose_tool_template_icon"
                     android:layout_width="@dimen/normal_icon_size"
                     android:layout_height="@dimen/normal_icon_size"
                     android:contentDescription="@string/quick_templates"
-                    android:padding="@dimen/small_margin"
+                    android:padding="@dimen/quanta_compose_icon_padding"
                     android:src="@drawable/ic_document_vector" />
 
                 <org.fossify.commons.views.MyTextView
+                    android:id="@+id/compose_tool_template_label"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:maxLines="1"
@@ -205,17 +210,48 @@
                 android:paddingHorizontal="@dimen/small_margin">
 
                 <ImageView
+                    android:id="@+id/compose_tool_attach_icon"
                     android:layout_width="@dimen/normal_icon_size"
                     android:layout_height="@dimen/normal_icon_size"
                     android:contentDescription="@string/attachment"
-                    android:padding="@dimen/small_margin"
+                    android:padding="@dimen/quanta_compose_icon_padding"
                     android:src="@drawable/ic_image_vector" />
 
                 <org.fossify.commons.views.MyTextView
+                    android:id="@+id/compose_tool_attach_label"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:maxLines="1"
                     android:text="@string/attachment"
+                    android:textSize="@dimen/smaller_text_size" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/compose_tool_camera"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="?selectableItemBackgroundBorderless"
+                android:gravity="center_horizontal"
+                android:minWidth="56dp"
+                android:orientation="vertical"
+                android:paddingHorizontal="@dimen/small_margin"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <ImageView
+                    android:id="@+id/compose_tool_camera_icon"
+                    android:layout_width="@dimen/normal_icon_size"
+                    android:layout_height="@dimen/normal_icon_size"
+                    android:contentDescription="@string/take_photo"
+                    android:padding="@dimen/quanta_compose_icon_padding"
+                    android:src="@drawable/ic_camera_vector" />
+
+                <org.fossify.commons.views.MyTextView
+                    android:id="@+id/compose_tool_camera_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1"
+                    android:text="@string/take_photo"
                     android:textSize="@dimen/smaller_text_size" />
             </LinearLayout>
 
@@ -230,13 +266,15 @@
                 android:paddingHorizontal="@dimen/small_margin">
 
                 <ImageView
+                    android:id="@+id/compose_tool_sim_icon"
                     android:layout_width="@dimen/normal_icon_size"
                     android:layout_height="@dimen/normal_icon_size"
                     android:contentDescription="@string/message_details_sim"
-                    android:padding="@dimen/small_margin"
+                    android:padding="@dimen/quanta_compose_icon_padding"
                     android:src="@drawable/ic_sim_vector" />
 
                 <org.fossify.commons.views.MyTextView
+                    android:id="@+id/compose_tool_sim_label"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:maxLines="1"
@@ -255,13 +293,15 @@
                 android:paddingHorizontal="@dimen/small_margin">
 
                 <ImageView
+                    android:id="@+id/compose_tool_voice_icon"
                     android:layout_width="@dimen/normal_icon_size"
                     android:layout_height="@dimen/normal_icon_size"
                     android:contentDescription="@string/voice_compose"
-                    android:padding="@dimen/small_margin"
+                    android:padding="@dimen/quanta_compose_icon_padding"
                     android:src="@drawable/ic_microphone_vector" />
 
                 <org.fossify.commons.views.MyTextView
+                    android:id="@+id/compose_tool_voice_label"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:maxLines="1"

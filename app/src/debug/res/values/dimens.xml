@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Smaller glyphs, while their containers retain accessible touch targets. -->
+    <dimen name="quanta_bottom_nav_icon_size">20dp</dimen>
+    <dimen name="quanta_compose_icon_padding">12dp</dimen>
+</resources>

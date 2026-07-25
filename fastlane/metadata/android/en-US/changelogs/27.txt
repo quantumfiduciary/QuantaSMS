@@ -1,0 +1,1 @@
+v2.0.6: Theme contrast across Settings, About, chat, My Notes, and Nearby; richer Appearance theme picker; themed compose bars; camera on the chat toolbar; wider readable bubbles. Install QuantaSMS-2.0.6.apk from Releases.

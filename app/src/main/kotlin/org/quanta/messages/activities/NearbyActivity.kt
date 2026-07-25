@@ -4,9 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.helpers.ensureBackgroundThread
-import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.toast
-import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.NavigationIcon
 import org.quanta.messages.R
@@ -15,6 +13,7 @@ import org.quanta.messages.adapters.NearbyDevicesAdapter
 import org.quanta.messages.databinding.ActivityNearbyBinding
 import org.quanta.messages.extensions.config
 import org.quanta.messages.models.Events
+import org.quanta.messages.helpers.QuantaSettingsUi
 import org.quanta.messages.nearby.NearbyManager
 import org.quanta.messages.nearby.NearbyPeerRegistry
 import org.quanta.messages.nearby.NearbyRepository
@@ -93,8 +92,7 @@ class NearbyActivity : SimpleActivity() {
     override fun onResume() {
         super.onResume()
         setupTopAppBar(binding.nearbyAppbar, NavigationIcon.Arrow)
-        binding.root.setBackgroundColor(getProperBackgroundColor())
-        updateTextColors(binding.root)
+        QuantaSettingsUi.applySettingsChrome(this, binding.nearbyHolder, binding.nearbyAppbar)
         when (NearbyManager.health(this)) {
             NearbyManager.Health.ENABLED_NOT_RUNNING -> {
                 NearbyManager.applyState(this, userInitiated = true)

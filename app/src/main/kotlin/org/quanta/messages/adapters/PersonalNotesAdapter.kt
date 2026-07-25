@@ -6,14 +6,17 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import androidx.appcompat.content.res.AppCompatResources
+import org.fossify.commons.extensions.applyColorFilter
 import org.fossify.commons.extensions.formatDateOrTime
 import org.fossify.commons.extensions.getProperTextColor
+import org.quanta.messages.BuildConfig
 import org.quanta.messages.activities.SimpleActivity
 import org.quanta.messages.databinding.ItemPersonalNoteTextBinding
 import org.quanta.messages.databinding.ItemPersonalNoteVoiceBinding
 import org.quanta.messages.helpers.PERSONAL_NOTE_TYPE_TEXT
 import org.quanta.messages.helpers.PERSONAL_NOTE_TYPE_VOICE
 import org.quanta.messages.models.PersonalNote
+import org.quanta.messages.ui.theme.QuantaThemeBridge
 import org.quanta.messages.voice.VoiceNotePlayer
 import org.quanta.messages.voice.VoiceWaveformHelper
 
@@ -90,7 +93,15 @@ class PersonalNotesAdapter(
     ) : RecyclerView.ViewHolder(binding.root) {
         fun bind(note: PersonalNote) {
             binding.personalNoteBody.text = note.body
-            binding.personalNoteBody.setTextColor(activity.getProperTextColor())
+            if (BuildConfig.DEBUG) {
+                binding.personalNoteBody.background =
+                    QuantaThemeBridge.bubbleBackground(activity, sent = true)
+                binding.personalNoteBody.setTextColor(
+                    QuantaThemeBridge.bubbleTextColor(activity, sent = true)
+                )
+            } else {
+                binding.personalNoteBody.setTextColor(activity.getProperTextColor())
+            }
             binding.personalNoteTime.text = note.createdAt.formatDateOrTime(
                 context = activity,
                 hideTimeOnOtherDays = false,
@@ -141,12 +152,15 @@ class PersonalNotesAdapter(
                     if (isPlaying) android.R.drawable.ic_media_pause else android.R.drawable.ic_media_play,
                 )
             )
+            applyVoiceTheme()
             binding.personalVoicePlay.setOnClickListener {
                 if (path.isNotEmpty()) {
                     VoiceNotePlayer.toggle(activity, path, boundDurationMs)
                 }
             }
-            binding.personalVoiceDuration.setTextColor(activity.getProperTextColor())
+            if (!BuildConfig.DEBUG) {
+                binding.personalVoiceDuration.setTextColor(activity.getProperTextColor())
+            }
             binding.personalVoiceTime.text = note.createdAt.formatDateOrTime(
                 context = activity,
                 hideTimeOnOtherDays = false,
@@ -173,6 +187,19 @@ class PersonalNotesAdapter(
                     },
                 )
             )
+            applyVoiceTheme()
+        }
+
+        private fun applyVoiceTheme() {
+            if (!BuildConfig.DEBUG) {
+                return
+            }
+            val bubbleText = QuantaThemeBridge.bubbleTextColor(activity, sent = true)
+            binding.personalVoiceBubble.background =
+                QuantaThemeBridge.bubbleBackground(activity, sent = true)
+            binding.personalVoiceDuration.setTextColor(bubbleText)
+            binding.personalVoicePlay.applyColorFilter(bubbleText)
+            binding.personalVoiceWaveform.setColors(bubbleText)
         }
 
         private fun updateDurationLabel(positionMs: Long, totalMs: Long, showElapsed: Boolean) {

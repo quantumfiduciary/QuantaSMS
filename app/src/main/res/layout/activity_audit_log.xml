@@ -45,6 +45,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="@drawable/bg_quanta_card"
+                    android:tag="@string/quanta_themed_card_tag"
                     android:fontFamily="monospace"
                     android:minHeight="200dp"
                     android:padding="@dimen/small_margin"

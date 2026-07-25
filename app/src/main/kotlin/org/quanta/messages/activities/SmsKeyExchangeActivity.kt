@@ -9,6 +9,7 @@ import org.fossify.commons.helpers.NavigationIcon
 import org.quanta.messages.R
 import org.quanta.messages.crypto.SmsKeyQrHelper
 import org.quanta.messages.databinding.ActivitySmsKeyExchangeBinding
+import org.quanta.messages.helpers.QuantaSettingsUi
 
 class SmsKeyExchangeActivity : SimpleActivity() {
 
@@ -37,6 +38,7 @@ class SmsKeyExchangeActivity : SimpleActivity() {
     override fun onResume() {
         super.onResume()
         setupTopAppBar(binding.smsKeyAppbar, NavigationIcon.Arrow)
+        QuantaSettingsUi.applySettingsChrome(this, binding.smsKeyHolder, binding.smsKeyAppbar)
         refreshQr()
     }
 

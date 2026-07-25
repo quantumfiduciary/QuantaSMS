@@ -42,6 +42,12 @@ class VoiceWaveformView @JvmOverloads constructor(
         invalidate()
     }
 
+    fun setColors(foreground: Int) {
+        playedPaint.color = foreground
+        barPaint.color = foreground.adjustAlpha(0.35f)
+        invalidate()
+    }
+
     fun setOnSeekListener(listener: ((Float) -> Unit)?) {
         onSeekListener = listener
     }

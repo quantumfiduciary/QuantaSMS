@@ -9,11 +9,13 @@ import org.fossify.commons.extensions.toast
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.NavigationIcon
 import org.fossify.commons.models.RadioItem
+import org.quanta.messages.BuildConfig
 import org.quanta.messages.R
 import org.quanta.messages.adapters.ThemePresetAdapter
 import org.quanta.messages.databinding.ActivityAppearanceBinding
 import org.quanta.messages.extensions.config
 import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
 import org.quanta.messages.ui.theme.BubbleStyle
 import org.quanta.messages.ui.theme.ThemePreset
 import org.quanta.messages.helpers.QuantaSettingsUi
@@ -69,7 +71,12 @@ class AppearanceActivity : SimpleActivity() {
     }
 
     private fun setupThemeList() {
-        binding.appearanceThemeList.layoutManager = GridLayoutManager(this, 2)
+        // The preview rows need the full width to stay legible; the legacy chips fit two per row.
+        binding.appearanceThemeList.layoutManager = if (BuildConfig.DEBUG) {
+            LinearLayoutManager(this)
+        } else {
+            GridLayoutManager(this, 2)
+        }
         binding.appearanceThemeList.adapter = ThemePresetAdapter(this) { preset ->
             QuantaThemeBridge.apply(this)
             toast(getString(R.string.theme_applied, getString(preset.displayNameRes)))

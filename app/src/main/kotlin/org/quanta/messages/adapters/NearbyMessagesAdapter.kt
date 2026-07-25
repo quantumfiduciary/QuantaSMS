@@ -4,8 +4,10 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.updateTextColors
+import org.quanta.messages.BuildConfig
 import org.quanta.messages.databinding.ItemNearbyMessageBinding
 import org.quanta.messages.nearby.db.NearbyMessageEntity
+import org.quanta.messages.ui.theme.QuantaThemeBridge
 
 class NearbyMessagesAdapter(
     private val activity: org.quanta.messages.activities.SimpleActivity,
@@ -35,7 +37,7 @@ class NearbyMessagesAdapter(
 
         fun bind(message: NearbyMessageEntity) {
             val gravity = if (message.isIncoming) android.view.Gravity.START else android.view.Gravity.END
-            binding.nearbyMessageBody.gravity = gravity
+            binding.root.gravity = gravity
             binding.nearbyMessageBody.text = message.body
             binding.nearbyMessageBody.beVisibleIf(!message.body.isNullOrBlank())
             binding.nearbyMessageFile.text = "📎 ${message.fileName}"
@@ -46,7 +48,16 @@ class NearbyMessagesAdapter(
             } else {
                 binding.nearbyMessageFile.setOnClickListener(null)
             }
-            activity.updateTextColors(binding.root)
+            if (BuildConfig.DEBUG) {
+                val sent = !message.isIncoming
+                val bubbleText = QuantaThemeBridge.bubbleTextColor(activity, sent)
+                binding.nearbyMessageBubble.background =
+                    QuantaThemeBridge.bubbleBackground(activity, sent)
+                binding.nearbyMessageBody.setTextColor(bubbleText)
+                binding.nearbyMessageFile.setTextColor(bubbleText)
+            } else {
+                activity.updateTextColors(binding.root)
+            }
         }
     }
 }

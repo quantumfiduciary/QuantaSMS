@@ -155,6 +155,16 @@
     <string name="theme_ancient">Quantum Relic</string>
     <string name="theme_code">Quantum Terminal</string>
     <string name="theme_custom">Custom</string>
+    <!-- Runtime marker so QuantaSettingsUi can retint bento cards for the active theme. -->
+    <string name="quanta_themed_card_tag" translatable="false">quanta_themed_card</string>
+    <string name="quanta_themed_accent_tag" translatable="false">quanta_themed_accent</string>
+    <string name="theme_desc_void">Deep violet on near-black</string>
+    <string name="theme_desc_light">Bright surfaces, high contrast</string>
+    <string name="theme_desc_standard">Follows your device light/dark mode</string>
+    <string name="theme_desc_futuristic">Neon cyan on midnight navy</string>
+    <string name="theme_desc_ancient">Warm parchment and ink</string>
+    <string name="theme_desc_code">Terminal green on black</string>
+    <string name="theme_desc_custom">Your own colours</string>
     <string name="bubble_style">Bubble style</string>
     <string name="bubble_rounded">Rounded</string>
     <string name="bubble_square">Square</string>

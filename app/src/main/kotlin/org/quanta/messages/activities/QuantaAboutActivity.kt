@@ -5,9 +5,7 @@ import android.os.Bundle
 import org.fossify.commons.dialogs.ConfirmationDialog
 import org.fossify.commons.dialogs.RadioGroupDialog
 import org.fossify.commons.extensions.formatDateOrTime
-import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.toast
-import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.NavigationIcon
 import org.fossify.commons.models.RadioItem
@@ -19,6 +17,7 @@ import org.quanta.messages.helpers.APP_UPDATE_MODE_AUTO
 import org.quanta.messages.helpers.APP_UPDATE_MODE_NOTIFY
 import org.quanta.messages.helpers.APP_UPDATE_MODE_OFF
 import org.quanta.messages.helpers.AppUpdateChecker
+import org.quanta.messages.helpers.QuantaSettingsUi
 import org.quanta.messages.helpers.SupportHelper
 
 class QuantaAboutActivity : SimpleActivity() {
@@ -65,8 +64,7 @@ class QuantaAboutActivity : SimpleActivity() {
     override fun onResume() {
         super.onResume()
         setupTopAppBar(binding.aboutAppbar, NavigationIcon.Arrow)
-        binding.aboutHolder.setBackgroundColor(getProperBackgroundColor())
-        updateTextColors(binding.aboutHolder)
+        QuantaSettingsUi.applySettingsChrome(this, binding.aboutHolder, binding.aboutAppbar)
         binding.aboutUpdateMode.text = getString(
             R.string.app_update_mode_label,
             AppUpdateChecker.updateModeLabel(this),

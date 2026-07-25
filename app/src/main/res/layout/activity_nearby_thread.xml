@@ -24,8 +24,11 @@
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
     <LinearLayout
+        android:id="@+id/nearby_thread_compose"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_margin="@dimen/small_margin"
+        android:background="@drawable/section_holder_stroke"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:padding="@dimen/small_margin">

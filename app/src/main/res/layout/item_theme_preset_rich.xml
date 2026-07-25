@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/theme_preset_card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/small_margin"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?selectableItemBackground"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="0dp"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/normal_margin"
+        android:paddingVertical="@dimen/medium_margin">
+
+        <LinearLayout
+            android:id="@+id/theme_preset_preview"
+            android:layout_width="64dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="@dimen/normal_margin"
+            android:gravity="center_vertical"
+            android:orientation="vertical"
+            android:padding="@dimen/small_margin">
+
+            <View
+                android:id="@+id/theme_preset_accent"
+                android:layout_width="18dp"
+                android:layout_height="4dp"
+                android:layout_marginBottom="5dp" />
+
+            <View
+                android:id="@+id/theme_preset_bubble_received"
+                android:layout_width="34dp"
+                android:layout_height="9dp" />
+
+            <View
+                android:id="@+id/theme_preset_bubble_sent"
+                android:layout_width="26dp"
+                android:layout_height="9dp"
+                android:layout_gravity="end"
+                android:layout_marginTop="5dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/theme_preset_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:textSize="@dimen/bigger_text_size"
+                tools:text="Quantum Daylight" />
+
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/theme_preset_description"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:maxLines="1"
+                android:textSize="@dimen/smaller_text_size"
+                tools:text="Bright surfaces, high contrast" />
+        </LinearLayout>
+
+        <org.fossify.commons.views.MyCompatRadioButton
+            android:id="@+id/theme_preset_radio"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/small_margin"
+            android:clickable="false"
+            android:focusable="false" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

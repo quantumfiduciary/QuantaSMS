@@ -17,6 +17,9 @@ open class SimpleActivity : BaseSimpleActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Commons resolves the activity theme during super.onCreate, so the preset has to be in
+        // place before then or the first frame is drawn with the previous theme's colors.
+        org.quanta.messages.ui.theme.QuantaThemeBridge.apply(this)
         spoofPackageNameForCommons = true
         try {
             super.onCreate(savedInstanceState)
@@ -28,6 +31,10 @@ open class SimpleActivity : BaseSimpleActivity() {
     override fun onResume() {
         org.quanta.messages.ui.theme.QuantaThemeBridge.apply(this)
         super.onResume()
+        // Cards can appear outside the Settings screens (About, Nearby, recipient panels, etc.).
+        // Retint every tagged surface from one global pass so new screens cannot accidentally keep
+        // the fixed dark XML fallback when a light preset is active.
+        org.quanta.messages.helpers.QuantaSettingsUi.tintThemedCards(this, window.decorView)
         org.quanta.messages.helpers.PrivacyHelper.applyWindowFlags(this)
     }
 

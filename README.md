@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <img src="https://shieldcn.dev/badge/version-2.0.5-blue.svg" alt="version" />
+  <img src="https://shieldcn.dev/badge/version-2.0.6-blue.svg" alt="version" />
   <img src="https://shieldcn.dev/badge/platform-Android-3DDC84.svg?logo=android" alt="platform" />
   <img src="https://shieldcn.dev/badge/Kotlin-2.4.0-7F52FF.svg?logo=kotlin" alt="Kotlin" />
   <img src="https://shieldcn.dev/badge/min%20SDK-26-orange.svg?logo=android" alt="min SDK" />
@@ -55,12 +55,14 @@ every networked feature is opt-in and points at infrastructure **you** control.
 - **Modern themed UI** — six theme presets plus a fully custom theme:
   - **Quantum Void** (deep dark / AMOLED), **Quantum Daylight** (clean light), **System** (auto
     light/dark), **Quantum Pulse** (neon), **Quantum Relic** (parchment), **Quantum Terminal** (green-on-black), and **Custom**.
+- **Theme-aware chrome** — settings cards, About, compose bars, My Notes, Nearby, and dialogs
+  follow the selected preset (backgrounds, text, icons, and accents stay readable in light and dark).
 - **Light *and* dark mode** — pick Daylight for light, or System to follow your phone automatically.
 - **Bento-style Settings** — grouped rounded cards, section headers, and icons for fast navigation.
 - **Group MMS by default** — sensible group replies out of the box, with a per-thread broadcast toggle.
 - **Bottom navigation** — Notes, Search, Nearby, and Settings (compose via the + FAB).
 - **Powerful search** — filter by unread, groups, attachments, and scheduled messages.
-- **Compose tools** — schedule messages, templates, attachments, dual-SIM picker.
+- **Compose tools** — schedule messages, templates, attachments, camera capture, dual-SIM picker.
 - **My Notes** — local text and voice notes with waveform playback.
 - **Gesture shortcuts** — shake, swipe, and double-tap actions for compose, search, and inbox navigation.
 - **Privacy & security** — screenshot blocking, incognito threads, an audit log, and a local-only mode.

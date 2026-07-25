@@ -8,11 +8,13 @@
     </style>
 
     <style name="QuantaCard">
+        <item name="android:tag">@string/quanta_themed_card_tag</item>
         <item name="android:background">@drawable/bg_quanta_card</item>
         <item name="android:padding">@dimen/activity_margin</item>
     </style>
 
     <style name="QuantaSettingsCard">
+        <item name="android:tag">@string/quanta_themed_card_tag</item>
         <item name="android:layout_marginStart">14dp</item>
         <item name="android:layout_marginEnd">14dp</item>
         <item name="android:layout_marginTop">6dp</item>
@@ -61,6 +63,7 @@
     </style>
 
     <style name="QuantaSectionTitle">
+        <item name="android:tag">@string/quanta_themed_accent_tag</item>
         <item name="android:textSize">13sp</item>
         <item name="android:textAllCaps">true</item>
         <item name="android:letterSpacing">0.08</item>
@@ -76,6 +79,7 @@
         These names intentionally match Commons so all settings screens pick them up.
     -->
     <style name="SettingsHolderTextViewStyle">
+        <item name="android:tag">@string/quanta_themed_card_tag</item>
         <item name="android:layout_marginStart">14dp</item>
         <item name="android:layout_marginEnd">14dp</item>
         <item name="android:layout_marginTop">5dp</item>
@@ -93,6 +97,7 @@
     </style>
 
     <style name="SettingsHolderSwitchStyle">
+        <item name="android:tag">@string/quanta_themed_card_tag</item>
         <item name="android:layout_marginStart">14dp</item>
         <item name="android:layout_marginEnd">14dp</item>
         <item name="android:layout_marginTop">5dp</item>
@@ -105,6 +110,7 @@
     </style>
 
     <style name="SettingsHolderCheckboxStyle">
+        <item name="android:tag">@string/quanta_themed_card_tag</item>
         <item name="android:layout_marginStart">14dp</item>
         <item name="android:layout_marginEnd">14dp</item>
         <item name="android:layout_marginTop">5dp</item>
@@ -117,6 +123,7 @@
     </style>
 
     <style name="SettingsSectionLabelStyle" parent="@style/MaterialSectionLabelStyle">
+        <item name="android:tag">@string/quanta_themed_accent_tag</item>
         <item name="android:layout_marginStart">20dp</item>
         <item name="android:layout_marginTop">10dp</item>
         <item name="android:paddingTop">@dimen/activity_margin</item>

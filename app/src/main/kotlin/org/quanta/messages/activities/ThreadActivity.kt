@@ -41,6 +41,7 @@ import androidx.annotation.StringRes
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.res.ResourcesCompat
+import androidx.core.graphics.ColorUtils
 import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -321,6 +322,7 @@ class ThreadActivity : SimpleActivity() {
         val bottomBarColor = getBottomBarColor()
         binding.messageHolder.root.setBackgroundColor(bottomBarColor)
         binding.shortCodeHolder.root.setBackgroundColor(bottomBarColor)
+        applyComposeBarTheme()
     }
 
     override fun onPause() {
@@ -995,6 +997,7 @@ class ThreadActivity : SimpleActivity() {
 
         setupComposeToolbar()
         setupScheduleSendUi()
+        applyComposeBarTheme()
     }
 
     private fun setupComposeToolbar() = binding.messageHolder.apply {
@@ -1014,6 +1017,8 @@ class ThreadActivity : SimpleActivity() {
         }
         composeToolVoice.beVisibleIf(config.voiceInputEnabled)
         composeToolVoice.setOnClickListener { launchVoiceCompose() }
+        composeToolCamera.beVisibleIf(BuildConfig.DEBUG && !isRecycleBin)
+        composeToolCamera.setOnClickListener { launchCapturePhotoIntent() }
         composeToolAi.beVisibleIf(org.quanta.messages.ai.QuantaAiEngine.isAvailable(this@ThreadActivity) && !isRecycleBin)
         composeToolAiIcon.applyColorFilter(getProperPrimaryColor())
         composeToolAi.setOnClickListener { showAiActionsDialog() }
@@ -2431,10 +2436,50 @@ class ThreadActivity : SimpleActivity() {
             .start()
     }
 
-    private fun getBottomBarColor() = if (isDynamicTheme()) {
-        resources.getColor(org.fossify.commons.R.color.you_bottom_bar_color)
-    } else {
-        getBottomNavigationBackgroundColor()
+    private fun getBottomBarColor() = when {
+        BuildConfig.DEBUG -> org.quanta.messages.ui.theme.QuantaThemeBridge.bottomBarColor(this)
+        isDynamicTheme() -> resources.getColor(org.fossify.commons.R.color.you_bottom_bar_color)
+        else -> getBottomNavigationBackgroundColor()
+    }
+
+    private fun applyComposeBarTheme() {
+        if (!BuildConfig.DEBUG) {
+            return
+        }
+        val barColor = getBottomBarColor()
+        val contrast = barColor.getContrastColor()
+        binding.messageHolder.apply {
+            org.quanta.messages.ui.theme.QuantaThemeBridge.applyComposeField(
+                context = this@ThreadActivity,
+                field = composeInputCard,
+                editText = threadTypeMessage,
+                icons = listOf(threadAddAttachment, threadReadAloud),
+                labeledButtons = listOf(threadSendMessage),
+            )
+            composeToolbar.setBackgroundColor(barColor)
+            attachmentPickerDivider.setBackgroundColor(
+                ColorUtils.setAlphaComponent(contrast, 40)
+            )
+            attachmentPickerHolder.setBackgroundColor(barColor)
+            listOf(
+                composeToolAiIcon,
+                composeToolScheduleIcon,
+                composeToolTemplateIcon,
+                composeToolAttachIcon,
+                composeToolCameraIcon,
+                composeToolSimIcon,
+                composeToolVoiceIcon,
+            ).forEach { it.applyColorFilter(contrast) }
+            listOf(
+                composeToolAiLabel,
+                composeToolScheduleLabel,
+                composeToolTemplateLabel,
+                composeToolAttachLabel,
+                composeToolCameraLabel,
+                composeToolSimLabel,
+                composeToolVoiceLabel,
+            ).forEach { it.setTextColor(contrast) }
+        }
     }
 
     fun setupMessagingEdgeToEdge() {

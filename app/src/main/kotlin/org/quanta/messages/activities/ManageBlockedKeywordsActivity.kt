@@ -26,6 +26,7 @@ import org.quanta.messages.extensions.config
 import org.quanta.messages.extensions.toArrayList
 import org.quanta.messages.helpers.BlockedKeywordsExporter
 import org.quanta.messages.helpers.BlockedKeywordsImporter
+import org.quanta.messages.helpers.QuantaSettingsUi
 import java.io.FileOutputStream
 import java.io.OutputStream
 
@@ -58,6 +59,11 @@ class ManageBlockedKeywordsActivity : SimpleActivity(), RefreshRecyclerViewListe
     override fun onResume() {
         super.onResume()
         setupTopAppBar(binding.blockKeywordsAppbar, NavigationIcon.Arrow)
+        QuantaSettingsUi.applySettingsChrome(
+            this,
+            binding.manageBlockedKeywordsWrapper,
+            binding.blockKeywordsAppbar,
+        )
     }
 
     private fun setupOptionsMenu() {

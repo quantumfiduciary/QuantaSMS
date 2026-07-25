@@ -16,7 +16,6 @@ import org.fossify.commons.extensions.getBlockedNumbers
 import org.fossify.commons.extensions.getFontSizeText
 import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.toast
-import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.FONT_SIZE_EXTRA_LARGE
 import org.fossify.commons.helpers.FONT_SIZE_LARGE
@@ -46,6 +45,7 @@ import org.quanta.messages.helpers.LOCK_SCREEN_NOTHING
 import org.quanta.messages.helpers.LOCK_SCREEN_SENDER
 import org.quanta.messages.helpers.LOCK_SCREEN_SENDER_MESSAGE
 import org.quanta.messages.helpers.MessagesImporter
+import org.quanta.messages.helpers.QuantaSettingsUi
 import org.quanta.messages.helpers.SupportHelper
 import org.quanta.messages.helpers.refreshConversations
 import java.util.Locale
@@ -122,7 +122,7 @@ class SettingsActivity : SimpleActivity() {
         setupAppPasswordProtection()
         setupMessagesExport()
         setupMessagesImport()
-        updateTextColors(binding.settingsNestedScrollview)
+        QuantaSettingsUi.applySettingsChrome(this, binding.settingsHolder, binding.settingsAppbar)
 
         if (
             blockedNumbersAtPause != -1 && blockedNumbersAtPause != getBlockedNumbers().hashCode()

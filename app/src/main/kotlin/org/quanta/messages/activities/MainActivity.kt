@@ -852,6 +852,10 @@ class MainActivity : SimpleActivity() {
     private fun showMoreBottomSheet() {
         val sheet = BottomSheetDialog(this)
         val view = layoutInflater.inflate(R.layout.bottom_sheet_main_more, null)
+        org.quanta.messages.ui.theme.QuantaThemeBridge.applyPopupSurface(
+            this,
+            view as android.view.ViewGroup,
+        )
         sheet.setContentView(view)
 
         view.findViewById<android.view.View>(R.id.more_settings).setOnClickListener {

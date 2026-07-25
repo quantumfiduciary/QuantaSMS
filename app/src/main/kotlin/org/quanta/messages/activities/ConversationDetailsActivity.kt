@@ -16,7 +16,6 @@ import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.notificationManager
-import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.NavigationIcon
 import org.fossify.commons.helpers.ensureBackgroundThread
@@ -32,6 +31,7 @@ import org.quanta.messages.extensions.messagesDB
 import org.quanta.messages.extensions.renameConversation
 import org.quanta.messages.extensions.startContactDetailsIntent
 import org.quanta.messages.helpers.THREAD_ID
+import org.quanta.messages.helpers.QuantaSettingsUi
 import org.quanta.messages.models.Conversation
 
 class ConversationDetailsActivity : SimpleActivity() {
@@ -72,7 +72,11 @@ class ConversationDetailsActivity : SimpleActivity() {
     override fun onResume() {
         super.onResume()
         setupTopAppBar(binding.conversationDetailsAppbar, NavigationIcon.Arrow)
-        updateTextColors(binding.conversationDetailsHolder)
+        QuantaSettingsUi.applySettingsChrome(
+            this,
+            binding.conversationDetailsHolder,
+            binding.conversationDetailsAppbar,
+        )
 
         val primaryColor = getProperPrimaryColor()
         arrayOf(

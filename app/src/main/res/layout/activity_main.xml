@@ -49,6 +49,7 @@
                     android:layout_marginHorizontal="@dimen/activity_margin"
                     android:layout_marginTop="@dimen/small_margin"
                     android:background="@drawable/bg_quanta_card"
+                    android:tag="@string/quanta_themed_card_tag"
                     android:orientation="vertical"
                     android:paddingTop="@dimen/small_margin"
                     android:visibility="gone">
@@ -198,6 +199,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
         android:paddingEnd="72dp"
+        app:itemIconSize="@dimen/quanta_bottom_nav_icon_size"
         app:labelVisibilityMode="labeled"
         app:menu="@menu/bottom_nav_menu"
         app:applyWindowInsets="true" />

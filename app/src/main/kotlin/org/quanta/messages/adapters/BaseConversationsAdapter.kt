@@ -24,6 +24,7 @@ import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.views.MyRecyclerView
 import org.quanta.messages.activities.SimpleActivity
 import org.quanta.messages.R
+import org.quanta.messages.BuildConfig
 import org.quanta.messages.databinding.ItemConversationBinding
 import org.quanta.messages.extensions.config
 import org.quanta.messages.extensions.getAllDrafts
@@ -197,6 +198,9 @@ abstract class BaseConversationsAdapter(
             setupBadgeCount(unreadCountBadge, isUnread, conversation.unreadCount)
             if (PersonalNotesHelper.isPersonalNotesThread(conversation.threadId)) {
                 conversationImage.setImageResource(R.drawable.ic_document_vector)
+                if (BuildConfig.DEBUG) {
+                    conversationImage.applyColorFilter(properPrimaryColor)
+                }
             } else {
                 // at group conversations we use an icon as the placeholder, not any letter
                 val placeholder = if (conversation.isGroupConversation) {

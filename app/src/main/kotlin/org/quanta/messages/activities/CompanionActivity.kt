@@ -7,12 +7,12 @@ import com.google.zxing.BarcodeFormat
 import com.journeyapps.barcodescanner.BarcodeEncoder
 import org.fossify.commons.extensions.copyToClipboard
 import org.fossify.commons.extensions.toast
-import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.NavigationIcon
 import org.quanta.messages.R
 import org.quanta.messages.databinding.ActivityCompanionBinding
 import org.quanta.messages.extensions.config
+import org.quanta.messages.helpers.QuantaSettingsUi
 import org.quanta.messages.nearby.NearbyManager
 import org.quanta.messages.nearby.plugins.CompanionAuth
 
@@ -40,7 +40,7 @@ class CompanionActivity : SimpleActivity() {
     override fun onResume() {
         super.onResume()
         setupTopAppBar(binding.companionAppbar, NavigationIcon.Arrow)
-        updateTextColors(binding.companionHolder)
+        QuantaSettingsUi.applySettingsChrome(this, binding.companionHolder, binding.companionAppbar)
         if (!config.nearbyEnabled) {
             binding.companionUrl.text = getString(R.string.nearby_disabled)
             binding.companionQr.setImageBitmap(null)

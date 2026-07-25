@@ -13,6 +13,8 @@ import org.fossify.commons.dialogs.ConfirmationDialog
 import org.fossify.commons.dialogs.RadioGroupDialog
 import org.fossify.commons.extensions.beGone
 import org.fossify.commons.extensions.beVisible
+import org.fossify.commons.extensions.applyColorFilter
+import org.fossify.commons.extensions.getContrastColor
 import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.hideKeyboard
 import org.fossify.commons.extensions.toast
@@ -65,7 +67,18 @@ class PersonalNotesActivity : SimpleActivity() {
         updateTextColors(binding.notesHolder)
         org.quanta.messages.ui.theme.QuantaThemeBridge.applyTopToolbar(this, binding.notesAppbar)
         org.quanta.messages.ui.theme.QuantaThemeBridge.applyBackground(this, binding.notesHolder, chat = true)
+        applyNotesComposeTheme()
         loadNotes()
+    }
+
+    private fun applyNotesComposeTheme() {
+        org.quanta.messages.ui.theme.QuantaThemeBridge.applyComposeField(
+            context = this,
+            field = binding.notesComposeCard,
+            editText = binding.notesTypeMessage,
+            icons = listOf(binding.notesRecordVoice),
+            labeledButtons = listOf(binding.notesSendMessage),
+        )
     }
 
     override fun onPause() {
@@ -164,7 +177,11 @@ class PersonalNotesActivity : SimpleActivity() {
     private fun startRecording() {
         if (voiceRecorder.start()) {
             binding.notesRecordingBanner.beVisible()
-            binding.notesRecordingBanner.setBackgroundColor(getProperPrimaryColor())
+            val primary = getProperPrimaryColor()
+            val contrast = primary.getContrastColor()
+            binding.notesRecordingBanner.setBackgroundColor(primary)
+            binding.notesRecordingLabel.setTextColor(contrast)
+            binding.notesRecordingIcon.applyColorFilter(contrast)
         } else {
             toast(R.string.voice_note_record_failed)
         }
