@@ -22,14 +22,6 @@
   <img src="https://shieldcn.dev/badge/privacy-first-8B5CF6.svg?variant=secondary" alt="privacy" />
 </p>
 
-<p align="center">
-  <a href="https://quantasms.pages.dev/assets/videos/quantasms-promo-16x9.mp4">
-    <img src="https://quantasms.pages.dev/assets/videos/poster-promo-16x9.jpg" alt="QuantaSMS promo video" width="720" />
-  </a>
-  <br />
-  <a href="https://quantasms.pages.dev/assets/videos/quantasms-promo-16x9.mp4"><b>▶ Watch promo</b></a>
-</p>
-
 ---
 
 ## What is QuantaSMS?
