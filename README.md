@@ -1,7 +1,7 @@
 # QuantaSMS
 
 <p align="center">
-  <img src="graphics/QuantaSMS%20-%20Logo.png" alt="QuantaSMS logo" width="280" />
+  <img src="https://quantasms.pages.dev/assets/logo.png" alt="QuantaSMS logo" width="280" />
 </p>
 
 <p align="center"><b>Quantum Messaging — private, local-first SMS/MMS for Android.</b></p>
@@ -23,9 +23,11 @@
 </p>
 
 <p align="center">
-  <video src="graphics/videos/quantasms-promo-16x9.mp4" controls width="900" poster="graphics/videos/poster-promo-16x9.jpg">
-    <a href="graphics/videos/quantasms-promo-16x9.mp4">Watch the QuantaSMS promo (MP4)</a>
-  </video>
+  <a href="https://quantasms.pages.dev/assets/videos/quantasms-promo-16x9.mp4">
+    <img src="https://quantasms.pages.dev/assets/videos/poster-promo-16x9.jpg" alt="QuantaSMS promo video" width="720" />
+  </a>
+  <br />
+  <a href="https://quantasms.pages.dev/assets/videos/quantasms-promo-16x9.mp4"><b>▶ Watch promo</b></a>
 </p>
 
 ---
@@ -121,14 +123,14 @@ Silence notifications for a specific thread and exclude it from Web Companion sy
 ## Screenshots
 
 <p align="center">
-  <img src="graphics/screenshots/02-inbox.jpg" alt="QuantaSMS inbox" width="240" />
-  <img src="graphics/screenshots/03-new-conversation.jpg" alt="New conversation compose" width="240" />
-  <img src="graphics/screenshots/04-conversation.jpg" alt="Conversation thread" width="240" />
+  <img src="https://quantasms.pages.dev/assets/screenshots/02-inbox.jpg" alt="QuantaSMS inbox" width="240" />
+  <img src="https://quantasms.pages.dev/assets/screenshots/03-new-conversation.jpg" alt="New conversation compose" width="240" />
+  <img src="https://quantasms.pages.dev/assets/screenshots/04-conversation.jpg" alt="Conversation thread" width="240" />
 </p>
 
 <p align="center">
-  <img src="graphics/screenshots/05-settings.jpg" alt="Bento-style settings" width="240" />
-  <img src="graphics/screenshots/06-nearby.jpg" alt="Quanta Nearby" width="240" />
+  <img src="https://quantasms.pages.dev/assets/screenshots/05-settings.jpg" alt="Bento-style settings" width="240" />
+  <img src="https://quantasms.pages.dev/assets/screenshots/06-nearby.jpg" alt="Quanta Nearby" width="240" />
 </p>
 
 ---
