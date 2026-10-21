@@ -268,6 +268,11 @@ class Config(context: Context) : BaseConfig(context) {
         get() = prefs.getString(GATEWAY_WEBHOOK_URL, "")!!
         set(value) = prefs.edit().putString(GATEWAY_WEBHOOK_URL, value).apply()
 
+    /** When false (default), the SMS API gateway binds to 127.0.0.1 only. */
+    var gatewayAllowLan: Boolean
+        get() = prefs.getBoolean(GATEWAY_ALLOW_LAN, false)
+        set(value) = prefs.edit().putBoolean(GATEWAY_ALLOW_LAN, value).apply()
+
     var notificationDebug: Boolean
         get() = prefs.getBoolean(NOTIFICATION_DEBUG, false)
         set(value) = prefs.edit().putBoolean(NOTIFICATION_DEBUG, value).apply()

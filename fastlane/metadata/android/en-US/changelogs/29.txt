@@ -1,0 +1,6 @@
+Security hardening
+
+• Block Android backup/device-transfer of app data
+• Verify update APK signatures before install
+• Harden SMS API gateway (strong password, localhost by default)
+• Recycle Bin / Archived no longer exported to other apps

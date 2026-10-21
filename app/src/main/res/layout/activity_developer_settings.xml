@@ -48,6 +48,21 @@
                     android:layout_height="wrap_content"
                     android:text="@string/api_gateway" />
 
+                <org.fossify.commons.views.MyTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="@dimen/activity_margin"
+                    android:paddingBottom="@dimen/small_margin"
+                    android:text="@string/api_gateway_security_hint"
+                    android:textSize="12sp" />
+
+                <org.fossify.commons.views.MyMaterialSwitch
+                    android:id="@+id/developer_gateway_lan_switch"
+                    style="@style/SettingsHolderSwitchInCardStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/gateway_allow_lan" />
+
                 <org.fossify.commons.views.MyMaterialSwitch
                     android:id="@+id/developer_notification_debug"
                     style="@style/SettingsHolderSwitchInCardStyle"
@@ -68,7 +83,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/small_margin"
-                    android:hint="@string/gateway_credentials"
+                    android:hint="@string/gateway_username"
                     android:inputType="text" />
 
                 <org.fossify.commons.views.MyEditText
@@ -76,7 +91,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/small_margin"
-                    android:hint="@string/gateway_credentials"
+                    android:hint="@string/gateway_password"
                     android:inputType="textPassword" />
 
                 <org.fossify.commons.views.MyEditText

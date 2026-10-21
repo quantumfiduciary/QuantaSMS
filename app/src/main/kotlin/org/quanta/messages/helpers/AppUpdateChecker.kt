@@ -166,6 +166,12 @@ object AppUpdateChecker {
                     activity.toast(R.string.app_update_download_failed)
                     return@runOnUiThread
                 }
+                val verified = ApkSignatureVerifier.verifyUpdateApk(activity, file)
+                if (!verified.ok) {
+                    file.delete()
+                    activity.toast(R.string.app_update_signature_failed)
+                    return@runOnUiThread
+                }
                 ConfirmationDialog(
                     activity = activity,
                     message = activity.getString(R.string.app_update_ready, release.version),

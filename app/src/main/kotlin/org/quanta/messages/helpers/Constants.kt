@@ -85,6 +85,8 @@ const val GATEWAY_PORT = "gateway_port"
 const val GATEWAY_USERNAME = "gateway_username"
 const val GATEWAY_PASSWORD = "gateway_password"
 const val GATEWAY_WEBHOOK_URL = "gateway_webhook_url"
+const val GATEWAY_ALLOW_LAN = "gateway_allow_lan"
+const val GATEWAY_MIN_PASSWORD_LENGTH = 12
 const val NOTIFICATION_DEBUG = "notification_debug"
 
 // Search

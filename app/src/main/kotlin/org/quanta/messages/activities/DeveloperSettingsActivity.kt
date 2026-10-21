@@ -8,6 +8,7 @@ import org.quanta.messages.R
 import org.quanta.messages.databinding.ActivityDeveloperSettingsBinding
 import org.quanta.messages.extensions.config
 import org.quanta.messages.gateway.GatewayController
+import org.quanta.messages.helpers.GATEWAY_MIN_PASSWORD_LENGTH
 import org.quanta.messages.helpers.QuantaSettingsUi
 
 class DeveloperSettingsActivity : SimpleActivity() {
@@ -26,6 +27,7 @@ class DeveloperSettingsActivity : SimpleActivity() {
         setupTopAppBar(binding.developerAppbar, NavigationIcon.Arrow)
         QuantaSettingsUi.applySettingsChrome(this, binding.developerHolder, binding.developerAppbar)
         binding.developerGatewaySwitch.isChecked = config.gatewayEnabled
+        binding.developerGatewayLanSwitch.isChecked = config.gatewayAllowLan
         binding.developerNotificationDebug.isChecked = config.notificationDebug
         binding.developerGatewayPort.setText(config.gatewayPort.toString())
         binding.developerGatewayUsername.setText(config.gatewayUsername)
@@ -33,19 +35,56 @@ class DeveloperSettingsActivity : SimpleActivity() {
         binding.developerGatewayWebhook.setText(config.gatewayWebhookUrl)
 
         binding.developerGatewaySwitch.setOnCheckedChangeListener { _, enabled ->
+            if (enabled) {
+                persistGatewayFields()
+                if (!GatewayController.hasSafeCredentials(this)) {
+                    binding.developerGatewaySwitch.isChecked = false
+                    config.gatewayEnabled = false
+                    toast(
+                        getString(
+                            R.string.gateway_password_too_short,
+                            GATEWAY_MIN_PASSWORD_LENGTH,
+                        ),
+                    )
+                    return@setOnCheckedChangeListener
+                }
+            }
             config.gatewayEnabled = enabled
             GatewayController.applyState(this)
+        }
+        binding.developerGatewayLanSwitch.setOnCheckedChangeListener { _, allowLan ->
+            config.gatewayAllowLan = allowLan
+            if (config.gatewayEnabled) {
+                GatewayController.applyState(this)
+            }
         }
         binding.developerNotificationDebug.setOnCheckedChangeListener { _, v ->
             config.notificationDebug = v
         }
         binding.developerSaveGateway.setOnClickListener {
-            config.gatewayPort = binding.developerGatewayPort.text.toString().toIntOrNull() ?: 8080
-            config.gatewayUsername = binding.developerGatewayUsername.text.toString()
-            config.gatewayPassword = binding.developerGatewayPassword.text.toString()
-            config.gatewayWebhookUrl = binding.developerGatewayWebhook.text.toString()
+            persistGatewayFields()
+            if (config.gatewayEnabled && !GatewayController.hasSafeCredentials(this)) {
+                config.gatewayEnabled = false
+                binding.developerGatewaySwitch.isChecked = false
+                GatewayController.applyState(this)
+                toast(
+                    getString(
+                        R.string.gateway_password_too_short,
+                        GATEWAY_MIN_PASSWORD_LENGTH,
+                    ),
+                )
+                return@setOnClickListener
+            }
             GatewayController.applyState(this)
-            toast(org.fossify.commons.R.string.settings_exported_successfully)
+            toast(R.string.gateway_settings_saved)
         }
+    }
+
+    private fun persistGatewayFields() {
+        config.gatewayPort = binding.developerGatewayPort.text.toString().toIntOrNull() ?: 8080
+        config.gatewayUsername = binding.developerGatewayUsername.text.toString().trim()
+        config.gatewayPassword = binding.developerGatewayPassword.text.toString()
+        config.gatewayWebhookUrl = binding.developerGatewayWebhook.text.toString().trim()
+        config.gatewayAllowLan = binding.developerGatewayLanSwitch.isChecked
     }
 }

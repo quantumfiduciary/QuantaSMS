@@ -6,6 +6,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.8] - 2026-10-21
+
+### Security
+- Disable Android Auto Backup / device-transfer of app data (`allowBackup=false` + extraction rules) so SMS prefs and local secrets are not copied off-device by backup.
+- Mark Recycle Bin and Archived activities as non-exported (no other apps can launch them).
+- In-app updates verify the downloaded APK is signed with the same certificate as the installed app before offering install.
+- SMS API gateway: refuse empty/short passwords (min 12), bind to `127.0.0.1` by default, optional LAN bind, constant-time credential compare, and request size limits.
+- Added `SECURITY.md` with threat model and vulnerability reporting guidance.
+
 ## [2.0.7] - 2026-10-20
 
 ### Fixed

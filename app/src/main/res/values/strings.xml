@@ -223,6 +223,7 @@
     <string name="app_update_downloading">Downloading update… %1$d%%</string>
     <string name="app_update_install">Install update</string>
     <string name="app_update_ready">Update %1$s downloaded. Install now?</string>
+    <string name="app_update_signature_failed">Update blocked: APK signature does not match this install. Download only from official QuantaSMS releases.</string>
     <string name="app_update_local_only_blocked">App updates need network access. Turn off local-only mode in Privacy settings.</string>
     <string name="app_update_last_checked">Last checked: %1$s</string>
     <string name="app_update_never_checked">Updates not checked yet</string>
@@ -567,9 +568,15 @@
     <string name="developer">Developer</string>
     <string name="api_gateway">API Gateway</string>
     <string name="api_gateway_summary">Local HTTP server for sending SMS via API</string>
+    <string name="api_gateway_security_hint">Off by default. Requires a strong password. Binds to this phone only unless LAN access is enabled.</string>
     <string name="gateway_port">Server port</string>
+    <string name="gateway_username">Username</string>
+    <string name="gateway_password">Password (min 12 characters)</string>
     <string name="gateway_credentials">Credentials</string>
     <string name="gateway_webhook_url">Webhook URL</string>
+    <string name="gateway_allow_lan">Allow LAN access (other devices on Wi‑Fi)</string>
+    <string name="gateway_password_too_short">Set a username and a password of at least %1$d characters before enabling the gateway.</string>
+    <string name="gateway_settings_saved">Gateway settings saved</string>
     <string name="notification_debug">Notification debug logging</string>
     <!-- Settings sections -->
     <string name="conversations_section">Conversations</string>
