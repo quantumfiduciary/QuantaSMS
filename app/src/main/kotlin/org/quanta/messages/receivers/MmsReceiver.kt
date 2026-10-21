@@ -76,11 +76,18 @@ class MmsReceiver : MmsReceivedReceiver() {
             context.getNameFromAddress(address, it)
         }
 
+        val notificationBody = mms.body.trim().ifEmpty {
+            if (mms.attachment?.attachments?.isNotEmpty() == true) {
+                context.getString(R.string.attachment)
+            } else {
+                ""
+            }
+        }
         context.showReceivedMessageNotification(
             messageId = mms.id,
             address = address,
             senderName = senderName,
-            body = mms.body,
+            body = notificationBody,
             threadId = mms.threadId,
             bitmap = glideBitmap
         )

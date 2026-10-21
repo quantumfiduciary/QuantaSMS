@@ -204,16 +204,23 @@ class MessagingUtils(val context: Context) {
             val msg = if (errorCode != SendStatusReceiver.NO_ERROR_CODE) {
                 context.getString(R.string.carrier_send_error)
             } else {
-                when (resultCode) {
-                    SmsManager.RESULT_ERROR_NO_SERVICE -> context.getString(R.string.error_service_is_unavailable)
-                    SmsManager.RESULT_ERROR_RADIO_OFF -> context.getString(R.string.error_radio_turned_off)
-                    SmsManager.RESULT_NO_DEFAULT_SMS_APP -> context.getString(R.string.sim_card_not_available)
-                    else -> context.getString(R.string.unknown_error_occurred_sending_message, resultCode)
-                }
+                describeSendResultCode(resultCode)
             }
             context.toast(msg = msg, length = Toast.LENGTH_LONG)
-        } else {
-            // no-op
+        }
+    }
+
+    fun describeSendResultCode(resultCode: Int): String {
+        return when (resultCode) {
+            SmsManager.RESULT_ERROR_NO_SERVICE -> context.getString(R.string.error_service_is_unavailable)
+            SmsManager.RESULT_ERROR_RADIO_OFF -> context.getString(R.string.error_radio_turned_off)
+            SmsManager.RESULT_NO_DEFAULT_SMS_APP -> context.getString(R.string.sim_card_not_available)
+            SmsManager.RESULT_ERROR_LIMIT_EXCEEDED -> context.getString(R.string.error_send_limit_exceeded)
+            SmsManager.RESULT_ERROR_GENERIC_FAILURE -> context.getString(R.string.error_send_generic_failure)
+            SmsManager.RESULT_ERROR_NULL_PDU -> context.getString(R.string.error_send_null_pdu)
+            SmsManager.RESULT_ERROR_SHORT_CODE_NOT_ALLOWED,
+            SmsManager.RESULT_ERROR_SHORT_CODE_NEVER_ALLOWED -> context.getString(R.string.error_send_short_code)
+            else -> context.getString(R.string.unknown_error_occurred_sending_message, resultCode)
         }
     }
 

@@ -13,6 +13,8 @@ import org.quanta.messages.extensions.config
 import org.quanta.messages.extensions.getThreadId
 import org.quanta.messages.extensions.messagingUtils
 import org.quanta.messages.extensions.shortcutHelper
+import org.quanta.messages.extensions.updateLastConversationMessage
+import org.quanta.messages.helpers.refreshConversations
 import org.quanta.messages.messaging.SmsException.Companion.EMPTY_DESTINATION_ADDRESS
 import org.quanta.messages.messaging.SmsException.Companion.ERROR_PERSISTING_MESSAGE
 import org.quanta.messages.messaging.SmsException.Companion.ERROR_SENDING_MESSAGE
@@ -65,20 +67,36 @@ fun Context.sendMessageCompat(
         return
     }
     if (isMms) {
-        // we send all MMS attachments separately to reduces the chances of hitting provider MMS limit.
-        if (attachments.isNotEmpty()) {
-            val lastIndex = attachments.lastIndex
-            if (attachments.size > 1) {
-                for (i in 0 until lastIndex) {
-                    val attachment = attachments[i]
-                    messagingUtils.sendMmsMessage("", addresses, attachment, settings, messageId)
+        // Multiple attachments are separate MMS transactions. Sending them back-to-back
+        // trips SmsManager.RESULT_ERROR_LIMIT_EXCEEDED (error code 5), so pace them.
+        if (attachments.size > 1) {
+            ensureBackgroundThread {
+                try {
+                    attachments.forEachIndexed { index, attachment ->
+                        val partText = if (index == attachments.lastIndex) outboundText else ""
+                        messagingUtils.sendMmsMessage(partText, addresses, attachment, settings, messageId)
+                        if (index < attachments.lastIndex) {
+                            try {
+                                Thread.sleep(MMS_MULTI_SEND_PACING_MS)
+                            } catch (_: InterruptedException) {
+                            }
+                        }
+                    }
+                } finally {
+                    refreshConversationAfterSend(addresses)
                 }
             }
-
-            val lastAttachment = attachments[lastIndex]
-            messagingUtils.sendMmsMessage(outboundText, addresses, lastAttachment, settings, messageId)
         } else {
-            messagingUtils.sendMmsMessage(outboundText, addresses, null, settings, messageId)
+            messagingUtils.sendMmsMessage(
+                outboundText,
+                addresses,
+                attachments.firstOrNull(),
+                settings,
+                messageId
+            )
+            ensureBackgroundThread {
+                refreshConversationAfterSend(addresses)
+            }
         }
     } else {
         try {
@@ -101,20 +119,35 @@ fun Context.sendMessageCompat(
                     length = LENGTH_LONG
                 )
 
-                ERROR_SENDING_MESSAGE -> toast(
-                    msg = getString(R.string.unknown_error_occurred_sending_message, e.errorCode),
-                    length = LENGTH_LONG
-                )
+                ERROR_SENDING_MESSAGE -> {
+                    val detail = e.message?.takeIf { it.isNotBlank() }
+                    toast(
+                        msg = detail
+                            ?: getString(R.string.unknown_error_occurred_sending_message, e.errorCode),
+                        length = LENGTH_LONG
+                    )
+                }
             }
         } catch (e: Exception) {
             showErrorToast(e)
         }
-    }
-    ensureBackgroundThread {
-        val threadId = getThreadId(addresses.toSet())
-        shortcutHelper.reportSendMessageUsage(threadId)
+        ensureBackgroundThread {
+            refreshConversationAfterSend(addresses)
+        }
     }
 }
+
+private fun Context.refreshConversationAfterSend(addresses: List<String>) {
+    val threadId = getThreadId(addresses.toSet())
+    shortcutHelper.reportSendMessageUsage(threadId)
+    try {
+        updateLastConversationMessage(threadId)
+    } catch (_: Exception) {
+    }
+    refreshConversations()
+}
+
+private const val MMS_MULTI_SEND_PACING_MS = 1600L
 
 /**
  * Check if a given "address" is a short code.

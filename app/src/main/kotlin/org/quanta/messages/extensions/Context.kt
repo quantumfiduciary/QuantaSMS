@@ -399,7 +399,8 @@ fun Context.getConversations(
         ) { cursor ->
             val id = cursor.getLongValue(Threads._ID)
             var snippet = cursor.getStringValue(Threads.SNIPPET) ?: ""
-            if (snippet.isEmpty()) {
+            // Blank telephony snippets are common for image-only / some group MMS.
+            if (snippet.isBlank()) {
                 snippet = getThreadSnippet(id)
             }
 
@@ -573,30 +574,44 @@ fun Context.getLatestMMS(): Message? {
 }
 
 fun Context.getThreadSnippet(threadId: Long): String {
-    val sortOrder = "${Mms.DATE} DESC LIMIT 1"
-    val latestMms = getMMS(threadId, sortOrder).firstOrNull()
-    var snippet = latestMms?.body ?: ""
+    // Pick the chronologically latest message between SMS and MMS.
+    // Sms.DATE is milliseconds; Mms.DATE / our Message.date are seconds — never compare raw.
+    val latestMms = getMMS(threadId, "${Mms.DATE} DESC LIMIT 1").firstOrNull()
+    val mmsDateSec = latestMms?.date?.toLong() ?: Long.MIN_VALUE
+    val mmsSnippet = latestMms?.let { mms ->
+        mms.body.trim().ifEmpty {
+            if (mms.attachment?.attachments?.isNotEmpty() == true) {
+                getString(R.string.attachment)
+            } else {
+                ""
+            }
+        }
+    }.orEmpty()
 
-    val uri = Sms.CONTENT_URI
-    val projection = arrayOf(
-        Sms.BODY
-    )
-
-    val selection = "${Sms.THREAD_ID} = ? AND ${Sms.DATE} > ?"
-    val selectionArgs = arrayOf(
-        threadId.toString(),
-        latestMms?.date?.toString() ?: "0"
-    )
+    var smsBody = ""
+    var smsDateSec = Long.MIN_VALUE
     try {
-        val cursor = contentResolver.query(uri, projection, selection, selectionArgs, sortOrder)
+        val cursor = contentResolver.query(
+            Sms.CONTENT_URI,
+            arrayOf(Sms.BODY, Sms.DATE),
+            "${Sms.THREAD_ID} = ?",
+            arrayOf(threadId.toString()),
+            "${Sms.DATE} DESC LIMIT 1"
+        )
         cursor?.use {
-            if (cursor.moveToFirst()) {
-                snippet = cursor.getStringValue(Sms.BODY)
+            if (it.moveToFirst()) {
+                smsBody = it.getStringValue(Sms.BODY).orEmpty()
+                smsDateSec = it.getLongValue(Sms.DATE) / 1000L
             }
         }
     } catch (_: Exception) {
     }
-    return snippet
+
+    return when {
+        smsDateSec == Long.MIN_VALUE && mmsDateSec == Long.MIN_VALUE -> ""
+        mmsDateSec >= smsDateSec -> mmsSnippet
+        else -> smsBody
+    }
 }
 
 fun Context.getMessageRecipientAddress(messageId: Long): String {

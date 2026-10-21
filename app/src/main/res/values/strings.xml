@@ -128,6 +128,10 @@
     <string name="error_radio_turned_off">Couldn\'t send message, radio turned off</string>
     <string name="carrier_send_error">Couldn\'t send message, carrier error</string>
     <string name="unknown_error_occurred_sending_message">Couldn\'t send message, error code: %d</string>
+    <string name="error_send_limit_exceeded">Couldn\'t send message — send queue full. Wait a moment and try again (sending several images too quickly can cause this).</string>
+    <string name="error_send_generic_failure">Couldn\'t send message. Check your signal, mobile data, and MMS settings, then retry.</string>
+    <string name="error_send_null_pdu">Couldn\'t send message (invalid PDU). Try a smaller image or remove the attachment and retry.</string>
+    <string name="error_send_short_code">Couldn\'t send message to this short code.</string>
     <string name="invalid_short_code">Can\'t reply to short codes like this</string>
     <string name="invalid_short_code_desc">You can only reply to short codes with numbers like \"503501\" but not to codes containing letters and numbers like \"AB-CD0\".</string>
     <string name="attachment_sized_exceeds_max_limit">Attachment size exceeds max MMS limit</string>

@@ -8,7 +8,8 @@ data class ConversationWithSnippetOverride(
     @Embedded val conversation: Conversation
 ) {
     fun toConversation() =
-        if (snippet == null) {
+        // Empty string must not wipe a good telephony/DB snippet (common for image-only MMS).
+        if (snippet.isNullOrBlank()) {
             conversation
         } else {
             conversation.copy(snippet = snippet)

@@ -1,0 +1,5 @@
+MMS & group messaging fixes
+
+• Image/MMS sends less likely to fail with “error code 5” (send queue)
+• Clearer send-error messages; retry restores photo attachments
+• Group threads show the latest message (and Attachment) in the inbox list

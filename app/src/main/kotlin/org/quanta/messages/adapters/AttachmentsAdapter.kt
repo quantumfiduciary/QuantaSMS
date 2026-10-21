@@ -95,11 +95,14 @@ class AttachmentsAdapter(
         }
     }
 
-    fun clear() {
+    fun clear(notifyRemoved: Boolean = true) {
         attachments.clear()
         submitList(emptyList())
-        recyclerView.onGlobalLayout {
-            onAttachmentsRemoved()
+        if (notifyRemoved) {
+            // Deferred so layout settles; skip when immediately re-populating (retry restore).
+            recyclerView.onGlobalLayout {
+                onAttachmentsRemoved()
+            }
         }
     }
 

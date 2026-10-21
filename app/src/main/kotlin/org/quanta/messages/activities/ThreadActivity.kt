@@ -740,8 +740,17 @@ class ThreadActivity : SimpleActivity() {
         when {
             any is Message && any.isScheduled -> showScheduledMessageInfo(any)
             any is ThreadError -> {
-                binding.messageHolder.threadTypeMessage.setText(any.messageText)
+                // Restore text and media so MMS/image retries don't become empty/text-only.
+                val failed = messages.firstOrNull { it.id == any.messageId }
+                getAttachmentsAdapter()?.clear(notifyRemoved = false)
+                if (failed != null) {
+                    restoreAttachmentsForRetry(failed)
+                    binding.messageHolder.threadTypeMessage.setText(failed.body)
+                } else {
+                    binding.messageHolder.threadTypeMessage.setText(any.messageText)
+                }
                 messageToResend = any.messageId
+                checkSendMessageAvailability()
             }
         }
     }
@@ -1643,7 +1652,10 @@ class ThreadActivity : SimpleActivity() {
             }
             items.add(message)
 
-            if (message.type == Telephony.Sms.MESSAGE_TYPE_FAILED) {
+            // MESSAGE_TYPE_FAILED and MESSAGE_BOX_FAILED are both 5; keep both checks for clarity.
+            if (message.type == Telephony.Sms.MESSAGE_TYPE_FAILED ||
+                (message.isMMS && message.type == Telephony.Mms.MESSAGE_BOX_FAILED)
+            ) {
                 items.add(ThreadError(message.id, message.body))
             }
 
@@ -2223,6 +2235,45 @@ class ThreadActivity : SimpleActivity() {
                 addAttachment(attachment.getUri())
             }
         }
+    }
+
+    /** Re-attach failed MMS parts without size-reject or recompression (retry path). */
+    private fun restoreAttachmentsForRetry(message: Message) {
+        val parts = message.attachment?.attachments.orEmpty()
+        if (parts.isEmpty()) return
+
+        var adapter = getAttachmentsAdapter()
+        if (adapter == null) {
+            adapter = AttachmentsAdapter(
+                activity = this,
+                recyclerView = binding.messageHolder.threadAttachmentsRecyclerview,
+                onAttachmentsRemoved = {
+                    binding.messageHolder.threadAttachmentsRecyclerview.beGone()
+                    checkSendMessageAvailability()
+                },
+                onReady = { checkSendMessageAvailability() }
+            )
+            binding.messageHolder.threadAttachmentsRecyclerview.adapter = adapter
+        }
+
+        binding.messageHolder.threadAttachmentsRecyclerview.beVisible()
+        for (part in parts) {
+            val uri = part.getUri()
+            val mimeType = part.mimetype.ifBlank {
+                contentResolver.getType(uri).orEmpty()
+            }
+            if (mimeType.isBlank()) continue
+            adapter.addAttachment(
+                AttachmentSelection(
+                    id = uri.toString(),
+                    uri = uri,
+                    mimetype = mimeType,
+                    filename = part.filename.ifBlank { getFilenameFromUri(uri) },
+                    isPending = false
+                )
+            )
+        }
+        checkSendMessageAvailability()
     }
 
     private fun editScheduledMessage(message: Message) {

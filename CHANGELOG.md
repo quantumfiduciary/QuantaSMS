@@ -6,6 +6,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.7] - 2026-10-20
+
+### Fixed
+- **MMS / image send (error code 5):** multi-attachment sends are paced so the system send queue is less likely to hit `RESULT_ERROR_LIMIT_EXCEEDED`; clearer toasts explain limit, radio, and generic MMS failures.
+- **Retry failed MMS:** tapping “Not sent” restores attachments as well as text before resend.
+- **Group / conversation list preview:** latest MMS is no longer ignored because SMS dates (ms) were compared to MMS dates (seconds); image-only MMS shows an “Attachment” snippet instead of blanking the inbox row.
+- Conversation snippet overrides no longer wipe a good preview with an empty MMS body.
+- After send, conversation date/snippet is refreshed so group threads show the newest message in the inbox.
+
+### Changed
+- Send-status errors map to readable messages instead of only a raw numeric code.
+
 ## [2.0.6] - 2026-07-25
 
 ### Added

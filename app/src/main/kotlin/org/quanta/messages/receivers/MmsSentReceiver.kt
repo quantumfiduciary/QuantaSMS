@@ -10,8 +10,9 @@ import android.provider.Telephony
 import android.widget.Toast
 import org.fossify.commons.extensions.showErrorToast
 import org.fossify.commons.extensions.toast
-import org.quanta.messages.R
 import org.quanta.messages.extensions.deleteMessage
+import org.quanta.messages.extensions.messagingUtils
+import org.quanta.messages.extensions.updateLastConversationMessage
 import org.quanta.messages.helpers.refreshConversations
 import org.quanta.messages.helpers.refreshMessages
 import java.io.File
@@ -25,7 +26,7 @@ class MmsSentReceiver : SendStatusReceiver() {
         val messageBox = if (receiverResultCode == Activity.RESULT_OK) {
             Telephony.Mms.MESSAGE_BOX_SENT
         } else {
-            val msg = context.getString(R.string.unknown_error_occurred_sending_message, receiverResultCode)
+            val msg = context.messagingUtils.describeSendResultCode(receiverResultCode)
             context.toast(msg = msg, length = Toast.LENGTH_LONG)
             Telephony.Mms.MESSAGE_BOX_FAILED
         }
@@ -53,6 +54,24 @@ class MmsSentReceiver : SendStatusReceiver() {
 
     override fun updateAppDatabase(context: Context, intent: Intent, receiverResultCode: Int) {
         refreshMessages()
+        try {
+            val uri = Uri.parse(intent.getStringExtra(EXTRA_CONTENT_URI))
+            context.contentResolver.query(
+                uri,
+                arrayOf(Telephony.Mms.THREAD_ID),
+                null,
+                null,
+                null
+            )?.use { cursor ->
+                if (cursor.moveToFirst()) {
+                    val threadId = cursor.getLong(0)
+                    if (threadId > 0L) {
+                        context.updateLastConversationMessage(threadId)
+                    }
+                }
+            }
+        } catch (_: Exception) {
+        }
         refreshConversations()
     }
 
