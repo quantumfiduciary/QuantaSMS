@@ -39,6 +39,23 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
+      - name: Decode release keystore
+        env:
+          SIGNING_STORE_BASE64: ${{ secrets.SIGNING_STORE_BASE64 }}
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: |
+          if [ -z "$SIGNING_STORE_BASE64" ] || [ -z "$SIGNING_STORE_PASSWORD" ] || [ -z "$SIGNING_KEY_ALIAS" ] || [ -z "$SIGNING_KEY_PASSWORD" ]; then
+            echo "Missing signing secrets. Refusing to publish an APK signed with a throwaway debug key."
+            exit 1
+          fi
+          echo "$SIGNING_STORE_BASE64" | base64 -d > "$GITHUB_WORKSPACE/keystore.jks"
+          echo "SIGNING_STORE_FILE=$GITHUB_WORKSPACE/keystore.jks" >> "$GITHUB_ENV"
+          echo "SIGNING_STORE_PASSWORD=$SIGNING_STORE_PASSWORD" >> "$GITHUB_ENV"
+          echo "SIGNING_KEY_ALIAS=$SIGNING_KEY_ALIAS" >> "$GITHUB_ENV"
+          echo "SIGNING_KEY_PASSWORD=$SIGNING_KEY_PASSWORD" >> "$GITHUB_ENV"
+
       - name: Build core debug APK
         run: ./gradlew assembleCoreDebug --no-daemon
 
@@ -65,5 +82,7 @@ jobs:
 
             **Before installing:** maintainers should complete [RELEASE_SMOKE_TEST.md](docs/RELEASE_SMOKE_TEST.md) on a physical device.
 
-            > The APK is debug-signed for open sideloading. If you build from source with your own keystore, use a release build instead.
+            > Distributed APKs are signed with the QuantaSMS release key. If this phone installed an older debug-signed build, Android cannot update it in place: export anything you need, uninstall QuantaSMS, then install this APK. Later updates can install normally.
+
+            > If you build from source with your own keystore, use a release build instead.
           files: ${{ steps.apk.outputs.path }}

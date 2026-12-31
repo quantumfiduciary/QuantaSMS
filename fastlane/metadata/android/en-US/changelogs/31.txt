@@ -1,0 +1,5 @@
+Stable update signing
+
+• Website and GitHub APKs now use the same signing key
+• If an older build is installed, uninstall once, then install this APK
+• Later in-app updates can install normally

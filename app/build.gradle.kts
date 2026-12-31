@@ -70,6 +70,10 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
+            // Distributed debug APKs must share one key so in-app updates can install.
+            if (keystorePropertiesFile.exists() || hasSigningVars()) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
         release {
             isMinifyEnabled = true

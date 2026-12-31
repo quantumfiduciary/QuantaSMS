@@ -44,3 +44,4 @@ We aim to acknowledge within a few business days and ship a fix in a tagged rele
 3. Keep the **API gateway off** unless you need it; set a long unique password; leave **LAN access** off unless Home Assistant / scripts on another device must reach the phone.
 4. Use **App lock** / biometrics and **Incognito** threads for sensitive chats.
 5. Prefer Wi‑Fi you trust when using Nearby or Companion.
+6. Official APKs from 2.0.10 onward share one signing key. If the phone still has an older debug-signed build, uninstall QuantaSMS once and install the current APK. Android cannot update across different signing keys. Export anything you need before uninstalling.

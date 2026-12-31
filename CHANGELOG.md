@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.10] - 2026-12-31
+
+### Fixed
+- Distributed APKs are now signed with one stable QuantaSMS key, so in-app updates are no longer blocked by a signature mismatch between the website build and GitHub Releases.
+- Phones that already installed an older debug-signed build must uninstall once, then install 2.0.10. Later updates can install normally.
+
 ## [2.0.9] - 2026-12-31
 
 ### Fixed

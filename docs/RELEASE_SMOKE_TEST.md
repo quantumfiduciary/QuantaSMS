@@ -5,6 +5,8 @@ Complete this checklist on a **physical Android device** before tagging a GitHub
 ## Install
 - [ ] Fresh install (or uninstall previous build first)
 - [ ] App opens to inbox without crash
+- [ ] APK is signed with the shared QuantaSMS release key, not a one-off debug key
+- [ ] In-app update from the previous stably signed build is not blocked for a signature mismatch
 
 ## SMS core
 - [ ] Send an SMS to a contact
