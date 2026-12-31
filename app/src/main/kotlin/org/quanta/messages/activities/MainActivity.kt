@@ -48,6 +48,7 @@ import org.fossify.commons.helpers.SHORT_ANIMATION_DURATION
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.helpers.isQPlus
 import org.fossify.commons.models.FAQItem
+import org.fossify.commons.models.SimpleContact
 import org.quanta.messages.BuildConfig
 import org.quanta.messages.R
 import org.quanta.messages.adapters.ConversationsAdapter
@@ -65,7 +66,9 @@ import org.quanta.messages.extensions.insertOrUpdateConversation
 import org.quanta.messages.extensions.messagesDB
 import org.quanta.messages.helpers.OnboardingHelper
 import org.quanta.messages.helpers.PersonalNotesHelper
-import org.quanta.messages.helpers.SEARCHED_MESSAGE_ID
+import org.quanta.messages.helpers.contactSearchResults
+import org.quanta.messages.helpers.loadContactsForSearch
+import org.quanta.messages.helpers.openSearchResult
 import org.quanta.messages.helpers.THREAD_ID
 import org.quanta.messages.helpers.THREAD_TITLE
 import org.quanta.messages.helpers.NEW_CONVERSATION
@@ -615,9 +618,13 @@ class MainActivity : SimpleActivity() {
             ensureBackgroundThread {
                 val searchQuery = "%$text%"
                 val messages = messagesDB.getMessagesWithText(searchQuery)
-                val conversations = conversationsDB.getConversationsWithText(searchQuery)
-                if (text == lastSearchedText) {
-                    showSearchResults(messages, conversations, text)
+                val conversations = conversationsMatching(text, searchQuery)
+                loadContactsForSearch { contacts ->
+                    ensureBackgroundThread {
+                        if (text == lastSearchedText) {
+                            showSearchResults(messages, conversations, contacts, text)
+                        }
+                    }
                 }
             }
         } else {
@@ -626,9 +633,23 @@ class MainActivity : SimpleActivity() {
         }
     }
 
+    private fun conversationsMatching(text: String, searchQuery: String): List<Conversation> {
+        val conversations = conversationsDB.getConversationsWithText(searchQuery).toMutableList()
+        val digits = text.filter { it.isDigit() }
+        if (digits.length >= 2 && digits != text) {
+            conversationsDB.getConversationsWithText("%$digits%").forEach { conversation ->
+                if (conversations.none { it.threadId == conversation.threadId }) {
+                    conversations.add(conversation)
+                }
+            }
+        }
+        return conversations
+    }
+
     private fun showSearchResults(
         messages: List<Message>,
         conversations: List<Conversation>,
+        contacts: List<SimpleContact>,
         searchedText: String,
     ) {
         val searchResults = ArrayList<SearchResult>()
@@ -649,6 +670,14 @@ class MainActivity : SimpleActivity() {
             )
             searchResults.add(searchResult)
         }
+
+        searchResults.addAll(
+            contactSearchResults(
+                contacts = contacts,
+                query = searchedText,
+                listedThreadIds = searchResults.map { it.threadId }.toSet(),
+            )
+        )
 
         messages.sortedByDescending { it.id }.forEach { message ->
             var recipient = message.senderName
@@ -682,12 +711,7 @@ class MainActivity : SimpleActivity() {
             if (currAdapter == null) {
                 SearchResultsAdapter(this, searchResults, binding.searchResultsList, searchedText) {
                     hideKeyboard()
-                    Intent(this, ThreadActivity::class.java).apply {
-                        putExtra(THREAD_ID, (it as SearchResult).threadId)
-                        putExtra(THREAD_TITLE, it.title)
-                        putExtra(SEARCHED_MESSAGE_ID, it.messageId)
-                        startActivity(this)
-                    }
+                    openSearchResult(it as SearchResult)
                 }.apply {
                     binding.searchResultsList.adapter = this
                 }

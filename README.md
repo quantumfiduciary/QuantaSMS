@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <img src="https://shieldcn.dev/badge/version-2.0.7-blue.svg" alt="version" />
+  <img src="https://shieldcn.dev/badge/version-2.0.11-blue.svg" alt="version" />
   <img src="https://shieldcn.dev/badge/platform-Android-3DDC84.svg?logo=android" alt="platform" />
   <img src="https://shieldcn.dev/badge/Kotlin-2.4.0-7F52FF.svg?logo=kotlin" alt="Kotlin" />
   <img src="https://shieldcn.dev/badge/min%20SDK-26-orange.svg?logo=android" alt="min SDK" />

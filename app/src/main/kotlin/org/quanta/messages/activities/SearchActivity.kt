@@ -1,6 +1,5 @@
 package org.quanta.messages.activities
 
-import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -14,15 +13,18 @@ import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.NavigationIcon
 import org.fossify.commons.helpers.ensureBackgroundThread
+import org.fossify.commons.models.SimpleContact
 import org.quanta.messages.R
 import org.quanta.messages.adapters.SearchResultsAdapter
 import org.quanta.messages.databinding.ActivitySearchBinding
 import org.quanta.messages.extensions.config
 import org.quanta.messages.extensions.conversationsDB
 import org.quanta.messages.extensions.messagesDB
-import org.quanta.messages.helpers.SEARCHED_MESSAGE_ID
-import org.quanta.messages.helpers.THREAD_ID
-import org.quanta.messages.helpers.THREAD_TITLE
+import org.quanta.messages.helpers.contactSearchResults
+import org.quanta.messages.helpers.loadContactsForSearch
+import org.quanta.messages.helpers.openSearchResult
+import org.quanta.messages.models.Conversation
+import org.quanta.messages.models.Message
 import org.quanta.messages.models.SearchResult
 import org.quanta.messages.voice.SpeechInputHelper
 import org.fossify.commons.extensions.formatDateOrTime
@@ -127,7 +129,7 @@ class SearchActivity : SimpleActivity() {
         ensureBackgroundThread {
             val searchQuery = "%$text%"
             var messages = messagesDB.getMessagesWithText(searchQuery)
-            var conversations = conversationsDB.getConversationsWithText(searchQuery)
+            var conversations = conversationsMatching(text, searchQuery)
 
             if (filterUnread) {
                 conversations = conversations.filter { it.unreadCount > 0 }
@@ -142,15 +144,33 @@ class SearchActivity : SimpleActivity() {
                 messages = messages.filter { it.attachment != null }
             }
 
-            if (text == lastQuery) {
-                showSearchResults(messages, conversations, text)
+            loadContactsForSearch { contacts ->
+                ensureBackgroundThread {
+                    if (text == lastQuery) {
+                        showSearchResults(messages, conversations, contacts, text)
+                    }
+                }
             }
         }
     }
 
+    private fun conversationsMatching(text: String, searchQuery: String): List<Conversation> {
+        val conversations = conversationsDB.getConversationsWithText(searchQuery).toMutableList()
+        val digits = text.filter { it.isDigit() }
+        if (digits.length >= 2 && digits != text) {
+            conversationsDB.getConversationsWithText("%$digits%").forEach { conversation ->
+                if (conversations.none { it.threadId == conversation.threadId }) {
+                    conversations.add(conversation)
+                }
+            }
+        }
+        return conversations
+    }
+
     private fun showSearchResults(
-        messages: List<org.quanta.messages.models.Message>,
-        conversations: List<org.quanta.messages.models.Conversation>,
+        messages: List<Message>,
+        conversations: List<Conversation>,
+        contacts: List<SimpleContact>,
         searchedText: String,
     ) {
         val searchResults = ArrayList<SearchResult>()
@@ -168,6 +188,16 @@ class SearchActivity : SimpleActivity() {
                     date = date,
                     threadId = conversation.threadId,
                     photoUri = conversation.photoUri
+                )
+            )
+        }
+
+        if (!filterUnread && !filterGroup) {
+            searchResults.addAll(
+                contactSearchResults(
+                    contacts = contacts,
+                    query = searchedText,
+                    listedThreadIds = searchResults.map { it.threadId }.toSet(),
                 )
             )
         }
@@ -206,12 +236,7 @@ class SearchActivity : SimpleActivity() {
             if (adapter == null) {
                 SearchResultsAdapter(this, searchResults, binding.searchResultsList, searchedText) {
                     hideKeyboard()
-                    Intent(this, ThreadActivity::class.java).apply {
-                        putExtra(THREAD_ID, (it as SearchResult).threadId)
-                        putExtra(THREAD_TITLE, it.title)
-                        putExtra(SEARCHED_MESSAGE_ID, it.messageId)
-                        startActivity(this)
-                    }
+                    openSearchResult(it as SearchResult)
                 }.also { binding.searchResultsList.adapter = it }
             } else {
                 adapter.updateItems(searchResults, searchedText)

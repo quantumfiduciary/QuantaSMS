@@ -43,7 +43,9 @@ import org.fossify.commons.extensions.getPopupMenuTheme
 import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.getTextSize
 import org.fossify.commons.extensions.getTimeFormat
+import org.fossify.commons.extensions.launchActivityIntent
 import org.fossify.commons.extensions.shareTextIntent
+import org.fossify.commons.helpers.KEY_PHONE
 import org.fossify.commons.extensions.showErrorToast
 import org.fossify.commons.extensions.usableScreenSize
 import org.fossify.commons.helpers.FontHelper
@@ -480,10 +482,22 @@ class ThreadAdapter(
 
             threadMessageSenderPhoto.beVisible()
             threadMessageSenderPhoto.setOnClickListener {
-                val contact = message.getSender()!!
-                activity.getContactFromAddress(contact.phoneNumbers.first().normalizedNumber) {
-                    if (it != null) {
-                        activity.startContactDetailsIntent(it)
+                val number = message.senderPhoneNumber.ifBlank {
+                    message.getSender()?.phoneNumbers?.firstOrNull()?.normalizedNumber.orEmpty()
+                }
+                if (number.isBlank()) {
+                    return@setOnClickListener
+                }
+                activity.getContactFromAddress(number) { contact ->
+                    if (contact != null) {
+                        activity.startContactDetailsIntent(contact)
+                    } else {
+                        Intent().apply {
+                            action = Intent.ACTION_INSERT_OR_EDIT
+                            type = "vnd.android.cursor.item/contact"
+                            putExtra(KEY_PHONE, number)
+                            activity.launchActivityIntent(this)
+                        }
                     }
                 }
             }

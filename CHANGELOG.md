@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.11] - 2026-12-31
+
+### Added
+- Search matches address-book contacts, conversation names and phone numbers, and message text.
+- Tapping a received message avatar opens the saved contact, or the add-contact screen for an unsaved sender number, including in group threads.
+
 ## [2.0.10] - 2026-12-31
 
 ### Fixed

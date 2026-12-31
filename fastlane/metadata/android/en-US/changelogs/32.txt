@@ -1,0 +1,5 @@
+Search and contact shortcuts
+
+• Search finds contacts, conversation names, phone numbers, and message text
+• Tap a received message avatar to open a saved contact
+• If the number is not saved, the add-contact screen opens with that number, including in group threads
