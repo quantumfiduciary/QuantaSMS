@@ -298,6 +298,17 @@ class ThreadAdapter(
             inflate(R.menu.menu_message_context)
             setOnMenuItemClickListener { item ->
                 when (item.itemId) {
+                    R.id.message_copy -> {
+                        val body = message.body.trim()
+                        if (body.isNotEmpty()) {
+                            activity.copyToClipboard(body)
+                        }
+                    }
+                    R.id.message_select_text -> {
+                        if (message.body.trim().isNotEmpty()) {
+                            SelectTextDialog(activity, message.body)
+                        }
+                    }
                     R.id.message_read_aloud -> readMessageAloud(message)
                     R.id.message_select -> holder.viewLongClicked()
                 }

@@ -288,9 +288,9 @@
     <string name="read_aloud_count">Message count</string>
     <string name="read_aloud_count_value">Read last %1$d messages</string>
     <string name="read_aloud_tap_hint">Read messages aloud</string>
-    <string name="read_aloud_scope_hint">Uses read-aloud scope from Voice settings for the toolbar button. Long-press a message for Read this message or Select.</string>
+    <string name="read_aloud_scope_hint">Uses read-aloud scope from Voice settings for the toolbar button. Long-press a message for Copy, Select text, Read this message, or Select.</string>
     <string name="read_aloud_long_press">Long-press message to read aloud</string>
-    <string name="read_aloud_long_press_summary">When on, hold a message to hear it immediately. When off, hold shows a menu with Read this message and Select.</string>
+    <string name="read_aloud_long_press_summary">When on, hold a message to hear it immediately. When off, hold shows Copy, Select text, Read this message, and Select.</string>
     <string name="read_this_message">Read this message</string>
     <string name="select_message">Select message</string>
     <string name="quanta_ai_intro">Quanta AI never reads your inbox automatically. You choose when to send text to the model. SMS stays local unless you explicitly use AI actions.</string>

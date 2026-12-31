@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
+        android:id="@+id/message_copy"
+        android:title="@string/copy_to_clipboard" />
+    <item
+        android:id="@+id/message_select_text"
+        android:title="@string/select_text" />
+    <item
         android:id="@+id/message_read_aloud"
         android:title="@string/read_this_message" />
     <item

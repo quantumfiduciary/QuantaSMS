@@ -330,7 +330,7 @@ class Config(context: Context) : BaseConfig(context) {
         set(value) = prefs.edit().putInt(READ_ALOUD_COUNT, value.coerceIn(1, 50)).apply()
 
     var readAloudLongPress: Boolean
-        get() = prefs.getBoolean(READ_ALOUD_LONG_PRESS, true)
+        get() = prefs.getBoolean(READ_ALOUD_LONG_PRESS, false)
         set(value) = prefs.edit().putBoolean(READ_ALOUD_LONG_PRESS, value).apply()
 
     var appUpdateMode: String

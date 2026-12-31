@@ -17,8 +17,12 @@ Complete this checklist on a **physical Android device** before tagging a GitHub
 - [ ] Force-stop app → reopen — app stays usable (Nearby may auto-disable with a message, but must not crash-loop)
 - [ ] If Nearby fails: startup log visible in Nearby settings
 
-## Voice / read aloud
-- [ ] Long-press a message → Read this message works
+## Voice / read aloud / copy
+- [ ] Long-press a text message → menu shows Copy, Select text, Read this message, and Select
+- [ ] Copy from that menu, then paste into compose
+- [ ] Select text, highlight a range, and copy
+- [ ] Read this message from that menu speaks the bubble
+- [ ] Voice → Long-press message to read aloud ON → hold speaks immediately
 - [ ] Long-press read-aloud toolbar button → menu appears
 
 ## Themes / Appearance

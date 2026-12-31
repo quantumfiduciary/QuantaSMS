@@ -6,6 +6,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Long-press on a text message shows Copy, Select text, Read this message, and Select, so copy/paste is available again. Hold-to-read immediately remains optional in Voice settings (off by default).
+
 ## [2.0.8] - 2026-10-21
 
 ### Security
