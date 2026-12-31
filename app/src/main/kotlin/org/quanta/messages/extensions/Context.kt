@@ -308,6 +308,180 @@ fun Context.getMMS(
     return messages
 }
 
+fun Context.searchMessagesWithText(query: String): List<Message> {
+    val pattern = "%${escapeLikePattern(query)}%"
+    val found = LinkedHashMap<String, Message>()
+
+    try {
+        messagesDB.getMessagesWithText(pattern).forEach { message ->
+            found[messageSearchKey(message)] = message
+        }
+    } catch (_: Exception) {
+    }
+
+    searchSmsWithText(pattern).forEach { message ->
+        found[messageSearchKey(message)] = message
+    }
+    searchMmsWithText(pattern).forEach { message ->
+        found[messageSearchKey(message)] = message
+    }
+
+    return found.values.sortedByDescending { it.date }
+}
+
+private fun messageSearchKey(message: Message) = "${if (message.isMMS) "mms" else "sms"}-${message.id}"
+
+private fun escapeLikePattern(text: String): String {
+    return text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+}
+
+private fun Context.searchSmsWithText(pattern: String): List<Message> {
+    val projection = arrayOf(
+        Sms._ID,
+        Sms.BODY,
+        Sms.TYPE,
+        Sms.ADDRESS,
+        Sms.DATE,
+        Sms.READ,
+        Sms.THREAD_ID,
+        Sms.SUBSCRIPTION_ID,
+        Sms.STATUS
+    )
+    val messages = ArrayList<Message>()
+    val blockStatus = HashMap<String, Boolean>()
+    val blockedNumbers = getBlockedNumbers()
+    queryCursor(
+        Sms.CONTENT_URI,
+        projection,
+        "${Sms.BODY} LIKE ? ESCAPE '\\'",
+        arrayOf(pattern),
+        "${Sms.DATE} DESC",
+        showErrors = false
+    ) { cursor ->
+        val senderNumber = cursor.getStringValue(Sms.ADDRESS) ?: return@queryCursor
+        if (blockStatus.getOrPut(senderNumber) { isNumberBlocked(senderNumber, blockedNumbers) }) {
+            return@queryCursor
+        }
+
+        val rawBody = cursor.getStringValue(Sms.BODY)
+        val body = org.quanta.messages.crypto.SmsE2EEncryption.decryptIfNeeded(
+            this,
+            rawBody.orEmpty(),
+            senderNumber,
+        )
+        val namePhoto = getNameAndPhotoFromPhoneNumber(senderNumber)
+        val phoneNumber = PhoneNumber(senderNumber, 0, "", senderNumber)
+        messages.add(
+            Message(
+                id = cursor.getLongValue(Sms._ID),
+                body = body,
+                type = cursor.getIntValue(Sms.TYPE),
+                status = cursor.getIntValue(Sms.STATUS),
+                participants = arrayListOf(
+                    SimpleContact(
+                        rawId = 0,
+                        contactId = 0,
+                        name = namePhoto.name,
+                        photoUri = namePhoto.photoUri ?: "",
+                        phoneNumbers = arrayListOf(phoneNumber),
+                        birthdays = ArrayList(),
+                        anniversaries = ArrayList()
+                    )
+                ),
+                date = (cursor.getLongValue(Sms.DATE) / 1000).toInt(),
+                read = cursor.getIntValue(Sms.READ) == 1,
+                threadId = cursor.getLongValue(Sms.THREAD_ID),
+                isMMS = false,
+                attachment = null,
+                senderPhoneNumber = senderNumber,
+                senderName = namePhoto.name,
+                senderPhotoUri = namePhoto.photoUri ?: "",
+                subscriptionId = cursor.getIntValueOr(
+                    key = Sms.SUBSCRIPTION_ID,
+                    defaultValue = SubscriptionManager.INVALID_SUBSCRIPTION_ID
+                )
+            )
+        )
+    }
+    return messages
+}
+
+private fun Context.searchMmsWithText(pattern: String): List<Message> {
+    val partUri = if (isQPlus()) {
+        Mms.Part.CONTENT_URI
+    } else {
+        "content://mms/part".toUri()
+    }
+    val messageIds = LinkedHashSet<Long>()
+    queryCursor(
+        partUri,
+        arrayOf(Mms.Part.MSG_ID),
+        "${Mms.Part.CONTENT_TYPE} = ? AND ${Mms.Part.TEXT} LIKE ? ESCAPE '\\'",
+        arrayOf("text/plain", pattern),
+        null,
+        showErrors = false
+    ) { cursor ->
+        messageIds.add(cursor.getLongValue(Mms.Part.MSG_ID))
+    }
+
+    if (messageIds.isEmpty()) {
+        return emptyList()
+    }
+
+    val contactsMap = HashMap<Int, SimpleContact>()
+    val messages = ArrayList<Message>()
+    messageIds.forEach { mmsId ->
+        queryCursor(
+            Mms.CONTENT_URI,
+            arrayOf(
+                Mms._ID,
+                Mms.DATE,
+                Mms.READ,
+                Mms.MESSAGE_BOX,
+                Mms.THREAD_ID,
+                Mms.SUBSCRIPTION_ID,
+                Mms.STATUS
+            ),
+            "${Mms._ID} = ?",
+            arrayOf(mmsId.toString()),
+            null,
+            showErrors = false
+        ) { cursor ->
+            val threadId = cursor.getLongValue(Mms.THREAD_ID)
+            val type = cursor.getIntValue(Mms.MESSAGE_BOX)
+            val attachment = getMmsAttachment(mmsId)
+            var senderNumber = ""
+            var senderName = ""
+            var senderPhotoUri = ""
+            if (type != Mms.MESSAGE_BOX_SENT && type != Mms.MESSAGE_BOX_FAILED) {
+                senderNumber = getMMSSender(mmsId)
+                val namePhoto = getNameAndPhotoFromPhoneNumber(senderNumber)
+                senderName = namePhoto.name
+                senderPhotoUri = namePhoto.photoUri ?: ""
+            }
+            messages.add(
+                Message(
+                    id = mmsId,
+                    body = attachment.text,
+                    type = type,
+                    status = cursor.getIntValue(Mms.STATUS),
+                    participants = getThreadParticipants(threadId, contactsMap),
+                    date = cursor.getLongValue(Mms.DATE).toInt(),
+                    read = cursor.getIntValue(Mms.READ) == 1,
+                    threadId = threadId,
+                    isMMS = true,
+                    attachment = attachment,
+                    senderPhoneNumber = senderNumber,
+                    senderName = senderName,
+                    senderPhotoUri = senderPhotoUri,
+                    subscriptionId = cursor.getIntValue(Mms.SUBSCRIPTION_ID)
+                )
+            )
+        }
+    }
+    return messages
+}
+
 fun Context.getMMSSender(msgId: Long): String {
     val uri = "${Mms.CONTENT_URI}/$msgId/addr".toUri()
     val projection = arrayOf(

@@ -64,9 +64,11 @@ import org.quanta.messages.extensions.getConversations
 import org.quanta.messages.extensions.getMessages
 import org.quanta.messages.extensions.insertOrUpdateConversation
 import org.quanta.messages.extensions.messagesDB
+import org.quanta.messages.extensions.searchMessagesWithText
 import org.quanta.messages.helpers.OnboardingHelper
 import org.quanta.messages.helpers.PersonalNotesHelper
 import org.quanta.messages.helpers.contactSearchResults
+import org.quanta.messages.helpers.likeSearchPattern
 import org.quanta.messages.helpers.loadContactsForSearch
 import org.quanta.messages.helpers.openSearchResult
 import org.quanta.messages.helpers.THREAD_ID
@@ -99,6 +101,7 @@ class MainActivity : SimpleActivity() {
     private lateinit var speechInputHelper: SpeechInputHelper
     private var shakeDetector: org.quanta.messages.helpers.ShakeDetector? = null
     private var inboxGestureDetector: org.quanta.messages.helpers.InboxGestureDetector? = null
+    private var bottomNavReady = false
 
     private val binding by viewBinding(ActivityMainBinding::inflate)
 
@@ -109,6 +112,7 @@ class MainActivity : SimpleActivity() {
         speechInputHelper = SpeechInputHelper(this)
         setupOptionsMenu()
         setupBottomNav()
+        binding.mainBottomNav.post { bottomNavReady = true }
         setupNearbyInboxStrip()
         setupGestureShortcuts()
         showGroupOnboardingIfNeeded()
@@ -616,8 +620,8 @@ class MainActivity : SimpleActivity() {
         binding.searchPlaceholder2.beGoneIf(text.length >= 2)
         if (text.length >= 2) {
             ensureBackgroundThread {
-                val searchQuery = "%$text%"
-                val messages = messagesDB.getMessagesWithText(searchQuery)
+                val searchQuery = likeSearchPattern(text)
+                val messages = searchMessagesWithText(text)
                 val conversations = conversationsMatching(text, searchQuery)
                 loadContactsForSearch { contacts ->
                     ensureBackgroundThread {
@@ -637,7 +641,7 @@ class MainActivity : SimpleActivity() {
         val conversations = conversationsDB.getConversationsWithText(searchQuery).toMutableList()
         val digits = text.filter { it.isDigit() }
         if (digits.length >= 2 && digits != text) {
-            conversationsDB.getConversationsWithText("%$digits%").forEach { conversation ->
+            conversationsDB.getConversationsWithText(likeSearchPattern(digits)).forEach { conversation ->
                 if (conversations.none { it.threadId == conversation.threadId }) {
                     conversations.add(conversation)
                 }
@@ -836,6 +840,9 @@ class MainActivity : SimpleActivity() {
     private fun setupBottomNav() {
         binding.mainBottomNav.menu.setGroupCheckable(0, false, true)
         binding.mainBottomNav.setOnItemSelectedListener { item ->
+            if (!bottomNavReady) {
+                return@setOnItemSelectedListener false
+            }
             UiSoundHelper.playClick(this)
             when (item.itemId) {
                 R.id.nav_notes -> {
@@ -854,6 +861,9 @@ class MainActivity : SimpleActivity() {
             false
         }
         binding.mainBottomNav.setOnItemReselectedListener { item ->
+            if (!bottomNavReady) {
+                return@setOnItemReselectedListener
+            }
             when (item.itemId) {
                 R.id.nav_notes -> startActivity(Intent(this, PersonalNotesActivity::class.java))
                 R.id.nav_search -> startActivity(Intent(this, SearchActivity::class.java))

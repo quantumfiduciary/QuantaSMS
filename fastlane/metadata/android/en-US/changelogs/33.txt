@@ -1,0 +1,5 @@
+Group details, full message search, and inbox startup
+
+• Tap a chat title to see every member, and add an unsaved number to contacts
+• Search finds SMS and MMS text, including older messages and unopened threads
+• Opening QuantaSMS from the launcher returns to the message list

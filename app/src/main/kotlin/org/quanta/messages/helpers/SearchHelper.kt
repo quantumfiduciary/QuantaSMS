@@ -16,6 +16,11 @@ import org.quanta.messages.extensions.conversationsDB
 import org.quanta.messages.extensions.getThreadId
 import org.quanta.messages.models.SearchResult
 
+fun likeSearchPattern(text: String): String {
+    val escaped = text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    return "%$escaped%"
+}
+
 fun Context.loadContactsForSearch(callback: (List<SimpleContact>) -> Unit) {
     val privateContacts = try {
         MyContactsContentProvider.getSimpleContacts(this, getMyContactsCursor(false, true))

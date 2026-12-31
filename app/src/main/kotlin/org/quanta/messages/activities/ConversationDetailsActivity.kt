@@ -15,8 +15,10 @@ import org.fossify.commons.extensions.beVisible
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.getProperTextColor
+import org.fossify.commons.extensions.launchActivityIntent
 import org.fossify.commons.extensions.notificationManager
 import org.fossify.commons.extensions.viewBinding
+import org.fossify.commons.helpers.KEY_PHONE
 import org.fossify.commons.helpers.NavigationIcon
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.models.SimpleContact
@@ -171,10 +173,20 @@ class ConversationDetailsActivity : SimpleActivity() {
     private fun setupParticipants() {
         val adapter = ContactsAdapter(this, participants, binding.participantsRecyclerview) {
             val contact = it as SimpleContact
-            val address = contact.phoneNumbers.first().normalizedNumber
+            val address = contact.phoneNumbers.firstOrNull()?.normalizedNumber.orEmpty()
+            if (address.isBlank()) {
+                return@ContactsAdapter
+            }
             getContactFromAddress(address) { simpleContact ->
                 if (simpleContact != null) {
                     startContactDetailsIntent(simpleContact)
+                } else {
+                    Intent().apply {
+                        action = Intent.ACTION_INSERT_OR_EDIT
+                        type = "vnd.android.cursor.item/contact"
+                        putExtra(KEY_PHONE, address)
+                        launchActivityIntent(this)
+                    }
                 }
             }
         }

@@ -60,12 +60,14 @@
         <activity
             android:name=".activities.SplashActivity"
             android:exported="false"
+            android:launchMode="singleTask"
             android:theme="@style/SplashTheme" />
 
         <activity
             android:name=".activities.MainActivity"
             android:configChanges="orientation"
-            android:exported="true" />
+            android:exported="true"
+            android:launchMode="singleTop" />
 
         <activity
             android:name=".activities.RecycleBinConversationsActivity"

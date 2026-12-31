@@ -6,6 +6,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.12] - 2026-12-31
+
+### Added
+- Tapping a chat title opens conversation details with every member. An unsaved member number can be added to contacts from that list.
+
+### Fixed
+- Search looks through SMS and MMS message text, including older messages and threads that have not been opened yet.
+- Opening QuantaSMS from the launcher returns to the message list instead of restoring Settings.
+
 ## [2.0.11] - 2026-12-31
 
 ### Added

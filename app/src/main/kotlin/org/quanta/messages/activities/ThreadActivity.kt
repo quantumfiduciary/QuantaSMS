@@ -279,8 +279,13 @@ class ThreadActivity : SimpleActivity() {
         hideAttachmentPicker()
         maybeSetupRecycleBinView()
         binding.threadToolbar.setOnClickListener {
-            if (!isRecycleBin && (isNewConversation || participants.isEmpty())) {
+            if (isRecycleBin) {
+                return@setOnClickListener
+            }
+            if (isNewConversation || participants.isEmpty()) {
                 showNewConversationRecipients()
+            } else {
+                launchConversationDetails(threadId)
             }
         }
     }

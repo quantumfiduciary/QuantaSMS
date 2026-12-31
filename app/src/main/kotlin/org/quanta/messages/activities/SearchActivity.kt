@@ -19,8 +19,9 @@ import org.quanta.messages.adapters.SearchResultsAdapter
 import org.quanta.messages.databinding.ActivitySearchBinding
 import org.quanta.messages.extensions.config
 import org.quanta.messages.extensions.conversationsDB
-import org.quanta.messages.extensions.messagesDB
+import org.quanta.messages.extensions.searchMessagesWithText
 import org.quanta.messages.helpers.contactSearchResults
+import org.quanta.messages.helpers.likeSearchPattern
 import org.quanta.messages.helpers.loadContactsForSearch
 import org.quanta.messages.helpers.openSearchResult
 import org.quanta.messages.models.Conversation
@@ -127,8 +128,8 @@ class SearchActivity : SimpleActivity() {
         config.addRecentSearch(text)
         binding.searchPlaceholder.beGone()
         ensureBackgroundThread {
-            val searchQuery = "%$text%"
-            var messages = messagesDB.getMessagesWithText(searchQuery)
+            val searchQuery = likeSearchPattern(text)
+            var messages = searchMessagesWithText(text)
             var conversations = conversationsMatching(text, searchQuery)
 
             if (filterUnread) {
@@ -158,7 +159,7 @@ class SearchActivity : SimpleActivity() {
         val conversations = conversationsDB.getConversationsWithText(searchQuery).toMutableList()
         val digits = text.filter { it.isDigit() }
         if (digits.length >= 2 && digits != text) {
-            conversationsDB.getConversationsWithText("%$digits%").forEach { conversation ->
+            conversationsDB.getConversationsWithText(likeSearchPattern(digits)).forEach { conversation ->
                 if (conversations.none { it.threadId == conversation.threadId }) {
                     conversations.add(conversation)
                 }
